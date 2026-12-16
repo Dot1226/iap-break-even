@@ -156,9 +156,7 @@ export function App() {
             <rect x="13" y="11" width="8" height="22" rx="4" fill="#188038"/>
             <rect x="24" y="3" width="8" height="30" rx="4" fill="#1a73e8"/>
           </svg>
-          {location.protocol !== 'file:' && location.pathname.endsWith('/app/')
-            ? <a href="../" title="返回项目首页">IAP 测算台</a>
-            : 'IAP 测算台'}
+          IAP 测算台
         </div>
         <label className="project">
           <input value={inputs.projectName} aria-label="项目名称" placeholder="未命名方案"

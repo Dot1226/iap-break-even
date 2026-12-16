@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="228" viewBox="0 0 1080 228" role="img" aria-labelledby="title desc">
+  <title id="title">IAP Break-Even</title>
+  <desc id="desc">Subscription economics, AI costs and cash flow. A rising contribution curve crosses the cost line.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".2"><stop stop-color="#101f39"/><stop offset="1" stop-color="#142e51"/></linearGradient>
+    <linearGradient id="area" x2="0" y2="1"><stop stop-color="#51ead3" stop-opacity=".32"/><stop offset="1" stop-color="#51ead3" stop-opacity="0"/></linearGradient>
+    <linearGradient id="grid" x2="1" y2="0"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
+    <pattern id="paper" width="52" height="42" patternUnits="userSpaceOnUse"><path d="M52 0H0V42" fill="none" stroke="#a9c7e6" stroke-opacity=".25"/></pattern>
+    <mask id="fade"><path fill="url(#grid)" d="M482 0h562v218H482z"/></mask>
+  </defs>
+  <rect width="1080" height="228" rx="18" fill="url(#bg)"/>
+  <g mask="url(#fade)"><path fill="url(#paper)" d="M480 0h560v212H480z"/></g>
+  <g stroke-linecap="round" stroke-width="9">
+    <path d="M55 68V57" stroke="#ffbc54"/>
+    <path d="M70 68V49" stroke="#49dbb1"/>
+    <path d="M85 68V40" stroke="#5797ff"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="50" y="142" font-weight="700" font-size="65" letter-spacing="-2.6" fill="#ffffff">IAP Break-Even</text>
+    <text x="53" y="186" font-size="24" letter-spacing=".35" fill="#bbd1eb">Subscriptions · AI costs · Cash flow</text>
+  </g>
+  <path d="M580 191C661 186 709 145 777 116S902 93 1014 33V214H580Z" fill="url(#area)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M580 145 777 116 1014 81" stroke="#ffc568" stroke-width="3" stroke-dasharray="8 9"/>
+    <path d="M580 191C661 186 709 145 777 116S902 93 1014 33" stroke="#5ae7cb" stroke-width="5"/>
+    <path d="M777 121V197" stroke="#b8d4f2" stroke-width="2" stroke-dasharray="3 7"/>
+  </g>
+  <circle cx="777" cy="116" r="22" fill="#52f5cf" opacity=".18"/>
+  <circle cx="777" cy="116" r="9" fill="#1a9989" stroke="white" stroke-width="4"/>
+</svg>
