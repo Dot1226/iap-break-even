@@ -4,7 +4,7 @@
 
 [![Verify](https://github.com/sunchupeng/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/sunchupeng/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/sunchupeng/iap-break-even?color=1967d2)](https://github.com/sunchupeng/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
 
-[Download the offline app](https://github.com/sunchupeng/iap-break-even/releases/latest/download/IAP.html) · [Example inputs](docs/examples/ai-subscription.json) · [中文](README.md) · [MIT](LICENSE)
+**[Live demo](https://sunchupeng.github.io/iap-break-even/)** · [Download the offline app](https://github.com/sunchupeng/iap-break-even/releases/latest/download/IAP.html) · [Example inputs](docs/examples/ai-subscription.json) · [中文](README.md) · [MIT](LICENSE)
 
 IAP Break-Even is a browser-based financial simulator for subscription apps and AI products that sell token packs. The dashboard is in Simplified Chinese. It runs locally, requires no account or API key, and exports JSON scenarios and seven-sheet Excel workbooks.
 
@@ -25,6 +25,8 @@ Run the same synthetic AI business three times, changing only cost per install. 
 At $1.50 per install, about $1.08 million in future costs remain on orders already sold. The [example tests](src/engine/__tests__/readme.test.ts) check all three rows against the model.
 
 ## Reproduce it
+
+Try the [live dashboard](https://sunchupeng.github.io/iap-break-even/) with sample data. Use the offline build for confidential scenarios.
 
 1. Get `IAP.html` and `ai-subscription.json` from the [latest release](https://github.com/sunchupeng/iap-break-even/releases/latest). Open the HTML in a desktop browser and select **导入** (Import).
 2. In **目标倒推** (Goal seek), click **将 CPI 设为红线值试算** to apply the calculated CPI ceiling. The model checks the rounded input against the target.

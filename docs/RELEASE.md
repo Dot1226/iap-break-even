@@ -1,5 +1,7 @@
 # IAP Break-Even 1.0.0
 
+**[Live demo · 在线试算](https://sunchupeng.github.io/iap-break-even/)** · [Example inputs · 示例下载](https://github.com/sunchupeng/iap-break-even/releases/download/v1.0.0/ai-subscription.json)
+
 A subscription app can recover its acquisition cost and still run out of cash. This first public version lets you follow the same cohort from its first install to its last service obligation.
 
 **Quick start** — Download `IAP.html` and open it in a modern desktop browser. The dashboard is in Simplified Chinese. Import `ai-subscription.json` for the worked example. No server, account or API key is required.
