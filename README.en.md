@@ -2,9 +2,9 @@
 
 **How much can you spend on an install and still afford to serve that customer?**
 
-[![Verify](https://github.com/sunchupeng/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/sunchupeng/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/sunchupeng/iap-break-even?color=1967d2)](https://github.com/sunchupeng/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
+[![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=1967d2)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
 
-**[Live demo](https://sunchupeng.github.io/iap-break-even/)** · [Download the offline app](https://github.com/sunchupeng/iap-break-even/releases/latest/download/IAP.html) · [Example inputs](docs/examples/ai-subscription.json) · [中文](README.md) · [MIT](LICENSE)
+**[Live demo](https://dot1226.github.io/iap-break-even/)** · [Download the offline app](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) · [Example inputs](docs/examples/ai-subscription.json) · [中文](README.md) · [MIT](LICENSE)
 
 IAP Break-Even is a browser-based financial simulator for subscription apps and AI products that sell token packs. The dashboard is in Simplified Chinese. It runs locally, requires no account or API key, and exports JSON scenarios and seven-sheet Excel workbooks.
 
@@ -26,9 +26,9 @@ At $1.50 per install, about $1.08 million in future costs remain on orders alrea
 
 ## Reproduce it
 
-Try the [live dashboard](https://sunchupeng.github.io/iap-break-even/) with sample data. Use the offline build for confidential scenarios.
+Try the [live dashboard](https://dot1226.github.io/iap-break-even/) with sample data. Use the offline build for confidential scenarios.
 
-1. Get `IAP.html` and `ai-subscription.json` from the [latest release](https://github.com/sunchupeng/iap-break-even/releases/latest). Open the HTML in a desktop browser and select **导入** (Import).
+1. Get `IAP.html` and `ai-subscription.json` from the [latest release](https://github.com/Dot1226/iap-break-even/releases/latest). Open the HTML in a desktop browser and select **导入** (Import).
 2. In **目标倒推** (Goal seek), click **将 CPI 设为红线值试算** to apply the calculated CPI ceiling. The model checks the rounded input against the target.
 3. Under **获客** (Acquisition), set CPI to 1.50. Expand **查看回本依据与目标进度** to see remaining obligations. Use **累计** (Cumulative) in the overview to compare profit and cash.
 4. Try the four presets, adjust renewal curves, refunds, platform fees and token redemption, then run **敏感性分析** (Sensitivity). **保存方案** saves a JSON copy.

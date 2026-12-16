@@ -6,13 +6,13 @@
 
 A local-first simulator for subscription apps, in-app purchases and AI token packs.
 
-[![Verify](https://github.com/sunchupeng/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/sunchupeng/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/sunchupeng/iap-break-even?color=1967d2)](https://github.com/sunchupeng/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
+[![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=1967d2)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
 
-**[在线试算](https://sunchupeng.github.io/iap-break-even/)** · [离线下载](https://github.com/sunchupeng/iap-break-even/releases/latest/download/IAP.html) · [示例参数](docs/examples/ai-subscription.json) · [计算口径](docs/MODEL.md) · [English](README.en.md) · [MIT](LICENSE)
+**[在线试算](https://dot1226.github.io/iap-break-even/)** · [离线下载](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) · [示例参数](docs/examples/ai-subscription.json) · [计算口径](docs/MODEL.md) · [English](README.en.md) · [MIT](LICENSE)
 
 </div>
 
-![AI 订阅与充值包示例。单客 ROI 达到 102%，期末累计仍亏损 151 万美元。](docs/assets/dashboard.png)
+![AI 订阅与充值包示例。单客 ROI 达到 166.7%，扣除剩余履约成本后仍亏损约 80 万美元。](docs/assets/dashboard.png)
 
 ## 单客回本了，项目为什么还在亏？
 
@@ -32,9 +32,9 @@ A local-first simulator for subscription apps, in-app purchases and AI token pac
 
 ## 试一遍
 
-直接打开[在线版](https://sunchupeng.github.io/iap-break-even/)即可调整参数。示例文件与离线版通用。在线版使用浏览器本地存储，敏感业务数据建议使用离线版。
+直接打开[在线版](https://dot1226.github.io/iap-break-even/)即可调整参数。示例文件与离线版通用。在线版使用浏览器本地存储，敏感业务数据建议使用离线版。
 
-1. 在 [Releases](https://github.com/sunchupeng/iap-break-even/releases/latest) 下载 `IAP.html` 和 `ai-subscription.json`。用桌面浏览器打开 HTML，点「导入」选择 JSON。无需注册、服务器或 API Key。
+1. 在 [Releases](https://github.com/Dot1226/iap-break-even/releases/latest) 下载 `IAP.html` 和 `ai-subscription.json`。用桌面浏览器打开 HTML，点「导入」选择 JSON。无需注册、服务器或 API Key。
 2. 进入「目标倒推」，点击「将 CPI 设为红线值试算」。在这组参数下，CPI 从 $2.45 降到 $2.00，达到 125% 的目标。
 3. 在「获客」里把基准 CPI 改为 $1.50。展开「查看回本依据与目标进度」，对比累计净利和履约后累计净利。
 4. 换成你的产品参数。先检查订阅价格、续订、退款和渠道费率，再调整 Token 核销率。进入「敏感性分析」观察多项假设一起变化时的结果。

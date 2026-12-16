@@ -1,6 +1,6 @@
 # IAP Break-Even 1.0.0
 
-**[Live demo · 在线试算](https://sunchupeng.github.io/iap-break-even/)** · [Example inputs · 示例下载](https://github.com/sunchupeng/iap-break-even/releases/download/v1.0.0/ai-subscription.json)
+**[Live demo · 在线试算](https://dot1226.github.io/iap-break-even/)** · [Example inputs · 示例下载](https://github.com/Dot1226/iap-break-even/releases/download/v1.0.0/ai-subscription.json)
 
 A subscription app can recover its acquisition cost and still run out of cash. This first public version lets you follow the same cohort from its first install to its last service obligation.
 

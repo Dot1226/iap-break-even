@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { cloneInputs, ModelInputs, PRESETS, runModel, validateAndSanitizeInputs } from './engine';
+import { cases, loadCase } from './cases';
+import { CaseStrip } from './components/CaseStrip';
 import { ParameterSidebar } from './components/ParameterSidebar';
 import { BreakevenBanner } from './components/BreakevenBanner';
 import { OverviewTab } from './components/views/OverviewTab';
@@ -39,7 +41,8 @@ function loadInitialInputs(): ModelInputs {
 }
 
 export function App() {
-  const [inputs, setInputs] = useState<ModelInputs>(() => loadInitialInputs());
+  const [example] = useState(() => loadCase(location.search));
+  const [inputs, setInputs] = useState<ModelInputs>(() => example?.inputs ?? loadInitialInputs());
   const [activeView, setActiveView] = useState<MainViewTab>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [compact, setCompact] = useState(() => window.innerWidth < 1024);
@@ -54,12 +57,13 @@ export function App() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
+    if (example) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(inputs));
     } catch {
       // Ignore quota issues
     }
-  }, [inputs]);
+  }, [inputs, example]);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -71,6 +75,10 @@ export function App() {
   const output = useMemo(() => runModel(inputs), [inputs]);
 
   const handleSelectPreset = (presetId: string) => {
+    if (presetId.startsWith('case:')) {
+      location.assign('?case=' + presetId.slice(5));
+      return;
+    }
     const found = PRESETS.find((p) => p.id === presetId);
     if (!found) return;
     const next = cloneInputs(found.inputs);
@@ -178,11 +186,16 @@ export function App() {
               onClick={() => compact ? drawer.current?.showModal() : setSidebarOpen(!sidebarOpen)}>
               <SlidersHorizontal size={17}/>测算参数
             </button>
-            <select className="template" aria-label="选择业务模板" title={selected?.description}
+            {!example && <select className="template" aria-label="选择业务模板" title={selected?.description}
               value={inputs.presetId} onChange={e => handleSelectPreset(e.target.value)}>
               {!selected && <option value={inputs.presetId}>自定义方案</option>}
               {PRESETS.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
+              <optgroup label="经营案例 · 不覆盖我的方案">
+                {cases.map(c => <option key={c.id} value={'case:'+c.id}>{c.name}</option>)}
+              </optgroup>
+            </select>}
+            {!example && <a className="case-entry" href="?case=cpi">看案例</a>}
+            {example && <span className="text-sm">经营案例</span>}
             <label className="period">
               <CalendarDays size={16}/><select aria-label="财务预测周期" value={inputs.horizonMonths}
                 onChange={e => setInputs({...inputs,horizonMonths:Number(e.target.value) as ModelInputs['horizonMonths']})}>
@@ -190,6 +203,7 @@ export function App() {
               </select>
             </label>
           </div>
+          {example && <CaseStrip example={example} inputs={inputs} output={output}/>}
           <nav className="views" aria-label="分析视图">
             {navTabs.map(tab => <button key={tab.id} aria-current={activeView===tab.id ? 'page' : undefined}
               onClick={() => setActiveView(tab.id)}>{tab.icon}{tab.label}</button>)}

@@ -203,3 +203,24 @@ body:has(dialog[open]) {overflow:hidden}
   .views button {padding-inline:4px;font-size:12px}
   .criteria {padding:6px 12px 10px}
 }
+.case-entry,.case-strip a {color:var(--primary);font-weight:500;white-space:nowrap}
+.case-entry:hover,.case-strip a:hover {text-decoration:underline}
+.case-strip {background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:12px;padding:13px 16px;margin:4px 0}
+.case-strip>div {display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.case-strip>div+div {margin:10px 0 7px;font-size:13px}
+.case-strip select {color:var(--primary);font-weight:600;min-height:30px}
+.case-strip strong {font-size:15px;font-weight:600}
+.case-strip>div:first-child a {margin-left:auto;font-size:13px}
+.case-strip>div+div a {border:1px solid var(--line);border-radius:20px;padding:6px 12px}
+.case-strip a[aria-current] {background:var(--primary);color:white}
+.case-strip b {font-weight:550}
+.case-strip small {color:var(--sub);font-size:12px}
+@media(max-width:680px) {
+  .case-strip {padding:10px 12px}
+  .case-strip strong {order:3;width:100%}
+  .case-strip>div+div {gap:7px}
+  .case-strip>div+div a {padding:6px 9px}
+  .case-strip b {width:100%}
+  .case-strip select {font-size:13px}
+  .toolbar .case-entry {padding-inline:1px}
+}
