@@ -1,0 +1,27 @@
+name: Calculation discrepancy / 计算结果有偏差
+description: Report a reproducible model or workbook discrepancy using synthetic inputs.
+title: "[Model] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use invented numbers. Never upload a real workbook, customer data or credentials. 请使用虚构参数。"
+  - type: input
+    id: version
+    attributes:
+      label: Release or commit / 版本
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Preset and changed fields / 模板及改动
+      description: Include the currency, time horizon, evaluation day and affected month.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected vs observed / 预期与实际
+      description: Give the formula or a small hand calculation if possible.
+    validations:
+      required: true

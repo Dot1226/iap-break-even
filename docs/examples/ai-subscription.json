@@ -1,0 +1,282 @@
+{
+  "projectName": "AI 订阅与充值包 · 12 个月",
+  "presetId": "ai_token_iap",
+  "horizonMonths": 12,
+  "displayCurrency": "USD",
+  "fxRate": 7.17,
+  "acquisition": {
+    "baseCpi": 2.45,
+    "scaleCpiElasticity": 0.06,
+    "organicShareStart": 0.15,
+    "organicShareEnd": 0.32,
+    "organicRampMonths": 8,
+    "organicQualityMultiplier": 1.1,
+    "monthlySpendSchedule": [
+      45625,
+      91250,
+      136875,
+      182500,
+      228125,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750,
+      273750
+    ],
+    "spendRampPreset": {
+      "m1DailySpend": 1500,
+      "peakDailySpend": 9000,
+      "rampMonths": 6
+    }
+  },
+  "funnel": {
+    "mode": "funnel",
+    "directPaidCvr": 0.085,
+    "directModeTrialStartRate": 0.2,
+    "paywallViewRate": 0.85,
+    "trialStartRate": 0.24,
+    "trialToPaidRate": 0.4,
+    "directBuyRate": 0.018,
+    "trialDays": 3,
+    "scaleCvrDilution": 0.03
+  },
+  "skus": {
+    "weekly": {
+      "id": "weekly",
+      "name": "周订阅",
+      "enabled": true,
+      "mixPercent": 40,
+      "price": 9.99,
+      "introPrice": 4.99,
+      "periodDays": 7,
+      "renewalModel": "cliff_decay",
+      "r1": 0.58,
+      "decayRate": 0.88,
+      "anchors": [
+        {
+          "cycle": 1,
+          "retention": 0.6
+        },
+        {
+          "cycle": 4,
+          "retention": 0.44
+        },
+        {
+          "cycle": 12,
+          "retention": 0.25
+        },
+        {
+          "cycle": 26,
+          "retention": 0.14
+        }
+      ],
+      "initialRefundOverride": null
+    },
+    "monthly": {
+      "id": "monthly",
+      "name": "月订阅",
+      "enabled": true,
+      "mixPercent": 40,
+      "price": 19.99,
+      "introPrice": 19.99,
+      "periodDays": 30.416666666666668,
+      "renewalModel": "cliff_decay",
+      "r1": 0.58,
+      "decayRate": 0.85,
+      "anchors": [
+        {
+          "cycle": 1,
+          "retention": 0.56
+        },
+        {
+          "cycle": 3,
+          "retention": 0.4
+        },
+        {
+          "cycle": 6,
+          "retention": 0.27
+        },
+        {
+          "cycle": 12,
+          "retention": 0.16
+        }
+      ],
+      "initialRefundOverride": null
+    },
+    "quarterly": {
+      "id": "quarterly",
+      "name": "季订阅",
+      "enabled": false,
+      "mixPercent": 0,
+      "price": 24.99,
+      "introPrice": 24.99,
+      "periodDays": 91.25,
+      "renewalModel": "cliff_decay",
+      "r1": 0.45,
+      "decayRate": 0.78,
+      "anchors": [
+        {
+          "cycle": 1,
+          "retention": 0.45
+        },
+        {
+          "cycle": 2,
+          "retention": 0.34
+        },
+        {
+          "cycle": 4,
+          "retention": 0.22
+        }
+      ],
+      "initialRefundOverride": null
+    },
+    "annual": {
+      "id": "annual",
+      "name": "年订阅",
+      "enabled": true,
+      "mixPercent": 20,
+      "price": 79.99,
+      "introPrice": 69.99,
+      "periodDays": 365,
+      "renewalModel": "cliff_decay",
+      "r1": 0.32,
+      "decayRate": 0.82,
+      "anchors": [
+        {
+          "cycle": 1,
+          "retention": 0.25
+        },
+        {
+          "cycle": 2,
+          "retention": 0.2
+        }
+      ],
+      "initialRefundOverride": null
+    },
+    "lifetime": {
+      "id": "lifetime",
+      "name": "终身买断",
+      "enabled": false,
+      "mixPercent": 0,
+      "price": 89.99,
+      "introPrice": 89.99,
+      "periodDays": 0,
+      "renewalModel": "cliff_decay",
+      "r1": 0,
+      "decayRate": 0,
+      "anchors": [],
+      "initialRefundOverride": null
+    }
+  },
+  "tokenEconomy": {
+    "enabled": true,
+    "costInputMode": "split",
+    "blendedCostPer1MTokens": 2.4,
+    "inputCostPer1MTokens": 1.25,
+    "outputCostPer1MTokens": 6,
+    "outputTokenShare": 0.25,
+    "cacheHitRate": 0.35,
+    "cacheDiscount": 0.75,
+    "freeInstallGrantTokensK": 80,
+    "freeInstallUtilization": 0.65,
+    "trialExtraTokensK": 180,
+    "subMonthlyTokensM": 1.6,
+    "packsEnabled": true,
+    "packs": [
+      {
+        "id": "pack_s",
+        "name": "轻量 Token 包",
+        "enabled": true,
+        "mixPercent": 45,
+        "price": 4.99,
+        "tokensM": 1
+      },
+      {
+        "id": "pack_m",
+        "name": "标准 Token 包",
+        "enabled": true,
+        "mixPercent": 40,
+        "price": 14.99,
+        "tokensM": 3.5
+      },
+      {
+        "id": "pack_l",
+        "name": "专业大额包",
+        "enabled": true,
+        "mixPercent": 15,
+        "price": 39.99,
+        "tokensM": 10
+      }
+    ],
+    "packUtilizationRate": 0.8,
+    "packRefundRate": 0.025,
+    "packRecognitionDays": 30,
+    "packsPerTransaction": 1,
+    "paygAdExposureRatio": 0,
+    "paygAdFreeTiming": "full_lifecycle",
+    "subTopUpMonthlyBuyRate": 0.24,
+    "subTopUpPacksPerBuyer": 1.35,
+    "paygBuyerCvr": 0.04,
+    "paygInitialPacks": 1,
+    "paygMonthlyRepeatRate": 0.45,
+    "paygRepeatDecay": 0.76,
+    "paygRepeatPacksPerMonth": 1.25
+  },
+  "secondary": {
+    "consumableMonthlyArppu": 0,
+    "consumableAvgOrderValue": 9.99,
+    "freeUserIaaMonthlyArpu": 0,
+    "freeUserAvgActiveMonths": 1
+  },
+  "economics": {
+    "taxMode": "tax_inclusive",
+    "taxRate": 0.06,
+    "initialRefundRate": 0.04,
+    "renewalRefundRate": 0.06,
+    "annualRefundUplift": 0.035,
+    "retentionDefinition": "conditional_net",
+    "refundRevokesSubscriptionRate": 1,
+    "refundServiceUsageRatio": 0.45,
+    "lifetimeActiveMonths": 24,
+    "matureLtvHorizonMonths": 36,
+    "commissionMode": "apple_standard",
+    "customCommissionRate": 0.3,
+    "web2appFixedFee": 0.3,
+    "enableYear2FeeDrop": true,
+    "enableSmallBizCap": true,
+    "appleCnPreferentialEligible": true,
+    "priorYearQualifiedSmallBiz": true,
+    "priorCalendarYearProceeds": 0,
+    "launchMonthOfYear": 1,
+    "freeUserCogsPerInstall": 0.03,
+    "paidSubMonthlyCogs": 0.35,
+    "monthlyKolBudget": 8000,
+    "launchKolBudget": 20000,
+    "creativeAgencyPercent": 0.06,
+    "monthlyPayroll": 95000,
+    "monthlyFixedInfra": 8000,
+    "preLaunchSunkCost": 220000,
+    "storePayoutLagDays": 35,
+    "iaaPayoutLagDays": 45,
+    "adPaymentLagDays": 0
+  },
+  "targets": {
+    "evaluationWindowDays": 180,
+    "targetNetRoi": 1.25,
+    "targetPaybackDays": 90
+  }
+}

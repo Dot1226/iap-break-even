@@ -1,0 +1,16 @@
+name: UI problem or feature request / 界面问题或功能建议
+description: Describe a task you cannot complete in the dashboard.
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do? / 使用场景
+      description: Include browser, version and steps for a bug. Remove business data from screenshots.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a good outcome look like? / 期望结果
+    validations:
+      required: true

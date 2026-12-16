@@ -1,0 +1,219 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { cloneInputs, ModelInputs, PRESETS, runModel, validateAndSanitizeInputs } from './engine';
+import { ParameterSidebar } from './components/ParameterSidebar';
+import { BreakevenBanner } from './components/BreakevenBanner';
+import { OverviewTab } from './components/views/OverviewTab';
+import { UnitEconomicsTab } from './components/views/UnitEconomicsTab';
+import { ReverseSeekTab } from './components/views/ReverseSeekTab';
+import { SensitivityTab } from './components/views/SensitivityTab';
+import { FinancialTablesTab } from './components/views/FinancialTablesTab';
+import { exportModelToExcel } from './utils/excelExport';
+import {
+  Activity,
+  BarChart3,
+  Compass,
+  Download,
+  FileSpreadsheet,
+  Flame,
+  SlidersHorizontal, X, CalendarDays, PencilLine,
+  RotateCcw,
+  Table2,
+  Upload,
+} from 'lucide-react';
+
+const STORAGE_KEY = 'iap_commercial_model_inputs_v2';
+
+type MainViewTab = 'overview' | 'ue' | 'reverse' | 'sensitivity' | 'tables';
+
+function loadInitialInputs(): ModelInputs {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const res = validateAndSanitizeInputs(JSON.parse(raw));
+      if (res.ok) return res.inputs;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return cloneInputs(PRESETS[0].inputs);
+}
+
+export function App() {
+  const [inputs, setInputs] = useState<ModelInputs>(() => loadInitialInputs());
+  const [activeView, setActiveView] = useState<MainViewTab>('overview');
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [compact, setCompact] = useState(() => window.innerWidth < 1024);
+  const drawer = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 1023px)');
+    const resize = () => setCompact(media.matches);
+    media.addEventListener('change', resize);
+    return () => media.removeEventListener('change', resize);
+  }, []);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(inputs));
+    } catch {
+      // Ignore quota issues
+    }
+  }, [inputs]);
+
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    window.setTimeout(() => {
+      setToastMsg((prev) => (prev === msg ? null : prev));
+    }, 2800);
+  };
+
+  const output = useMemo(() => runModel(inputs), [inputs]);
+
+  const handleSelectPreset = (presetId: string) => {
+    const found = PRESETS.find((p) => p.id === presetId);
+    if (!found) return;
+    const next = cloneInputs(found.inputs);
+    next.displayCurrency = inputs.displayCurrency;
+    next.fxRate = inputs.fxRate;
+    if (!window.confirm('切换模板将覆盖当前方案。继续切换？')) return;
+    setInputs(next);
+    showToast(`已切换模板：${found.name}`);
+  };
+
+  const handleReset = () => {
+    if (!window.confirm('恢复当前模板的默认值？这会覆盖当前参数。')) return;
+    const found = PRESETS.find((p) => p.id === inputs.presetId) ?? PRESETS[0];
+    setInputs(cloneInputs(found.inputs));
+    showToast('已重置为当前模板初始参数');
+  };
+
+  const handleExportExcel = () => {
+    try {
+      exportModelToExcel(inputs, output);
+      showToast('已生成 Excel 工作簿，共 7 张表');
+    } catch { showToast('Excel 导出失败，请先保存 JSON 方案并重试'); }
+  };
+
+  const handleExportJson = () => {
+    const blob = new Blob([JSON.stringify(inputs, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${(inputs.projectName || 'iap_model').replace(/[\\/:*?"<>|]/g, '_')}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('已保存当前参数方案 (.json)');
+  };
+
+  const handleImportJson = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const res = validateAndSanitizeInputs(parsed);
+        if (!res.ok) {
+          showToast(`JSON 校验未通过，已拒绝载入：${res.errors[0] || '参数格式非法'}`);
+          return;
+        }
+        setInputs(res.inputs);
+        showToast(`已安全载入方案：${res.inputs.projectName || file.name}`);
+      } catch {
+        showToast('解析 JSON 文件失败');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const navTabs: Array<{ id: MainViewTab; label: string; icon: React.ReactNode }> = [
+    { id: 'overview', label: '经营总览', icon: <BarChart3 className="w-4 h-4" /> },
+    { id: 'ue', label: '单客与 Token', icon: <Activity className="w-4 h-4" /> },
+    { id: 'reverse', label: '目标倒推', icon: <Compass className="w-4 h-4" /> },
+    { id: 'sensitivity', label: '敏感性分析', icon: <Flame className="w-4 h-4" /> },
+    { id: 'tables', label: '财务明细', icon: <Table2 className="w-4 h-4" /> },
+  ];
+
+  const panel = <ParameterSidebar inputs={inputs} onChange={setInputs}
+    tokenSummary={output.unitEconomics.tokenSummary} />;
+  const selected = PRESETS.find(p => p.id === inputs.presetId);
+  return (
+    <div className="studio">
+      <header className="appbar">
+        <div className="brand">
+          <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+            <rect x="2" y="19" width="8" height="14" rx="4" fill="#f9ab00"/>
+            <rect x="13" y="11" width="8" height="22" rx="4" fill="#188038"/>
+            <rect x="24" y="3" width="8" height="30" rx="4" fill="#1a73e8"/>
+          </svg>
+          IAP 测算台
+        </div>
+        <label className="project">
+          <input value={inputs.projectName} aria-label="项目名称" placeholder="未命名方案"
+            onChange={e => setInputs({...inputs, projectName:e.target.value})} />
+          <PencilLine size={15}/>
+        </label>
+        <div className="actions">
+          <div className="segment" role="group" aria-label="显示币种">
+            {(['USD','CNY'] as const).map(c => <button key={c} aria-pressed={inputs.displayCurrency===c}
+              onClick={() => setInputs({...inputs, displayCurrency:c})}>{c}</button>)}
+          </div>
+          <button onClick={handleExportJson} title="保存方案 (.json)" aria-label="保存方案"><Download/><span>保存方案</span></button>
+          <button onClick={() => fileInputRef.current?.click()} title="导入方案 (.json)" aria-label="导入方案"><Upload/><span>导入</span></button>
+          <input ref={fileInputRef} type="file" accept="application/json" hidden onChange={handleImportJson}/>
+          <button onClick={handleReset} title="重置为模板默认值" aria-label="重置为模板默认值"><RotateCcw/></button>
+          <button onClick={handleExportExcel} className="primary" aria-label="导出 Excel"><FileSpreadsheet/><span>导出 Excel</span></button>
+        </div>
+      </header>
+      <div className="workspace">
+        {compact ? <dialog ref={drawer} aria-label="测算参数" className="drawer">
+          <div className="drawerhead">测算参数<button onClick={() => drawer.current?.close()} aria-label="关闭参数面板">查看结果 <X size={18}/></button></div>
+          {panel}
+        </dialog> : <div hidden={!sidebarOpen}>{panel}</div>}
+        <main>
+          <div className="toolbar">
+            <button className="toggle" aria-pressed={!compact && sidebarOpen}
+              onClick={() => compact ? drawer.current?.showModal() : setSidebarOpen(!sidebarOpen)}>
+              <SlidersHorizontal size={17}/>测算参数
+            </button>
+            <select className="template" aria-label="选择业务模板" title={selected?.description}
+              value={inputs.presetId} onChange={e => handleSelectPreset(e.target.value)}>
+              {!selected && <option value={inputs.presetId}>自定义方案</option>}
+              {PRESETS.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+            </select>
+            <label className="period">
+              <CalendarDays size={16}/><select aria-label="财务预测周期" value={inputs.horizonMonths}
+                onChange={e => setInputs({...inputs,horizonMonths:Number(e.target.value) as ModelInputs['horizonMonths']})}>
+                {[12,18,24].map(m => <option key={m} value={m}>{m} 个月</option>)}
+              </select>
+            </label>
+          </div>
+          <nav className="views" aria-label="分析视图">
+            {navTabs.map(tab => <button key={tab.id} aria-current={activeView===tab.id ? 'page' : undefined}
+              onClick={() => setActiveView(tab.id)}>{tab.icon}{tab.label}</button>)}
+          </nav>
+          <div className="report">
+            <BreakevenBanner inputs={inputs} output={output} />
+            {activeView === 'overview' && <OverviewTab inputs={inputs} output={output} />}
+            {activeView === 'ue' && <UnitEconomicsTab inputs={inputs} output={output} onChangeInputs={setInputs} />}
+            {activeView === 'reverse' && (
+              <ReverseSeekTab inputs={inputs} output={output} onChangeInputs={setInputs} />
+            )}
+            {activeView === 'sensitivity' && <SensitivityTab inputs={inputs} />}
+            {activeView === 'tables' && <FinancialTablesTab inputs={inputs} output={output} />}
+          </div>
+        </main>
+      </div>
+
+      {toastMsg && (
+        <div role="status" className="fixed bottom-5 right-5 left-auto max-w-[90vw] z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700">
+          {toastMsg}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
