@@ -32,12 +32,13 @@ The model follows each monthly acquisition cohort through conversion, renewals, 
 
 ### Four investment decisions
 
-| Decision | What to assess |
-| :--- | :--- |
-| **Launch** | Given pricing, development costs and overhead, what subscriber volume and retention would sustain operating profit? |
-| **Continue** | How does actual performance compare with the original assumptions? Can incremental revenue cover the next round of staffing, acquisition and service costs? |
-| **Scale** | Does a larger budget still improve cumulative profit when acquisition gets more expensive, conversion falls or commission tiers change? |
-| **Recover** | When is the cash deficit deepest? After reserving for existing service obligations, when do cumulative profit and cash both recover? |
+**01　Launch**　Estimate the paying audience and retention needed to cover development costs and ongoing operations at the proposed price.
+
+**02　Continue**　Compare actual performance with the original plan. Can incremental revenue cover the next round of staffing, acquisition and service costs?
+
+**03　Scale**　Test whether a larger budget still improves cumulative profit when acquisition gets more expensive, conversion falls or commission tiers change.
+
+**04　Recover**　Identify when the cash deficit peaks. Estimate when both profit and cash recover after allowing for the remaining cost of prepaid services.
 
 <details>
 <summary><strong>Decision method · Total payback and the value of further investment</strong></summary>
@@ -241,18 +242,19 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
 
 ## 从产品立项到投资回收
 
-**IAP Break-Even** 是面向应用开发者、产品负责人和经营团队的开源商业模型。它将用户获取、付费转化、订阅续费与服务成本纳入同一份财务预测，用于评估一个应用的商业可行性、持续投入价值与资金需求。
+**IAP Break-Even** 是面向应用开发者、产品负责人和经营团队的开源商业模型。它将用户获取、付费转化、订阅续费与服务成本纳入同一份财务预测，用于评估应用的商业可行性、持续投入价值与回收周期。
 
-模型按获客月份追踪不同批次用户的收入与成本，分别计算订单、履约和现金流。团队可以用实际数据预测利润和现金缺口，也可以设定评估周期与目标回报，倒推项目所需的获客成本、付费率和续订水平。
+模型按获客月份追踪各批用户的收入与成本，区分账单利润、履约利润与现金流。团队可以用实际数据预测利润和现金缺口，也可以设定评估周期与目标回报，倒推项目所需的获客成本、付费率和续订水平。
 
 ### 四项核心决策
 
-| 决策阶段 | 评估重点 |
-| :--- | :--- |
-| **项目立项** | 给定定价、研发投入与运营成本，项目需要达到怎样的付费规模和留存水平，才有机会持续盈利？ |
-| **持续投入** | 将实际表现与立项假设对照。下一阶段的新增收入，能否覆盖追加的人力、投放和服务成本？ |
-| **规模扩张** | 当获客成本上升、转化率下降或渠道费率变化时，扩大预算还能否改善累计收益？ |
-| **投资回收** | 在收回全部投入之前，资金缺口最大出现在何时？为已售订单预留服务成本后，利润与现金何时能同时回正？ |
+**01　立项评估**　结合定价、研发投入与运营成本，评估项目持续盈利所需的付费规模与留存水平。
+
+**02　持续投入**　对照实际表现与立项假设，判断下一阶段的新增收入能否覆盖追加的人力、投放与服务成本。
+
+**03　规模扩张**　模拟获客成本上升、转化率下降和渠道费率变化，检验扩大预算后累计利润能否继续增长。
+
+**04　投资回收**　识别资金缺口的峰值与出现时间，预留已售订单的服务成本，估算利润和现金均持续回正的月份。
 
 <details>
 <summary><strong>决策方法 · 区分项目总回报与追加投入价值</strong></summary>
