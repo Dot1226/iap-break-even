@@ -1,16 +1,19 @@
-# IAP Break-Even 1.0.0
+# IAP Break-Even 1.1.0 · 9 个经营案例，29 组可复算结果
 
-**[Live demo · 在线试算](https://dot1226.github.io/iap-break-even/)** · [Example inputs · 示例下载](https://github.com/Dot1226/iap-break-even/releases/download/v1.0.0/ai-subscription.json)
+**[在线试算](https://dot1226.github.io/iap-break-even/)** · [中文案例手册](https://github.com/Dot1226/iap-break-even/blob/v1.1.0/docs/SCENARIOS.md) · [English casebook](https://github.com/Dot1226/iap-break-even/blob/v1.1.0/docs/SCENARIOS.en.md) · [Offline HTML](https://github.com/Dot1226/iap-break-even/releases/download/v1.1.0/IAP.html)
 
-A subscription app can recover its acquisition cost and still run out of cash. This first public version lets you follow the same cohort from its first install to its last service obligation.
+## 先试这三笔账
 
-**Quick start** — Download `IAP.html` and open it in a modern desktop browser. The dashboard is in Simplified Chinese. Import `ai-subscription.json` for the worked example. No server, account or API key is required.
+- [AI 订阅的 108 万美元履约成本](https://dot1226.github.io/iap-break-even/?case=cpi&v=1.5) · 第 180 天单客 ROI 达到 166.7%，一年累计账单净利约 28 万美元。把已售订单的未来推理成本等算进去，仍差约 80 万美元。
+- [7 天试用转化](https://dot1226.github.io/iap-break-even/?case=trial&v=44) · 把试用转付费从 34% 调到 44%，基准漏斗每万次安装多 224 人付费。观察项目回本如何从两年内未达标变成第 22 个月。
+- [回款与垫资](https://dot1226.github.io/iap-break-even/?case=cash&v=60) · 从 7 天切换到 60 天，利润不变，完整履约资金峰值多出约 62 万美元。
 
-- Explore weekly, monthly, quarterly and annual plans, lifetime access and AI token packs.
-- Compare bookings, earned revenue and cash across 12, 18 or 24 months.
-- Reapply a target CPI and check what changes after refunds and delivery costs.
-- Export a reusable JSON scenario or a seven-sheet Excel workbook.
+其余案例覆盖人均 Token 用量、充值包核销、首扣退款、周包首续、买量放大和 Web2App 固定手续费。案例参数均为虚构，计算公式沿用上一版。
 
-**中文** — 下载 `IAP.html`，用浏览器打开，再导入 `ai-subscription.json`。尝试把 CPI 从 2.45 美元调到 1.50 美元，展开「查看回本依据与目标进度」，观察账面盈利与履约后亏损为什么能同时出现。
+打开网页或下载 `IAP.html` 后点「看案例」。每个档位有独立链接，切换会重置手动修改。请先「保存方案」导出 JSON。「返回我的方案」可回到原工作区。新域名与旧域名的本地存储独立，可通过已导出的 JSON 迁移。
 
-Scenarios are synthetic. Check channel terms and actual costs before using results for budget decisions. The checksums file covers the HTML and example JSON.
+## Nine decisions, 29 reproducible results
+
+Explore [AI usage](https://dot1226.github.io/iap-break-even/?case=usage&v=2.4), [token pack redemption](https://dot1226.github.io/iap-break-even/?case=packs&v=100), [refunds](https://dot1226.github.io/iap-break-even/?case=refund&v=10), [renewals](https://dot1226.github.io/iap-break-even/?case=renewal&v=72), [ad budgets](https://dot1226.github.io/iap-break-even/?case=scale&v=12000) and [web payment fees](https://dot1226.github.io/iap-break-even/?case=web&v=0.3), plus the three examples above. Each link opens the calculator at the selected input. The underlying model is unchanged. All inputs are illustrative.
+
+The interface is in Simplified Chinese. Open `IAP.html` offline and select **看案例** (Examples). Switching values resets edits in example mode. Use **保存方案** (Save JSON) to keep changes and **导入** (Import) to restore exported scenarios on the new domain. The optional `ai-subscription.json` provides the baseline AI scenario. `SHA256SUMS` covers both files.

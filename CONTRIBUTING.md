@@ -12,6 +12,7 @@ Use Node.js 24 and npm. Run `npm ci`, then `npm run dev`. Create a branch from `
 
 | Change | Where to start |
 | --- | --- |
+| Interactive examples | [Inputs](src/cases.ts), [expected results](src/engine/__tests__/cases.test.ts), [worked examples](docs/SCENARIOS.en.md) |
 | Scenario schema and defaults | [types](src/engine/types.ts), [presets and validation](src/engine/presets.ts) |
 | Renewal, retention and user contribution | [retention](src/engine/retention.ts), [economics](src/engine/economics.ts) |
 | Token packs and service costs | [tokenEconomy](src/engine/tokenEconomy.ts) |

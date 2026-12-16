@@ -1,6 +1,6 @@
 # 从一次安装到累计回本
 
-[返回首页](../README.md) · [示例输入](examples/ai-subscription.json) · [源代码入口](../src/engine/index.ts)
+[返回首页](../README.md) · [9 个经营案例](SCENARIOS.md) · [示例输入](examples/ai-subscription.json) · [源代码入口](../src/engine/index.ts)
 
 ## 先分清三个时间点
 
