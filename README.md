@@ -1,9 +1,9 @@
 <div align="center">
 
-<img src="docs/assets/cover.svg" width="100%" alt="IAP Break-Even · 应用回本测算台">
+<img src="docs/assets/cover.svg" width="100%" alt="IAP Break-Even · 应用商业可行性与投资回收模型">
 
-**一款应用，多久能回本？**<br>
-An open-source simulator for subscription apps and AI products.
+**基于应用内购买（IAP）的商业决策模型**<br>
+An open-source financial model for app viability, growth and investment recovery.
 
 [![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=1967d2)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
 
@@ -14,7 +14,7 @@ An open-source simulator for subscription apps and AI products.
 ---
 
 <details name="language">
-<summary><strong>English user guide</strong></summary>
+<summary><strong>English · Model overview and guide</strong></summary>
 
 <p id="en" align="center">
   <a href="#user-content-en-start">Start</a> ·
@@ -24,16 +24,36 @@ An open-source simulator for subscription apps and AI products.
   <a href="#user-content-en-help">Help</a> · <a href="#user-content-zh">中文</a>
 </p>
 
-## Can you reinvest an annual payment today?
+## From product feasibility to investment recovery
 
-Suppose a customer buys a year of service. The store pays you next month. Inference bills keep arriving for the rest of the year. **How much of that sale can you spend on the next customer?**
+**IAP Break-Even** is an open-source financial model for apps that earn revenue through in-app purchases. It helps founders, product leads and operating teams decide whether to launch, continue investing or expand, and estimate how much cash they need before the project pays back.
 
-IAP Break-Even models subscriptions, in-app purchases, paid acquisition and AI usage together. Start with a price and estimate the cash you need, or set a return target and work backward to a maximum cost per install.
+The model follows each monthly acquisition cohort through conversion, renewals, refunds and service delivery. It separates bookings, earned revenue and cash flow. Teams can forecast outcomes from operating data or work back from a return target to the acquisition costs, conversion rates and renewals they need to validate.
 
-**Try**　[CPI](https://dot1226.github.io/iap-break-even/?case=cpi) · [AI usage](https://dot1226.github.io/iap-break-even/?case=usage) · [Payouts](https://dot1226.github.io/iap-break-even/?case=cash)
+### Four investment decisions
+
+| Decision | What to assess |
+| :--- | :--- |
+| **Launch** | Given pricing, development costs and overhead, what subscriber volume and retention would sustain operating profit? |
+| **Continue** | How does actual performance compare with the original assumptions? Can incremental revenue cover the next round of staffing, acquisition and service costs? |
+| **Scale** | Does a larger budget still improve cumulative profit when acquisition gets more expensive, conversion falls or commission tiers change? |
+| **Recover** | When is the cash deficit deepest? After reserving for existing service obligations, when do cumulative profit and cash both recover? |
 
 <details>
-<summary>Preview the calculator</summary>
+<summary><strong>Decision method · Total payback and the value of further investment</strong></summary>
+
+**Project lifetime**　Include initial development costs, recurring overhead, acquisition budgets and service costs. Check full payback in Overview, then reconcile the cash deficit and outstanding receivables in Financial details.
+
+**Next investment**　Keep historical assumptions and costs identical. Save two scenarios for the same horizon, one at the current scale and another with additional investment. Compare profit after outstanding obligations, peak funding and time to recovery. A more profitable plan may still require more cash than the team can commit.
+
+**Limits**　The comparison depends on the assumptions. For an existing product, reconcile active subscriptions and pending settlements with actual records. Evaluate demand, alternative uses of the team's time and any contractual obligations on exit separately.
+
+</details>
+
+**Scenarios**　[Conversion](https://dot1226.github.io/iap-break-even/?case=trial) · [Scale](https://dot1226.github.io/iap-break-even/?case=scale) · [Cash flow](https://dot1226.github.io/iap-break-even/?case=cash)
+
+<details>
+<summary>Preview the financial dashboard</summary>
 
 ![The input panel, payback milestones and monthly trends for a fictional app](docs/assets/dashboard.png)
 
@@ -45,16 +65,16 @@ IAP Break-Even models subscriptions, in-app purchases, paid acquisition and AI u
 
 **Offline**　Download [IAP.html](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) and open it in a desktop browser. To start from a saved example, download `ai-subscription.json` from the [same release](https://github.com/Dot1226/iap-break-even/releases/latest) and choose 导入 (Import).
 
-### Walk through a decision
+### Build a project assessment
 
-1. **Save a baseline.** In your normal workspace, use 保存方案 (Save JSON). Open the [trial example](https://dot1226.github.io/iap-break-even/?case=trial) and select different conversion rates to compare new subscriptions and profit after remaining service costs.
-2. **Enter your own data.** Select 返回我的方案 (Return to my workspace). Under 测算参数 (Inputs), enter acquisition cost, prices, conversion and renewals. Choose a 12, 18 or 24 month forecast.
-3. **Find a bid.** Set the evaluation day and target ROI under 目标 (Targets). In 目标倒推 (Goal seek), use 将 CPI 设为红线值试算 to apply a feasible CPI ceiling. Check the new results in 经营总览 (Overview).
-4. **Check cash needs.** Compare monthly and cumulative results. Inspect peak funding and the cost of serving existing orders. Stress-test higher costs and lower conversion together in 敏感性分析 (Sensitivity).
+1. **Establish the baseline.** Choose a 12, 18 or 24 month horizon. In 成本 (Costs), enter initial investment, payroll and infrastructure, then set ad payment and store payout delays.
+2. **Model revenue and delivery.** Enter acquisition budgets, conversion, plan prices and renewals. For AI products, estimate usage across free access, trials, subscriptions and top-ups. Use 保存方案 (Save JSON) to preserve the baseline.
+3. **Test feasibility.** Set the evaluation day, target ROI and payback deadline in 目标 (Targets). Under 目标倒推 (Goal seek), use 将 CPI 设为红线值试算 to apply a feasible CPI ceiling. Return to 经营总览 (Overview) to check full project payback.
+4. **Compare investment plans.** Change the budget or pricing and save a second scenario. Export both to Excel and compare cumulative profit, remaining obligations and the funding gap. In 敏感性分析 (Sensitivity), test rising costs and falling conversion together.
 
 > Example mode leaves your regular workspace untouched. Switching example values resets edits. Save a JSON copy first if you want to keep changes. All examples are fictional. See the [casebook](docs/SCENARIOS.en.md) for assumptions and calculations.
 
-<h2 id="en-features">Features and inputs</h2>
+<h2 id="en-features">Model inputs and assumptions</h2>
 
 | Input panel | What you can model |
 | :--- | :--- |
@@ -77,7 +97,7 @@ IAP Break-Even models subscriptions, in-app purchases, paid acquisition and AI u
 
 </details>
 
-<h2 id="en-results">Read the results</h2>
+<h2 id="en-results">Profitability and payback</h2>
 
 Open 查看回本依据与目标进度 (Payback details) in the overview. The four milestones answer different questions.
 
@@ -88,7 +108,7 @@ Open 查看回本依据与目标进度 (Payback details) in the overview. The fo
 | **L3 · Operations** | When does monthly profit stay positive after payroll and fixed overhead? |
 | **L4 · Payback** | Can cumulative profit and cash recover after initial spending, earlier losses and the remaining cost of prepaid orders? |
 
-**Contribution ROI = net contribution per paid install ÷ CPI.** At 100% the install has recovered its acquisition cost. Company payback also depends on overhead, service obligations and settlement.
+**Contribution ROI = net contribution per paid install ÷ CPI.** At 100% the install has recovered its acquisition cost. Project payback also depends on overhead, service obligations and settlement.
 
 - **单客与 Token · Unit economics** shows which plans contribute least and what each pack earns after redemption.
 - **目标倒推 · Goal seek** finds feasible inputs. Apply the suggested value to test the payback deadline.
@@ -209,7 +229,7 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
 </details>
 
 <details name="language" open>
-<summary><strong>中文使用指南</strong></summary>
+<summary><strong>简体中文 · 模型概览与使用指南</strong></summary>
 
 <p id="zh" align="center">
   <a href="#user-content-zh-start">上手</a> ·
@@ -219,16 +239,36 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
   <a href="#user-content-zh-help">帮助</a> · <a href="#user-content-en">English</a>
 </p>
 
-## 收到年费，就能加预算吗？
+## 从产品立项到投资回收
 
-假设用户今天买了一年会员，渠道下个月才打款，算力成本还要逐月支付。**卖出订单、实现盈利、收回现金，可能发生在三个不同的时间点。**
+**IAP Break-Even** 是面向应用开发者、产品负责人和经营团队的开源商业模型。它将用户获取、付费转化、订阅续费与服务成本纳入同一份财务预测，用于评估一个应用的商业可行性、持续投入价值与资金需求。
 
-IAP Break-Even 帮你把订阅、内购、买量和 AI 用量放进同一份预测。可以从一份定价方案出发，观察每月的利润与现金缺口，也可以先定回报目标，倒推每次安装最多能花多少钱。
+模型按获客月份追踪不同批次用户的收入与成本，分别计算订单、履约和现金流。团队可以用实际数据预测利润和现金缺口，也可以设定评估周期与目标回报，倒推项目所需的获客成本、付费率和续订水平。
 
-**试算案例**　[获客出价](https://dot1226.github.io/iap-break-even/?case=cpi) · [AI 额度](https://dot1226.github.io/iap-break-even/?case=usage) · [回款账期](https://dot1226.github.io/iap-break-even/?case=cash)
+### 四项核心决策
+
+| 决策阶段 | 评估重点 |
+| :--- | :--- |
+| **项目立项** | 给定定价、研发投入与运营成本，项目需要达到怎样的付费规模和留存水平，才有机会持续盈利？ |
+| **持续投入** | 将实际表现与立项假设对照。下一阶段的新增收入，能否覆盖追加的人力、投放和服务成本？ |
+| **规模扩张** | 当获客成本上升、转化率下降或渠道费率变化时，扩大预算还能否改善累计收益？ |
+| **投资回收** | 在收回全部投入之前，资金缺口最大出现在何时？为已售订单预留服务成本后，利润与现金何时能同时回正？ |
 
 <details>
-<summary>查看测算台截图</summary>
+<summary><strong>决策方法 · 区分项目总回报与追加投入价值</strong></summary>
+
+**项目全周期**　录入前期研发投入、每月固定支出、获客预算和履约成本。用「经营总览」核对累计回本月份，再用「财务明细」检查现金缺口和渠道应收款。
+
+**下一阶段**　保留已发生的投入和相同的历史假设，分别保存维持当前规模与追加投入两份方案。使用同一预测期，比较履约后累计净利的差额、资金峰值和回收时间。如果追加投入预期增加利润，却让资金缺口超过可用预算，就需要重新评估投入节奏。
+
+**结论边界**　两份方案的差额取决于输入假设。对已上线的产品，还需核对存量订阅、待结算款项和真实运营数据。市场需求、团队机会成本以及停止运营涉及的合同义务，需要另行评估。
+
+</details>
+
+**情景分析**　[订阅转化](https://dot1226.github.io/iap-break-even/?case=trial) · [规模扩张](https://dot1226.github.io/iap-break-even/?case=scale) · [现金流](https://dot1226.github.io/iap-break-even/?case=cash)
+
+<details>
+<summary>预览经营分析面板</summary>
 
 ![测算台的参数面板、回本进度与月度趋势，画面为虚构示例](docs/assets/dashboard.png)
 
@@ -236,22 +276,22 @@ IAP Break-Even 帮你把订阅、内购、买量和 AI 用量放进同一份预�
 
 <h2 id="zh-start">快速上手</h2>
 
-**在线使用**　[打开测算台](https://dot1226.github.io/iap-break-even/)，从顶部选择通用订阅、AI 订阅与充值、免费试用转年付或 Web2App。无需注册或 API Key。
+**在线使用**　[打开测算台](https://dot1226.github.io/iap-break-even/)，选择通用订阅、AI 订阅与充值、免费试用转年付或 Web2App 模板。无需注册或 API Key。
 
 **离线使用**　下载 [IAP.html](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)，用桌面浏览器打开即可。首次体验可以从[发布页](https://github.com/Dot1226/iap-break-even/releases/latest)同时下载 `ai-subscription.json`，点击「导入」载入方案。
 
-### 跟着做一次试算
+### 建立一份项目评估
 
-1. **先保留基准。** 在常规工作区点击「保存方案」导出 JSON。打开[试用转付费案例](https://dot1226.github.io/iap-break-even/?case=trial)，在顶部切换转化率，观察新增订阅和履约后净利怎样变化。
-2. **换成自己的数据。** 点击「返回我的方案」，在「测算参数」里填投放成本、付费率、订阅价格和续订率。选 12、18 或 24 个月预测期。
-3. **找到出价上限。** 在「目标」里设置评估窗口和目标 ROI。打开「目标倒推」，有可行值时点击「将 CPI 设为红线值试算」，再回「经营总览」核对结果。
-4. **检查资金能否撑到回本。** 切换月度与累计视图，查看垫资峰值和未来履约成本。用「敏感性分析」检查成本上升与转化下降同时发生时的结果。
+1. **建立基准方案。** 选择 12、18 或 24 个月预测期。在「成本」中填入前期投入、人员和基础设施开支，设置广告付款与渠道回款周期。
+2. **构建收入与成本假设。** 填入获客预算、付费漏斗、各档价格和续订率。AI 应用还需估算免费、试用、订阅及充值用量。点击「保存方案」保留基准 JSON。
+3. **检验商业可行性。** 在「目标」中设定评估窗口、目标 ROI 和回收期限。在「目标倒推」中查看可行范围，有可用值时点击「将 CPI 设为红线值试算」，再回到「经营总览」核对整体回收期。
+4. **比较不同投入方案。** 改变预算或定价，另存一份方案。对照两份 Excel 中的累计净利、剩余履约成本与现金缺口，在「敏感性分析」中检验成本上升与转化下降同时发生的影响。
 
 > **示例模式** 不会覆盖常规工作区。切换档位会重置手动修改，想要保留请先保存 JSON。所有示例均为虚构参数，[案例手册](docs/SCENARIOS.md)列出了每组假设和计算过程。
 
-<h2 id="zh-features">功能与参数</h2>
+<h2 id="zh-features">模型构成与关键假设</h2>
 
-| 设置入口 | 适合解决的问题 |
+| 模块 | 关键假设与分析范围 |
 | :--- | :--- |
 | [获客](https://dot1226.github.io/iap-break-even/?case=scale) | 按月规划投放，设置预算爬坡、自然量和放量后的成本溢价，比较不同投放规模。 |
 | [漏斗](https://dot1226.github.io/iap-break-even/?case=trial) | 已有安装付费率可以直接填写。需要拆解时，分别设置付费墙曝光、试用开启、转付费和直接购买。 |
@@ -272,9 +312,9 @@ IAP Break-Even 帮你把订阅、内购、买量和 AI 用量放进同一份预�
 
 </details>
 
-<h2 id="zh-results">怎么看结果</h2>
+<h2 id="zh-results">盈利能力与投资回收</h2>
 
-在「经营总览」展开「查看回本依据与目标进度」。四个判断分别回答四个问题。
+在「经营总览」展开「查看回本依据与目标进度」，可依次核对单客经济性、投放贡献、经营利润与累计回收。
 
 | 层级 | 判断依据 |
 | :--- | :--- |
@@ -283,7 +323,7 @@ IAP Break-Even 帮你把订阅、内购、买量和 AI 用量放进同一份预�
 | **L3 经营** | 再扣除工资和固定开支后，从哪一月起能持续盈利？ |
 | **L4 累计** | 加上前期投入和历史亏损，预留已售订单剩余成本，再看利润与现金能否持续回正。 |
 
-**单客净贡献 ROI = 每次买量安装的净贡献 ÷ CPI。** 100% 对应收回获客成本。公司级回本还要核对固定支出、剩余履约与实际回款。
+**单客净贡献 ROI = 每次买量安装的净贡献 ÷ CPI。** 100% 表示收回获客成本。项目整体回本还要核对固定支出、剩余履约与实际回款。
 
 - **单客与 Token**　找出贡献较低的订阅档位，核对充值包净收入、核销成本和每包贡献。
 - **目标倒推**　从目标回报反推可行输入，回填后检查是否满足回本期限。
@@ -367,7 +407,7 @@ console.log({
 
 </details>
 
-<h2 id="zh-help">使用帮助</h2>
+<h2 id="zh-help">使用与常见问题</h2>
 
 <details>
 <summary><strong>换浏览器后方案不见了，怎么恢复？</strong></summary>
@@ -399,7 +439,7 @@ JSON 用于恢复输入。Excel 用于复核，包含参数、单客与倒推、
 
 参数应按实际渠道结算和用量校准。发现计算差异时，欢迎附上模板、改动字段、月份、预期公式与实际结果，[提交可复算的问题](https://github.com/Dot1226/iap-break-even/issues/new/choose)。
 
-[回到顶部](#readme) · [切换 English](#user-content-en)
+[回到顶部](#readme) · [English](#user-content-en)
 
 </details>
 

@@ -1,30 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="228" viewBox="0 0 1080 228" role="img" aria-labelledby="title desc">
-  <title id="title">IAP Break-Even</title>
-  <desc id="desc">Subscription economics, AI costs and cash flow. A rising contribution curve crosses the cost line.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="268" viewBox="0 0 1200 268" role="img" aria-labelledby="title desc">
+  <title id="title">IAP Break-Even · App Economics</title>
+  <desc id="desc">A financial model for in-app purchases. Illustrative cumulative cash flows under three operating scenarios cross the recovery threshold at different times.</desc>
   <defs>
-    <linearGradient id="bg" x2="1" y2=".2"><stop stop-color="#101f39"/><stop offset="1" stop-color="#142e51"/></linearGradient>
-    <linearGradient id="area" x2="0" y2="1"><stop stop-color="#51ead3" stop-opacity=".32"/><stop offset="1" stop-color="#51ead3" stop-opacity="0"/></linearGradient>
-    <linearGradient id="grid" x2="1" y2="0"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient>
-    <pattern id="paper" width="52" height="42" patternUnits="userSpaceOnUse"><path d="M52 0H0V42" fill="none" stroke="#a9c7e6" stroke-opacity=".25"/></pattern>
-    <mask id="fade"><path fill="url(#grid)" d="M482 0h562v218H482z"/></mask>
+    <linearGradient id="paper" x2="1" y2=".4">
+      <stop stop-color="#0c1928"/><stop offset="1" stop-color="#122f3d"/>
+    </linearGradient>
+    <linearGradient id="band" x2="1" y2="0">
+      <stop stop-color="#57c3b9" stop-opacity="0"/><stop offset="1" stop-color="#57c3b9" stop-opacity=".17"/>
+    </linearGradient>
+    <clipPath id="edge"><rect width="1200" height="268" rx="15"/></clipPath>
   </defs>
-  <rect width="1080" height="228" rx="18" fill="url(#bg)"/>
-  <g mask="url(#fade)"><path fill="url(#paper)" d="M480 0h560v212H480z"/></g>
-  <g stroke-linecap="round" stroke-width="9">
-    <path d="M55 68V57" stroke="#ffbc54"/>
-    <path d="M70 68V49" stroke="#49dbb1"/>
-    <path d="M85 68V40" stroke="#5797ff"/>
+  <g clip-path="url(#edge)">
+    <path d="M0 0H1200V268H0Z" fill="url(#paper)"/>
+    <g fill="none" stroke="#739eab" stroke-opacity=".17">
+      <path d="M618 33H1200M618 77H1200M618 165H1200M618 209H1200M618 253H1200"/>
+      <path d="M634 0V268M718 0V268M802 0V268M886 0V268M970 0V268M1054 0V268M1138 0V268"/>
+    </g>
+    <path d="M634 143C688 203 747 198 826 143S966 67 1020 61S1139 29 1210 3L1210 128C1100 140 1029 168 954 179S740 252 634 143Z" fill="url(#band)"/>
+    <g fill="none">
+      <path d="M618 121H1200" stroke="#d2e5ea" stroke-opacity=".6" stroke-dasharray="4 6"/>
+      <path d="M634 143C688 203 747 198 826 143S966 67 1020 61S1139 29 1210 3" stroke="#72b5bf" stroke-width="2"/>
+      <path d="M634 143C740 252 879 190 954 179S1100 140 1210 128" stroke="#78a4b4" stroke-width="2" stroke-dasharray="9 6"/>
+      <path d="M634 143C718 224 784 203 876 161S936 135 970 121S1074 93 1210 42" stroke="#74e1ce" stroke-width="4.5"/>
+      <path d="M970 121V253" stroke="#e8ce93" stroke-width="1.5" stroke-dasharray="3 5"/>
+    </g>
+    <circle cx="970" cy="121" r="17" fill="#f4d8a0" opacity=".16"/>
+    <circle cx="970" cy="121" r="7.5" fill="#f3d8a0" stroke="#102638" stroke-width="2"/>
+    <g font-family="Arial,Helvetica,sans-serif">
+      <path d="M59 54H99" stroke="#ddc492" stroke-width="3"/>
+      <text x="117" y="61" font-size="19" letter-spacing="4.5" fill="#ddc492">APP ECONOMICS</text>
+      <text x="56" y="154" fill="#f4f7f5" font-size="77" letter-spacing="-2.7" font-weight="600">IAP Break-Even</text>
+      <text x="60" y="212" font-size="25" letter-spacing=".35" fill="#bad1db">Viability · Capital requirements · Payback</text>
+    </g>
   </g>
-  <g font-family="Arial,Helvetica,sans-serif">
-    <text x="50" y="142" font-weight="700" font-size="65" letter-spacing="-2.6" fill="#ffffff">IAP Break-Even</text>
-    <text x="53" y="186" font-size="24" letter-spacing=".35" fill="#bbd1eb">Subscriptions · AI costs · Cash flow</text>
-  </g>
-  <path d="M580 191C661 186 709 145 777 116S902 93 1014 33V214H580Z" fill="url(#area)"/>
-  <g fill="none" stroke-linecap="round">
-    <path d="M580 145 777 116 1014 81" stroke="#ffc568" stroke-width="3" stroke-dasharray="8 9"/>
-    <path d="M580 191C661 186 709 145 777 116S902 93 1014 33" stroke="#5ae7cb" stroke-width="5"/>
-    <path d="M777 121V197" stroke="#b8d4f2" stroke-width="2" stroke-dasharray="3 7"/>
-  </g>
-  <circle cx="777" cy="116" r="22" fill="#52f5cf" opacity=".18"/>
-  <circle cx="777" cy="116" r="9" fill="#1a9989" stroke="white" stroke-width="4"/>
 </svg>
