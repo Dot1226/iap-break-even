@@ -7,7 +7,7 @@ An open-source simulator for subscription apps and AI products.
 
 [![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=1967d2)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
 
-**[在线试算&nbsp;·&nbsp;Demo](https://dot1226.github.io/iap-break-even/)** · [离线下载&nbsp;·&nbsp;HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)　 [简体中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
+**[试算&nbsp;Demo](https://dot1226.github.io/iap-break-even/)** · [下载&nbsp;HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) | [中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
 
 </div>
 
