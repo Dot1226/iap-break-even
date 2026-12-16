@@ -30,7 +30,7 @@ Suppose a customer buys a year of service. The store pays you next month. Infere
 
 IAP Break-Even models subscriptions, in-app purchases, paid acquisition and AI usage together. Start with a price and estimate the cash you need, or set a return target and work backward to a maximum cost per install.
 
-**Try a question**　[Acquisition costs](https://dot1226.github.io/iap-break-even/?case=cpi) · [AI allowances](https://dot1226.github.io/iap-break-even/?case=usage) · [Payout delays](https://dot1226.github.io/iap-break-even/?case=cash)
+**Try**　[CPI](https://dot1226.github.io/iap-break-even/?case=cpi) · [AI usage](https://dot1226.github.io/iap-break-even/?case=usage) · [Payouts](https://dot1226.github.io/iap-break-even/?case=cash)
 
 <details>
 <summary>Preview the calculator</summary>
@@ -225,7 +225,7 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
 
 IAP Break-Even 帮你把订阅、内购、买量和 AI 用量放进同一份预测。可以从一份定价方案出发，观察每月的利润与现金缺口，也可以先定回报目标，倒推每次安装最多能花多少钱。
 
-**从一个问题开始**　[获客出价](https://dot1226.github.io/iap-break-even/?case=cpi) · [AI 额度](https://dot1226.github.io/iap-break-even/?case=usage) · [回款账期](https://dot1226.github.io/iap-break-even/?case=cash)
+**试算案例**　[获客出价](https://dot1226.github.io/iap-break-even/?case=cpi) · [AI 额度](https://dot1226.github.io/iap-break-even/?case=usage) · [回款账期](https://dot1226.github.io/iap-break-even/?case=cash)
 
 <details>
 <summary>查看测算台截图</summary>
