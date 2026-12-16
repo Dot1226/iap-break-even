@@ -7,92 +7,406 @@ An open-source simulator for subscription apps and AI products.
 
 [![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=1967d2)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
 
-**[在线试算 · Demo](https://dot1226.github.io/iap-break-even/)** · [离线下载 · HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)　｜　[简体中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
+**[在线试算&nbsp;·&nbsp;Demo](https://dot1226.github.io/iap-break-even/)** · [离线下载&nbsp;·&nbsp;HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)　 [简体中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
 
 </div>
 
 ---
 
 <details name="language">
-<summary><strong>When does your app break even?</strong></summary>
+<summary><strong>English user guide</strong></summary>
 
-<div id="en" align="center"><strong>English</strong> · <a href="#user-content-zh">简体中文</a></div>
+<p id="en" align="center">
+  <a href="#user-content-en-start">Start</a> ·
+  <a href="#user-content-en-features">Features</a> ·
+  <a href="#user-content-en-results">Results</a> ·
+  <a href="#user-content-en-code">Code</a> ·
+  <a href="#user-content-en-help">Help</a> · <a href="#user-content-zh">中文</a>
+</p>
 
-A customer pays for a year today. Your inference bills arrive every month, and the store pays out on its own schedule. **How much of that sale can you spend on the next customer?**
+## Can you reinvest an annual payment today?
 
-IAP Break-Even follows subscriptions from the first paid install through trials, renewals, refunds and settlement. Compare projected profit with the cash you need to keep serving existing customers.
+Suppose a customer buys a year of service. The store pays you next month. Inference bills keep arriving for the rest of the year. **How much of that sale can you spend on the next customer?**
 
-### Explore a question
+IAP Break-Even models subscriptions, in-app purchases, paid acquisition and AI usage together. Start with a price and estimate the cash you need, or set a return target and work backward to a maximum cost per install.
 
-| Question | What to change |
-| :--- | :--- |
-| [What can I bid?](https://dot1226.github.io/iap-break-even/?case=cpi) | Conversion and renewals |
-| [Raise AI limits?](https://dot1226.github.io/iap-break-even/?case=usage) | Usage and redemption |
-| [Cash needed?](https://dot1226.github.io/iap-break-even/?case=cash) | Spend and payout delays |
-
-All examples are fictional. [Browse the assumptions and calculations →](docs/SCENARIOS.en.md)
-
-### Try it with your own numbers
-
-1. **Pick a model.** Open the [calculator](https://dot1226.github.io/iap-break-even/) or download the [offline HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html). The calculator interface is in Simplified Chinese.
-2. **Change one input.** Use 测算参数 (Inputs) to enter prices, acquisition costs or renewal rates. Compare monthly profit with cumulative cash in 经营总览 (Overview).
-3. **Work backward.** Set a return target in 目标倒推 (Goal seek) and test the suggested bid. Save your inputs as JSON or export the results to Excel.
+**Try a question**　[Acquisition costs](https://dot1226.github.io/iap-break-even/?case=cpi) · [AI allowances](https://dot1226.github.io/iap-break-even/?case=usage) · [Payout delays](https://dot1226.github.io/iap-break-even/?case=cash)
 
 <details>
 <summary>Preview the calculator</summary>
 
-![Calculator with synthetic inputs, payback milestones and monthly cash trends](docs/assets/dashboard.png)
+![The input panel, payback milestones and monthly trends for a fictional app](docs/assets/dashboard.png)
 
 </details>
 
-No account or API key is required. Calculations run in the browser. Export your inputs before clearing browser storage. The Excel workbook includes a full copy of your inputs.
+<h2 id="en-start">Quick start</h2>
 
-[Interface guide](README.en.md) · [Example JSON](docs/examples/ai-subscription.json) · [Model tests](src/engine/__tests__/cases.test.ts)
+**Online**　[Open the calculator](https://dot1226.github.io/iap-break-even/). Choose subscriptions, AI with token top-ups, annual trials or Web2App. No sign-up or API key is required. The calculator interface is in Simplified Chinese. Use the [English control guide](README.en.md) for translations.
+
+**Offline**　Download [IAP.html](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) and open it in a desktop browser. To start from a saved example, download `ai-subscription.json` from the [same release](https://github.com/Dot1226/iap-break-even/releases/latest) and choose 导入 (Import).
+
+### Walk through a decision
+
+1. **Save a baseline.** In your normal workspace, use 保存方案 (Save JSON). Open the [trial example](https://dot1226.github.io/iap-break-even/?case=trial) and select different conversion rates to compare new subscriptions and profit after remaining service costs.
+2. **Enter your own data.** Select 返回我的方案 (Return to my workspace). Under 测算参数 (Inputs), enter acquisition cost, prices, conversion and renewals. Choose a 12, 18 or 24 month forecast.
+3. **Find a bid.** Set the evaluation day and target ROI under 目标 (Targets). In 目标倒推 (Goal seek), use 将 CPI 设为红线值试算 to apply a feasible CPI ceiling. Check the new results in 经营总览 (Overview).
+4. **Check cash needs.** Compare monthly and cumulative results. Inspect peak funding and the cost of serving existing orders. Stress-test higher costs and lower conversion together in 敏感性分析 (Sensitivity).
+
+> Example mode leaves your regular workspace untouched. Switching example values resets edits. Save a JSON copy first if you want to keep changes. All examples are fictional. See the [casebook](docs/SCENARIOS.en.md) for assumptions and calculations.
+
+<h2 id="en-features">Features and inputs</h2>
+
+| Input panel | What you can model |
+| :--- | :--- |
+| [获客 · Acquisition](https://dot1226.github.io/iap-break-even/?case=scale) | Monthly budgets, spend ramps, organic traffic and the increase in CPI as spend grows. |
+| [漏斗 · Funnel](https://dot1226.github.io/iap-break-even/?case=trial) | Enter a known install-to-paid rate or split it into paywall reach, trial starts, conversion and direct purchases. |
+| [SKU · Plans](https://dot1226.github.io/iap-break-even/?case=renewal) | Weekly, monthly, quarterly and annual plans plus lifetime access. Separate introductory pricing, first renewal and later retention. |
+| [Token · Usage](https://dot1226.github.io/iap-break-even/?case=packs) | Free usage, trials, subscriber allowances and top-ups. Price input and output separately and account for cached inputs. |
+| [成本 · Costs](https://dot1226.github.io/iap-break-even/?case=refund) | Initial and renewal refunds, taxes, commission, overhead, payout timing and [flat web checkout fees](https://dot1226.github.io/iap-break-even/?case=web). |
+| [目标 · Targets](https://dot1226.github.io/iap-break-even/?case=cpi) | Choose the evaluation day, contribution ROI and payback deadline. Explore feasible bids, conversion, first renewal and spend. |
+
+<details>
+<summary><strong>How do I separate subscription costs from top-up margins?</strong></summary>
+
+- Use a blended cost per million tokens when only an aggregate invoice is available. Otherwise enter input and output prices, output share and the cache discount separately.
+- Estimate actual usage for free, trial and subscribed users. K means thousands of tokens and M means millions. A plan allowance can exceed actual use.
+- Model subscriber top-ups and purchases by other users separately. Compare expected and full redemption for each pack.
+- Subtract the cost of tokens redeemed from that pack's net receipts. Total API costs also include the free, trial and subscription allowances.
+
+[Change monthly usage](https://dot1226.github.io/iap-break-even/?case=usage) · [Test full redemption](https://dot1226.github.io/iap-break-even/?case=packs&v=100)
+
+</details>
+
+<h2 id="en-results">Read the results</h2>
+
+Open 查看回本依据与目标进度 (Payback details) in the overview. The four milestones answer different questions.
+
+| Level | What to check |
+| :--- | :--- |
+| **L1 · Install** | Does contribution per paid install cover acquisition cost? Check the target day and whether later costs reverse an early gain. |
+| **L2 · Marketing** | Does monthly contribution stay positive after variable costs and marketing? |
+| **L3 · Operations** | When does monthly profit stay positive after payroll and fixed overhead? |
+| **L4 · Payback** | Can cumulative profit and cash recover after initial spending, earlier losses and the remaining cost of prepaid orders? |
+
+**Contribution ROI = net contribution per paid install ÷ CPI.** At 100% the install has recovered its acquisition cost. Company payback also depends on overhead, service obligations and settlement.
+
+- **单客与 Token · Unit economics** shows which plans contribute least and what each pack earns after redemption.
+- **目标倒推 · Goal seek** finds feasible inputs. Apply the suggested value to test the payback deadline.
+- **敏感性分析 · Sensitivity** compares downside, baseline and upside scenarios and shows how budget and CPI interact.
+- **财务明细 · Financial details** reconciles bookings, service delivery and cash. Compare acquisition cohorts to see which months still need time to recover.
+
+[Worked examples](docs/SCENARIOS.en.md) · [Input JSON](docs/examples/ai-subscription.json) · [Methodology in Chinese](docs/MODEL.md)
+
+<h2 id="en-code">Integration and scripting</h2>
+
+Use a link for a public example, a local script to compare bids or the TypeScript engine inside your own interface. Calculations run locally without a hosted API.
+
+<details>
+<summary><strong>Link to a specific example</strong> · URL parameters</summary>
+
+[Open the trial example at a preset conversion rate](https://dot1226.github.io/iap-break-even/?case=trial&v=44)
+
+```text
+https://dot1226.github.io/iap-break-even/?case=trial&v=44
+```
+
+`case` selects an example and `v` selects an allowed value. Here `44` means 44%. Omitting the value or using an unsupported one loads the first option for that example. See the [list of values](src/cases.ts).
+
+Links select public presets. To share manual edits, export JSON and review it for sensitive data first.
+
+</details>
+
+<details>
+<summary><strong>Run locally and compare bids</strong> · Node.js</summary>
+
+Use Git, Node.js 24 and npm.
+
+```sh
+git clone https://github.com/Dot1226/iap-break-even.git
+cd iap-break-even
+npm ci
+npm run dev
+```
+
+Open [127.0.0.1:5173](http://127.0.0.1:5173). In a second terminal in the repository root, build and run the [comparison script](docs/examples/compare.mjs). The script can also run without the web server.
+
+```sh
+npx --no-install esbuild docs/examples/compare.mjs --bundle --platform=node --outfile=dist/compare.cjs
+node dist/compare.cjs
+node dist/compare.cjs docs/examples/ai-subscription.json 1.5 2
+```
+
+The first invocation compares baseline CPI with a 10% decrease and increase. The next invocation runs two explicit bids. Replace the file path with a scenario exported via 保存方案 (Save JSON).
+
+The JSON array reports `unitROI` as a ratio where `1` means 100%. `afterServiceUSD` deducts remaining service costs. `peakFundingUSD` includes outstanding obligations. `paybackMonth` is `null` when the model cannot report a full payback month.
+
+</details>
+
+<details>
+<summary><strong>Call the engine from source</strong> · TypeScript</summary>
+
+Place this example under `src/`. Clone the preset before editing. Validate external JSON before passing it to the model as well.
+
+```ts
+import { PRESETS, cloneInputs, runModel, validateAndSanitizeInputs } from './engine';
+
+const input = cloneInputs(PRESETS[0].inputs);
+input.acquisition.baseCpi = 2;
+input.targets.targetNetRoi = 1.25;
+
+const checked = validateAndSanitizeInputs(input);
+if (!checked.ok) throw new Error(checked.errors.join('\n'));
+
+const { totals, reverseSeek, monthly } = runModel(checked.inputs);
+console.log({
+  months: monthly.length,
+  maxCpiUSD: reverseSeek.maxAllowableCpiPaid,
+  peakFundingUSD: totals.fullObligationPeakCashBurn,
+  afterServiceUSD: totals.postFulfillmentCumulativeProfit,
+});
+```
+
+`targets.targetNetRoi` is a ratio, so `1.25` means 125%. Plan `mixPercent` uses percentage points. The model returns unit economics, monthly records, totals, payback milestones, reverse targets and acquisition cohorts.
+
+[Type definitions](src/engine/types.ts) · [Validation and presets](src/engine/presets.ts) · [Engine entry point](src/engine/index.ts)
+
+</details>
+
+<h2 id="en-help">Help</h2>
+
+<details>
+<summary><strong>How can I restore a scenario on another device?</strong></summary>
+
+The regular workspace uses browser storage when available. Online and local files may use different storage. Save a JSON file before changing templates, browsers, sites or devices. Use 导入 to restore it. There is no cloud backup.
+
+</details>
+
+<details>
+<summary><strong>Do I need JSON or Excel?</strong></summary>
+
+Use JSON to restore inputs. The seven Excel sheets cover assumptions, unit economics and targets, financial statements, plan revenue, cohort ROI, sensitivity and a complete input snapshot. Keep real workbooks out of public issues.
+
+</details>
+
+<details>
+<summary><strong>Why are the input fields still in USD?</strong></summary>
+
+Inputs use USD. The currency toggle converts the displayed results using your configured exchange rate. Convert your acquisition costs, fees and API charges to a common currency before entering them.
+
+</details>
+
+<details>
+<summary><strong>Why is there no feasible bid or full payback date?</strong></summary>
+
+Check the target day and ROI. Refunds, first renewals, rising acquisition costs or a change in commission tier can make a target infeasible. Vary one assumption at a time. If monthly operations are profitable, check earlier losses, outstanding receivables and future service costs.
+
+</details>
+
+Calibrate assumptions against your own invoices and settlements. To [report a discrepancy](https://github.com/Dot1226/iap-break-even/issues/new/choose), include the preset, changed fields, month, expected calculation and observed result using fictional data.
+
+[Back to top](#readme) · [简体中文](#user-content-zh)
 
 </details>
 
 <details name="language" open>
-<summary><strong>收到年费，就能加预算吗？</strong></summary>
+<summary><strong>中文使用指南</strong></summary>
 
-<div id="zh" align="center"><strong>简体中文</strong> · <a href="#user-content-en">English</a></div>
+<p id="zh" align="center">
+  <a href="#user-content-zh-start">上手</a> ·
+  <a href="#user-content-zh-features">功能</a> ·
+  <a href="#user-content-zh-results">结果</a> ·
+  <a href="#user-content-zh-code">调用</a> ·
+  <a href="#user-content-zh-help">帮助</a> · <a href="#user-content-en">English</a>
+</p>
 
-用户今天买了一年的会员，渠道可能下个月才打款，服务成本还会逐月发生。**一笔订单卖出去、开始赚钱、收回现金，可能是三个不同的时间点。**
+## 收到年费，就能加预算吗？
 
-IAP Break-Even 是一款开源的应用回本测算工具。把订阅、内购、广告投放和 AI 用量放进同一份方案，就能对照每月利润、现金缺口和预计回本时间。
+假设用户今天买了一年会员，渠道下个月才打款，算力成本还要逐月支付。**卖出订单、实现盈利、收回现金，可能发生在三个不同的时间点。**
 
-### 你想先算哪一笔？
+IAP Break-Even 帮你把订阅、内购、买量和 AI 用量放进同一份预测。可以从一份定价方案出发，观察每月的利润与现金缺口，也可以先定回报目标，倒推每次安装最多能花多少钱。
 
-| 经营问题 | 可以调整的参数 |
-| :--- | :--- |
-| [一次安装值多少？](https://dot1226.github.io/iap-break-even/?case=cpi) | 转化率、续订率 |
-| [能多送额度吗？](https://dot1226.github.io/iap-break-even/?case=usage) | 用量、核销率 |
-| [要垫多少钱？](https://dot1226.github.io/iap-break-even/?case=cash) | 预算、回款周期 |
-
-案例均为虚构演示。[查看完整假设与计算过程 →](docs/SCENARIOS.md)
-
-### 用自己的数据试一遍
-
-1. **选模板**　[打开测算台](https://dot1226.github.io/iap-break-even/)，选择通用订阅、AI 订阅与充值、试用转年付或 Web2App。
-2. **看差异**　在「测算参数」中替换价格、获客成本和续订率。切换「经营总览」的月度与累计视图，对照利润和现金。
-3. **倒推目标**　在「目标倒推」里设定回报要求，把建议的获客成本填回方案，再检查回本时间和资金峰值。
+**从一个问题开始**　[获客出价](https://dot1226.github.io/iap-break-even/?case=cpi) · [AI 额度](https://dot1226.github.io/iap-break-even/?case=usage) · [回款账期](https://dot1226.github.io/iap-break-even/?case=cash)
 
 <details>
-<summary>展开查看测算台截图</summary>
+<summary>查看测算台截图</summary>
 
-![虚构方案的参数、回本进度与经营趋势](docs/assets/dashboard.png)
+![测算台的参数面板、回本进度与月度趋势，画面为虚构示例](docs/assets/dashboard.png)
 
 </details>
 
-无需注册或 API Key，计算在浏览器本地完成。可[下载单文件离线版](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)，用 JSON 保存和恢复方案，导出 Excel 供复核。工作簿含完整输入，公开分享前请替换敏感数据。
+<h2 id="zh-start">快速上手</h2>
 
-[计算口径](docs/MODEL.md) · [示例参数](docs/examples/ai-subscription.json) · [回归测试](src/engine/__tests__/cases.test.ts)
+**在线使用**　[打开测算台](https://dot1226.github.io/iap-break-even/)，从顶部选择通用订阅、AI 订阅与充值、免费试用转年付或 Web2App。无需注册或 API Key。
+
+**离线使用**　下载 [IAP.html](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)，用桌面浏览器打开即可。首次体验可以从[发布页](https://github.com/Dot1226/iap-break-even/releases/latest)同时下载 `ai-subscription.json`，点击「导入」载入方案。
+
+### 跟着做一次试算
+
+1. **先保留基准。** 在常规工作区点击「保存方案」导出 JSON。打开[试用转付费案例](https://dot1226.github.io/iap-break-even/?case=trial)，在顶部切换转化率，观察新增订阅和履约后净利怎样变化。
+2. **换成自己的数据。** 点击「返回我的方案」，在「测算参数」里填投放成本、付费率、订阅价格和续订率。选 12、18 或 24 个月预测期。
+3. **找到出价上限。** 在「目标」里设置评估窗口和目标 ROI。打开「目标倒推」，有可行值时点击「将 CPI 设为红线值试算」，再回「经营总览」核对结果。
+4. **检查资金能否撑到回本。** 切换月度与累计视图，查看垫资峰值和未来履约成本。用「敏感性分析」检查成本上升与转化下降同时发生时的结果。
+
+> **示例模式** 不会覆盖常规工作区。切换档位会重置手动修改，想要保留请先保存 JSON。所有示例均为虚构参数，[案例手册](docs/SCENARIOS.md)列出了每组假设和计算过程。
+
+<h2 id="zh-features">功能与参数</h2>
+
+| 设置入口 | 适合解决的问题 |
+| :--- | :--- |
+| [获客](https://dot1226.github.io/iap-break-even/?case=scale) | 按月规划投放，设置预算爬坡、自然量和放量后的成本溢价，比较不同投放规模。 |
+| [漏斗](https://dot1226.github.io/iap-break-even/?case=trial) | 已有安装付费率可以直接填写。需要拆解时，分别设置付费墙曝光、试用开启、转付费和直接购买。 |
+| [SKU](https://dot1226.github.io/iap-break-even/?case=renewal) | 组合周、月、季、年订阅和终身买断。区分首期优惠、续订价格、首次续订与后续留存。 |
+| [Token](https://dot1226.github.io/iap-break-even/?case=packs) | 分开计算免费、试用、订阅内用量和充值核销。支持输入与输出分开计价、缓存折扣和多档充值包。 |
+| [成本](https://dot1226.github.io/iap-break-even/?case=refund) | 拆分首扣与续扣退款、税费、渠道抽成、固定开支和打款账期。网页支付还可以设置[每笔固定费](https://dot1226.github.io/iap-break-even/?case=web)。 |
+| [目标](https://dot1226.github.io/iap-break-even/?case=cpi) | 分别指定评估天数、净贡献 ROI 和回本期限，查看 CPI、付费转化率、首续率与预算的可行范围。 |
+
+<details>
+<summary><strong>AI 应用如何区分订阅成本和充值包毛利？</strong></summary>
+
+- 只拿得到综合账单时，填每百万 Token 混合成本。有输入、输出明细时，分别填单价、输出占比和输入缓存折扣。
+- 给免费用户、试用用户和订阅用户分别填实际用量。字段中的 K 指千，M 指百万。套餐标称额度与实际消耗可以不同。
+- 分开设置订阅用户增购与非订阅用户直接买包。先用实际核销率估算，再切到全额核销，查看各档充值包的单包贡献。
+- 单包贡献只扣对应充值包的算力成本。全部 API 账单还包含免费、试用和订阅内用量。
+
+[试算人均用量](https://dot1226.github.io/iap-break-even/?case=usage) · [试算全额核销](https://dot1226.github.io/iap-break-even/?case=packs&v=100)
+
+</details>
+
+<h2 id="zh-results">怎么看结果</h2>
+
+在「经营总览」展开「查看回本依据与目标进度」。四个判断分别回答四个问题。
+
+| 层级 | 判断依据 |
+| :--- | :--- |
+| **L1 单客** | 每次买量安装的净贡献能否覆盖 CPI？同时查看目标日、成熟期和回本后是否回落。 |
+| **L2 投放** | 从净账单扣掉变动成本和营销投入，月度余额能否持续为正？ |
+| **L3 经营** | 再扣除工资和固定开支后，从哪一月起能持续盈利？ |
+| **L4 累计** | 加上前期投入和历史亏损，预留已售订单剩余成本，再看利润与现金能否持续回正。 |
+
+**单客净贡献 ROI = 每次买量安装的净贡献 ÷ CPI。** 100% 对应收回获客成本。公司级回本还要核对固定支出、剩余履约与实际回款。
+
+- **单客与 Token**　找出贡献较低的订阅档位，核对充值包净收入、核销成本和每包贡献。
+- **目标倒推**　从目标回报反推可行输入，回填后检查是否满足回本期限。
+- **敏感性分析**　对照悲观、基准和乐观情景，比较预算与 CPI 同时变化时的表现。
+- **财务明细**　分别查看账单、履约、现金流与获客队列，定位利润和现金出现差异的月份。
+
+[计算口径与公式](docs/MODEL.md) · [完整案例手册](docs/SCENARIOS.md) · [示例输入](docs/examples/ai-subscription.json)
+
+<h2 id="zh-code">调用与集成</h2>
+
+分享演示用案例链接，批量对比用本地脚本，接入自己的界面可以直接调用 TypeScript 引擎。在线版没有提供远程计算 API。
+
+<details>
+<summary><strong>分享指定案例</strong> · URL 参数</summary>
+
+[打开试用案例的指定档位](https://dot1226.github.io/iap-break-even/?case=trial&v=44)
+
+```text
+https://dot1226.github.io/iap-break-even/?case=trial&v=44
+```
+
+`case` 为案例标识，`v` 为预设档位。上例的 `44` 表示 44%。省略或传入不支持的档位时，会使用该案例的第一档。可用组合见[案例定义](src/cases.ts)。
+
+链接只选择公开示例。分享手动修改的完整方案请导出 JSON，先检查其中的业务数据。
+
+</details>
+
+<details>
+<summary><strong>本地运行与批量试算</strong> · Node.js</summary>
+
+准备好 Git、Node.js 24 和 npm，在终端运行以下命令。
+
+```sh
+git clone https://github.com/Dot1226/iap-break-even.git
+cd iap-break-even
+npm ci
+npm run dev
+```
+
+浏览器打开 [127.0.0.1:5173](http://127.0.0.1:5173)。在第二个终端进入同一仓库，执行以下命令即可运行[对比脚本](docs/examples/compare.mjs)。脚本无需启动网页服务。
+
+```sh
+npx --no-install esbuild docs/examples/compare.mjs --bundle --platform=node --outfile=dist/compare.cjs
+node dist/compare.cjs
+node dist/compare.cjs docs/examples/ai-subscription.json 1.5 2
+```
+
+先用 esbuild 打包脚本。不带参数运行时，对比基准 CPI 与上下浮动 10% 的结果。最后一条命令读取指定 JSON，按给定的两个 CPI 分别计算。可将文件路径替换为「保存方案」导出的 JSON。
+
+输出为 JSON 数组。`unitROI` 以比值表示，`1` 即 100%。`afterServiceUSD` 为履约后累计净利，`peakFundingUSD` 为完整履约资金峰值，`paybackMonth` 为累计回本月份。没有可报告的回本月份时返回 `null`。
+
+</details>
+
+<details>
+<summary><strong>在项目内调用测算引擎</strong> · TypeScript</summary>
+
+下面的示例可放在仓库的 `src/` 目录。先复制模板，再修改输入并做校验。将外部 JSON 交给引擎前也要先校验。
+
+```ts
+import { PRESETS, cloneInputs, runModel, validateAndSanitizeInputs } from './engine';
+
+const input = cloneInputs(PRESETS[0].inputs);
+input.acquisition.baseCpi = 2;
+input.targets.targetNetRoi = 1.25;
+
+const checked = validateAndSanitizeInputs(input);
+if (!checked.ok) throw new Error(checked.errors.join('\n'));
+
+const { totals, reverseSeek, monthly } = runModel(checked.inputs);
+console.log({
+  months: monthly.length,
+  maxCpiUSD: reverseSeek.maxAllowableCpiPaid,
+  peakFundingUSD: totals.fullObligationPeakCashBurn,
+  afterServiceUSD: totals.postFulfillmentCumulativeProfit,
+});
+```
+
+`targets.targetNetRoi` 使用比值。`1.25` 表示 125%。订阅档位的 `mixPercent` 按百分数填写。`runModel` 返回单客结果、逐月明细、汇总、回本判断、目标倒推和队列数据。
+
+[输入输出类型](src/engine/types.ts) · [校验与模板](src/engine/presets.ts) · [引擎入口](src/engine/index.ts)
+
+</details>
+
+<h2 id="zh-help">使用帮助</h2>
+
+<details>
+<summary><strong>换浏览器后方案不见了，怎么恢复？</strong></summary>
+
+常规方案保存在当前浏览器的本地存储中，在线版和离线文件的存储可能不同。换浏览器、设备、域名或切换模板前先「保存方案」。恢复时点击「导入」，选择原来的 JSON。项目没有云端备份。
+
+</details>
+
+<details>
+<summary><strong>Excel 和 JSON 分别用来做什么？</strong></summary>
+
+JSON 用于恢复输入。Excel 用于复核，包含参数、单客与倒推、三账本、分档收入、队列 ROI、敏感性分析和原始参数快照七张表。网页导入按钮读取 JSON。第七张表含完整参数，公开反馈请使用虚构数据。
+
+</details>
+
+<details>
+<summary><strong>为什么切换人民币后，输入框仍是美元？</strong></summary>
+
+金额参数统一按美元录入。切换币种只改变结果展示，按设定汇率换算。请先统一币种，再把渠道费用、投放支出与 API 账单填入模型。
+
+</details>
+
+<details>
+<summary><strong>倒推没有可用值，或单月盈利后仍未回本？</strong></summary>
+
+先核对目标日和目标 ROI，再检查退款、首续、放量溢价或阶梯抽成。若当前可行区间为空，先单独调整一个假设再试算。若已单月盈利，请在「财务明细」核对前期投入、未收款项和剩余服务成本。
+
+</details>
+
+参数应按实际渠道结算和用量校准。发现计算差异时，欢迎附上模板、改动字段、月份、预期公式与实际结果，[提交可复算的问题](https://github.com/Dot1226/iap-break-even/issues/new/choose)。
+
+[回到顶部](#readme) · [切换 English](#user-content-en)
 
 </details>
 
 ---
 
 <details>
-<summary><strong>本地开发 · Development</strong></summary>
+<summary><strong>开发与验证 · Development & verification</strong></summary>
 
 Node.js 24 + npm · [SheetJS CDN](https://docs.sheetjs.com/docs/getting-started/installation/nodejs/)
 
@@ -108,6 +422,8 @@ npm run dev
 | `npm test` | 模型与案例测试 · Regression tests |
 | `npm run audit` | 模型一致性检查 · Model consistency checks |
 | `npm run offline` | 生成离线文件 · Build `dist/IAP.html` |
+| `npm run build` | 类型检查与生产构建 · Type-check and build |
+| `npm run preview` | 本地预览 · Preview the built app |
 
 </details>
 
