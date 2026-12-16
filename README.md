@@ -7,16 +7,16 @@ An open-source simulator for subscription apps and AI products.
 
 [![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=1967d2)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
 
-**[在线试算 · Demo](https://dot1226.github.io/iap-break-even/)** · [离线下载 · HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)
+**[在线试算 · Demo](https://dot1226.github.io/iap-break-even/)** · [离线下载 · HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)　｜　[简体中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
 
 </div>
 
 ---
 
 <details name="language">
-<summary><strong>English</strong></summary>
+<summary><strong>When does your app break even?</strong></summary>
 
-## When does your app break even?
+<div id="en" align="center"><strong>English</strong> · <a href="#user-content-zh">简体中文</a></div>
 
 A customer pays for a year today. Your inference bills arrive every month, and the store pays out on its own schedule. **How much of that sale can you spend on the next customer?**
 
@@ -52,9 +52,9 @@ No account or API key is required. Calculations run in the browser. Export your 
 </details>
 
 <details name="language" open>
-<summary><strong>简体中文</strong></summary>
+<summary><strong>收到年费，就能加预算吗？</strong></summary>
 
-## 收到年费，就能加预算吗？
+<div id="zh" align="center"><strong>简体中文</strong> · <a href="#user-content-en">English</a></div>
 
 用户今天买了一年的会员，渠道可能下个月才打款，服务成本还会逐月发生。**一笔订单卖出去、开始赚钱、收回现金，可能是三个不同的时间点。**
 
