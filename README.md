@@ -7,7 +7,7 @@ An open-source simulator for subscription apps and AI products.
 
 [![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=1967d2)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
 
-**[在线试算 · Live demo](https://dot1226.github.io/iap-break-even/)**　 · 　[离线下载 · Offline HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)
+**[在线试算 · Demo](https://dot1226.github.io/iap-break-even/)** · [离线下载 · HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)
 
 </div>
 
@@ -26,9 +26,9 @@ IAP Break-Even follows subscriptions from the first paid install through trials,
 
 | Question | What to change |
 | :--- | :--- |
-| [How much can I bid for an install?](https://dot1226.github.io/iap-break-even/?case=cpi) | Target return, trial conversion and renewals |
-| [Can I offer more tokens?](https://dot1226.github.io/iap-break-even/?case=usage) | Monthly usage, cache hits and pack redemption |
-| [Will I have enough cash?](https://dot1226.github.io/iap-break-even/?case=cash) | Ad spend, payout delays and remaining service costs |
+| [What can I bid?](https://dot1226.github.io/iap-break-even/?case=cpi) | Conversion and renewals |
+| [Raise AI limits?](https://dot1226.github.io/iap-break-even/?case=usage) | Usage and redemption |
+| [Cash needed?](https://dot1226.github.io/iap-break-even/?case=cash) | Spend and payout delays |
 
 All examples are fictional. [Browse the assumptions and calculations →](docs/SCENARIOS.en.md)
 
@@ -54,7 +54,7 @@ No account or API key is required. Calculations run in the browser. Export your 
 <details name="language" open>
 <summary><strong>简体中文</strong></summary>
 
-## 年费收到了，能拿出多少钱继续投放？
+## 收到年费，就能加预算吗？
 
 用户今天买了一年的会员，渠道可能下个月才打款，服务成本还会逐月发生。**一笔订单卖出去、开始赚钱、收回现金，可能是三个不同的时间点。**
 
@@ -64,9 +64,9 @@ IAP Break-Even 是一款开源的应用回本测算工具。把订阅、内购�
 
 | 经营问题 | 可以调整的参数 |
 | :--- | :--- |
-| [一个安装最多能花多少钱？](https://dot1226.github.io/iap-break-even/?case=cpi) | 目标回报、试用转化、续订率 |
-| [订阅里的 AI 额度还能加吗？](https://dot1226.github.io/iap-break-even/?case=usage) | 人均用量、缓存命中率、充值包核销率 |
-| [回款之前要垫多少钱？](https://dot1226.github.io/iap-break-even/?case=cash) | 投放预算、渠道账期、剩余服务成本 |
+| [一次安装值多少？](https://dot1226.github.io/iap-break-even/?case=cpi) | 转化率、续订率 |
+| [能多送额度吗？](https://dot1226.github.io/iap-break-even/?case=usage) | 用量、核销率 |
+| [要垫多少钱？](https://dot1226.github.io/iap-break-even/?case=cash) | 预算、回款周期 |
 
 案例均为虚构演示。[查看完整假设与计算过程 →](docs/SCENARIOS.md)
 
@@ -113,6 +113,6 @@ npm run dev
 
 <div align="center">
 
-[贡献指南 · Contribute](CONTRIBUTING.md)　·　[安全反馈 · Security](SECURITY.md)　·　[版本记录 · Releases](https://github.com/Dot1226/iap-break-even/releases)　·　[MIT](LICENSE)
+[贡献指南 · Contribute](CONTRIBUTING.md) · [安全反馈 · Security](SECURITY.md) · [版本记录 · Releases](https://github.com/Dot1226/iap-break-even/releases) · [MIT](LICENSE)
 
 </div>
