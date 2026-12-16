@@ -175,9 +175,9 @@ export interface PresetDefinition {
 export const PRESETS: PresetDefinition[] = [
   {
     id: 'standard_sub',
-    name: '通用工具 / 健身订阅',
-    tag: '参考表1基准',
-    description: '周包 + 年包双档位、常规买量爬坡、App Store 标准抽成与研发人力，适合工具、健康、泛生活类 IAP 应用。',
+    name: '通用订阅 · 周付为主',
+    tag: '周订阅与续费',
+    description: '以周订阅为主，比较续订、获客成本和固定支出对回本周期的影响。',
     inputs: {
       projectName: '通用订阅 App 测算（基准模板）',
       presetId: 'standard_sub',
@@ -379,9 +379,9 @@ export const PRESETS: PresetDefinition[] = [
   },
   {
     id: 'annual_trial_heavy',
-    name: '7天试用 + 年包主导 App',
-    tag: 'D7 现金回笼',
-    description: '通过 7 天免费试用强推年包，中小开发者 15% 阶梯抽成，首周快速收回大部分 CAC。',
+    name: '免费试用 · 年付为主',
+    tag: '试用转付费',
+    description: '模拟试用转付费、首年优惠、后续续订和渠道结算。',
     inputs: {
       projectName: '年包主导订阅 App 商业测算',
       presetId: 'annual_trial_heavy',
@@ -468,10 +468,10 @@ export const PRESETS: PresetDefinition[] = [
   {
     id: 'web2app_stripe',
     name: 'Web2App 独立站订阅',
-    tag: '低抽成 + 快回款',
-    description: 'Stripe 网页支付低抽成 (~4.8% + $0.30/笔) 且 T+7 快回款，真实核算退款不退手续费与单笔固定通道费。',
+    tag: '交易费与账期',
+    description: '比较按比例收费、每笔固定费用和回款周期。示例费率可按账单调整。',
     inputs: {
-      projectName: 'Web2App (Stripe) 商业测算',
+      projectName: 'Web2App 订阅测算',
       presetId: 'web2app_stripe',
       horizonMonths: 24,
       displayCurrency: 'USD',

@@ -37,6 +37,6 @@ export function CaseStrip({ example, inputs, output }: {
         href={`?case=${item.id}&v=${v}`}>{label(v)}</a>)}
       <b aria-live="polite">{results[item.id]}</b>
     </div>
-    <small>{edited ? '已修改 · ' : ''}示例模式不自动保存。切换档位会重置参数，保留修改请先保存方案。</small>
+    <small>{edited ? '已修改 · ' : ''}虚构参数，仅供试算。示例模式不自动保存。切换档位会重置参数，保留修改请先保存方案。</small>
   </section>;
 }

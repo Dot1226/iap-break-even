@@ -4,7 +4,7 @@
 
 Select any value in the first column to open the calculator at that setting. Each group changes one input. Switching variants resets manual edits and leaves the regular workspace untouched. All inputs are synthetic.
 
-Amounts in USD. M followed by a number denotes the month since launch. A dash indicates no recovery within the forecast. Paid contribution ROI divides net contribution per paid install by CPI. Break-even is 100%. The AI and fitness examples use day 180. The others use day 90. Calculations use unrounded values.
+Amounts in USD. M followed by a number denotes the month since launch. A dash indicates no recovery within the forecast. Paid contribution ROI divides net contribution per paid install by CPI. Break-even is 100%. The AI and weekly subscription examples use day 180. The others use day 90. Calculations use unrounded values.
 
 ## 1. Can you scale once the first profitable month arrives?
 

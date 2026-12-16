@@ -1003,7 +1003,7 @@ export const ParameterSidebar: React.FC<ParameterSidebarProps> = ({ inputs, onCh
                 {/* 2. Per-User Token Consumption */}
                 <div className="border-t border-slate-100 pt-3">
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
-                    2. 单用户 Token 真实消耗 (COGS)
+                    2. 单用户 Token 预计消耗 (COGS)
                   </div>
                   <SliderInput
                     compact
@@ -1348,7 +1348,7 @@ export const ParameterSidebar: React.FC<ParameterSidebarProps> = ({ inputs, onCh
           <>
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-                平台与支付抽成规则 (按真实渠道政策)
+                平台与支付费率（按结算单调整）
               </div>
               <div className="grid grid-cols-2 gap-1.5 mb-2">
                 {(
