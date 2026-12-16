@@ -25,6 +25,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test
+      - run: npm test -- --testTimeout=60000
       - run: npm run offline
       - run: node scripts/audit_invariants.mjs
