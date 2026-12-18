@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription payback calculator | IAP Break-Even</title><meta name="description" content="Edit any input to recalculate 24 months in USD.">
+<link rel="canonical" href="https://dot1226.github.io/iap-break-even/embed/"><meta property="og:title" content="Subscription payback calculator"><meta property="og:description" content="Edit any input to recalculate 24 months in USD.">
+<link rel="alternate" hreflang="en" href="https://dot1226.github.io/iap-break-even/embed/"><link rel="alternate" hreflang="zh-Hans" href="https://dot1226.github.io/iap-break-even/embed/zh/">
+<meta name="robots" content="noindex,follow">
+<style>*{box-sizing:border-box}body{margin:0 auto;background:#f8f9f5;color:#123d36;font:16px/1.55 system-ui,sans-serif;max-width:1100px;padding:0 4% 48px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{padding:18px 0;border-bottom:1px solid #c7d9d0;font-weight:680}nav{gap:18px}a{color:#006450;text-underline-offset:4px}
+h1{font:500 clamp(36px,4.5vw,64px)/1.09 Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin:12px 0 20px}h2{font-size:22px;margin:20px 0 8px;line-height:1.3}
+p{max-width:790px;color:#3e5c54;margin:10px 0 15px}aside{font:600 13px ui-monospace,monospace;color:#096855;letter-spacing:.08em;margin-top:32px}
+section{background:white;border:1px solid #d2dfd9;border-radius:14px;padding:22px;margin:22px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:21px 0}
+.metrics div{border-top:2px solid #0b8069;padding-top:8px}.metrics div:last-child{border-color:#c85a2a}
+b{display:block;font:650 clamp(26px,3.7vw,44px)/1.25 system-ui;letter-spacing:-.04em}small,label,summary{font-size:14px}
+summary,button,select{cursor:pointer}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #afc9bf;background:#fff;padding:8px 11px;border-radius:7px;max-width:100%}
+label{display:grid;gap:4px;flex:1;min-width:0}label select{font-size:16px}textarea{width:100%;font:13px/1.6 monospace;resize:vertical}
+table{width:100%;table-layout:fixed;border-spacing:5px;font:550 15px/1.2 system-ui;font-variant-numeric:tabular-nums}
+th{font-size:14px;font-weight:550}td,th{padding:0}td button{width:100%;border:none;padding:13px 0}td button:focus-visible,td button[aria-pressed=true]{outline:3px solid #153e37;outline-offset:0}
+.win{background:#daf2e6}.early{background:#0f725e;color:white}.loss{background:#fdece2;color:#933f20}
+.selected{padding:14px;background:#f2f6f3;border-radius:8px;font-size:15px}.selected p{margin:0 0 6px}.selected a{font-weight:600}
+summary{margin:14px 0;text-decoration:underline;text-underline-offset:4px}footer{margin:20px 0;font-size:14px}
+.widget{max-width:720px;padding:0 18px 12px;background:#fff}.widget header{padding:10px 0}.widget h1{font:650 21px/1.3 system-ui;margin:15px 0 4px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;margin:12px 0}
+.fields input{width:100%;min-width:0;font-size:16px;padding:6px 8px}.widget p,.widget label{font-size:13px;margin:0}
+.widget .metrics{grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}.widget b{font-size:clamp(16px,3.6vw,24px);overflow-wrap:anywhere}
+.widget footer{margin:8px 0;font-size:12px}.widget nav{gap:10px}.widget a{font-size:14px}.widget button{font-size:14px;padding:5px 9px}
+@media(max-width:620px){section{padding:12px}.report .metrics{gap:9px}.report .metrics small{font-size:12px;line-height:1.25;display:block}.report .line{display:grid;grid-template-columns:1fr}.line select{width:100%}table{font-size:12px;border-spacing:3px}th{font-size:10.5px;overflow-wrap:anywhere}td button{border-radius:4px}.selected{font-size:14px}.report nav{font-size:14px}.widget{padding:0 10px 10px}.fields{gap:7px}.widget label{font-size:12px}.widget .line{gap:7px}.widget small{font-size:12px}}
+</style></head><body class="widget">
+<header><a href="https://dot1226.github.io/iap-break-even/?lang=en" target="_blank" rel="noopener">IAP Break-Even</a><nav><a id="lang" href="zh/">中文</a><a href="https://github.com/Dot1226/iap-break-even" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<h1>Subscription payback calculator</h1>
+<p>Fictional example · 24 months · USD. Edit any figure.</p>
+<form id="form"><div class="fields" id="fields"></div>
+<div class="metrics" aria-live="polite">
+<div><small>Cash recovery</small><b id="recover"></b></div><div><small>Peak funding need</small><b id="need"></b></div>
+<div><small>Profit over 24 months</small><b id="profit"></b></div><div><small>Cash at month 24</small><b id="cash"></b></div></div>
+<div class="line"><button type="reset">Reset</button><button type="button" id="badge">Save SVG badge</button><a target="_blank" rel="noopener" href="https://dot1226.github.io/iap-break-even/study/">1,000 scenarios ↗</a></div></form>
+<footer>The badge shares only the modeled recovery period. The model assumes constant rates, immediate expenses and monthly renewals. It excludes refunds, trials and taxes. <a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/STUDY.md" target="_blank" rel="noopener">How to use</a></footer>
+
+<script>const zh=false, repo='https://github.com/Dot1226/iap-break-even', home='https://dot1226.github.io/iap-break-even/', label='Simulated payback';
+const by=id=>document.getElementById(id);
+const money=n=>(n<-.005?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2});
+const period=n=>n?'M'+n:(zh?'24 个月内未回本':'Unrecovered at M24');
+function project([installs, cpi, conversion, price, churn, fees, service, overhead, upfront, lag]) {
+  const rows = [];
+  let active = 0, profit = -upfront, cash = -upfront, funding = upfront;
+  for (let month = 1; month <= 24; month++) {
+    active = active * (1 - churn / 100) + installs * conversion / 100;
+    const earned = active * price * (1 - fees / 100);
+    const received = lag === 0 ? earned : (rows[month - 1 - lag]?.earned ?? 0);
+    const cost = installs * cpi + overhead + active * service;
+    const net = earned - cost;
+    profit += net;
+    cash += received - cost;
+    funding = Math.max(funding, -cash);
+    rows.push({ month, active, earned, received, cost, net, profit, cash });
+  }
+  // Treat sub-cent rounding noise as zero. Require recovery to hold through month 24.
+  const milestones = ['net', 'profit', 'cash'].map(key =>
+    rows.find((_, i) => rows.slice(i).every(row => row[key] >= -1e-8))?.month ?? null
+  );
+  return { rows, funding, milestones };
+}
+const labels=zh?'每月安装量,每次安装成本,付费率 (%),月价,月流失率 (%),平台费率 (%),每人月服务成本,月固定支出,开发投入,回款延迟（月）':'Monthly installs,Cost per install,Paid (%),Monthly price,Churn (%/mo),Store fee (%),Cost per payer / mo,Fixed costs / mo,Upfront cost,Payout lag (mo)';
+const defaults=[500,2,6,9.99,10,15,1,200,2000,1];
+const fields=labels.split(',').map((name,i)=>{
+  const el=document.createElement('input');
+  el.type='number';el.min=0;el.required=true;
+  el.max=[2,4,5].includes(i)?100:i===9?24:1000000;
+  el.step=[0,9].includes(i)?1:'any';
+  el.defaultValue=defaults[i];
+  const wrapper=document.createElement('label');
+  wrapper.append(name,el); by('fields').append(wrapper);
+  return el;
+});
+function update(){
+  const valid=fields.every(el=>el.validity.valid);
+  by('badge').disabled=!valid;
+  if(!valid){
+    ['recover','cash','profit','need'].forEach(k=>by(k).textContent='—');
+    by('recover').textContent=zh?'请检查输入':'Check inputs';
+    return;
+  }
+  const r=project(fields.map(el=>el.valueAsNumber));
+  by('recover').textContent=period(r.milestones[2]);
+  by('need').textContent=money(r.funding);
+  by('cash').textContent=money(r.rows.at(-1).cash);
+  by('profit').textContent=money(r.rows.at(-1).profit);
+}
+by('form').oninput=update;
+by('form').onreset=()=>setTimeout(update);
+by('form').onsubmit=e=>e.preventDefault();
+by('badge').onclick=()=>{
+  if(!by('form').reportValidity())return;
+  const m=project(fields.map(el=>el.valueAsNumber)).milestones[2];
+  const status=m?'M'+m:(zh?'24 个月内未回本':'Unrecovered at M24');
+  const w=m?56:153;
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+(145+w)+'" height="28" role="img" aria-label="'+label+' '+status+'"><rect width="100%" height="28" rx="5" fill="#193e39"/><rect x="145" width="'+w+'" height="28" rx="5" fill="'+(m?'#076955':'#944321')+'"/><g fill="white" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12"><text x="72" y="18">'+label+'</text><text x="'+(145+w/2)+'" y="18">'+status+'</text></g></svg>';
+  const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  const a=document.createElement('a');a.download='iap-payback.svg';a.href=url;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+update();
+
+</script></body></html>
