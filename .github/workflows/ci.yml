@@ -27,4 +27,5 @@ jobs:
       - run: npm ci
       - run: npm test -- --testTimeout=60000
       - run: npm run offline
+      - run: npm run verify:launch
       - run: node scripts/audit_invariants.mjs

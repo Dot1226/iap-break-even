@@ -1,3 +1,4 @@
+/** @jsxImportSource ../locale */
 import React, { useState } from 'react';
 import { HelpCircle } from 'lucide-react';
 

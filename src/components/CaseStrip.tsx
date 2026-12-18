@@ -1,3 +1,4 @@
+/** @jsxImportSource ../locale */
 import { cases, loadCase } from '../cases';
 import { ModelInputs, ModelOutput } from '../engine';
 import { formatMoney, formatNumber } from '../utils/format';
@@ -6,6 +7,7 @@ type Example = NonNullable<ReturnType<typeof loadCase>>;
 export function CaseStrip({ example, inputs, output }: {
   example: Example; inputs: ModelInputs; output: ModelOutput;
 }) {
+  const lang = document.documentElement.lang==='en'?'en':'zh';
   const {item, value} = example;
   const { totals: t, unitEconomics: {tokenSummary: token} } = output;
   const money = (n:number, decimals=0) => formatMoney(n, inputs.displayCurrency, inputs.fxRate, {decimals});
@@ -25,16 +27,16 @@ export function CaseStrip({ example, inputs, output }: {
   const edited = inputs !== example.inputs;
   return <section className="case-strip" aria-label="经营案例">
     <div>
-      <select aria-label="切换经营案例" value={item.id} onChange={e => location.assign('?case='+e.target.value)}>
+      <select aria-label="切换经营案例" value={item.id} onChange={e => location.assign('?lang='+lang+'&case='+e.target.value)}>
         {cases.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
       </select>
       <strong>{item.question}</strong>
-      <a href={location.pathname}>返回我的方案</a>
+      <a href={location.pathname+'?lang='+lang}>返回我的方案</a>
     </div>
     <div>
       <span>{item.variable}</span>
       {item.choices.map(v => <a key={v} aria-current={!edited && v===value ? 'true' : undefined}
-        href={`?case=${item.id}&v=${v}`}>{label(v)}</a>)}
+        href={`?lang=${lang}&case=${item.id}&v=${v}`}>{label(v)}</a>)}
       <b aria-live="polite">{results[item.id]}</b>
     </div>
     <small>{edited ? '已修改 · ' : ''}虚构参数，仅供试算。示例模式不自动保存。切换档位会重置参数，保留修改请先保存方案。</small>

@@ -1,3 +1,4 @@
+/** @jsxImportSource ../../locale */
 import React, { useState } from 'react';
 import { ModelInputs, ModelOutput } from '../../engine';
 import { formatMoney, formatNumber, formatPercent } from '../../utils/format';

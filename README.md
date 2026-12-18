@@ -13,6 +13,8 @@ Open-source financial model for subscription apps, in-app purchases and AI token
 
 **[试算&nbsp;Demo](https://dot1226.github.io/iap-break-even/)** · [下载&nbsp;HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) | [中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
 
+[**English dashboard**](https://dot1226.github.io/iap-break-even/?lang=en) · [**100 组实验**](https://dot1226.github.io/iap-break-even/lab/zh/) · [**Pricing lab**](https://dot1226.github.io/iap-break-even/lab/) · [**Skill · CLI · MCP**](docs/TOOLS.md)
+
 [**App payback calculator**](https://dot1226.github.io/iap-break-even/payback/) · [**回本快算**](https://dot1226.github.io/iap-break-even/payback/zh/) · [AI Token × 36](https://dot1226.github.io/iap-break-even/tokens/) · [商业化指南](https://dot1226.github.io/iap-break-even/app-monetization/)
 
 <sub>示例 · 第 8 个月单月盈利，第 22 个月现金回本。　In this simulation, cash recovery trails monthly break-even by 14 months.</sub>
@@ -31,6 +33,14 @@ Open-source financial model for subscription apps, in-app purchases and AI token
   <a href="#user-content-en-code">Code</a> ·
   <a href="#user-content-en-help">Help</a> · <a href="#user-content-zh">中文</a>
 </p>
+
+### The price of losing five new subscribers
+
+In a fictional monthly app, raising the price from $9.99 to $12.99 while conversion drops from 6% to 5% cuts cash payback from month 22 to 18. At 4%, the app has positive cumulative profit and negative cash at month 24.
+
+[Run the experiment](https://dot1226.github.io/iap-break-even/lab/) · [Download 100 cases](https://dot1226.github.io/iap-break-even/lab/scenarios.csv) · [Excel model](https://dot1226.github.io/iap-break-even/lab/Payback.xlsx) · [Local automation](docs/TOOLS.md)
+
+In **Decision report**, pin up to three snapshots and compare them with the current case. Save the full report privately. Check the values before sharing a chart or a public template link. Unchecked fields revert to template defaults.
 
 ## From product feasibility to investment recovery
 
@@ -72,7 +82,7 @@ The model follows each monthly acquisition cohort through conversion, renewals, 
 
 **In English**　[Model a monthly subscription](https://dot1226.github.io/iap-break-even/payback/) or [compare 36 AI usage scenarios](https://dot1226.github.io/iap-break-even/tokens/?lang=en). The quick calculator uses a [simplified monthly model](scripts/payback/model.mjs).
 
-**Online**　[Open the calculator](https://dot1226.github.io/iap-break-even/). Choose subscriptions, AI with token top-ups, annual trials or Web2App. No sign-up or API key is required. The calculator interface is in Simplified Chinese. Use the [English control guide](README.en.md) for translations.
+**Online**　[Open the calculator](https://dot1226.github.io/iap-break-even/?lang=en). Choose subscriptions, AI with token top-ups, annual trials or Web2App. No sign-up or API key is required. Select **EN** for English or **中文** for Chinese without resetting inputs. See the [control guide](README.en.md).
 
 **Offline**　Download [IAP.html](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) and open it in a desktop browser. To start from a saved example, download `ai-subscription.json` from the [same release](https://github.com/Dot1226/iap-break-even/releases/latest) and choose 导入 (Import).
 
@@ -296,6 +306,10 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
 
 <h2 id="zh-start">快速上手</h2>
 
+**v2.0 · 方案评估**　在「经营评估」固定最多三组快照，和当前方案对比。报告含当前参数，适合内部评审。PNG 省略项目名，仍含经营结果。分享链接只带公开模板及勾选的字段，其余设置恢复为模板默认值。快算页分享会单独确认全部十项输入。
+
+**定价实验**　模拟月价从 9.99 美元涨到 12.99 美元。付费率降至 5% 时，现金回本从第 22 月提前至第 18 月。降至 4% 时，两年后仍有资金缺口。[100 组实验与公式](docs/EXPERIMENTS.md) · [Excel 模板](https://dot1226.github.io/iap-break-even/lab/Payback.xlsx) · [Skill、Python 与 MCP 接入](docs/TOOLS.md#中文用法)
+
 **在线使用**　[打开测算台](https://dot1226.github.io/iap-break-even/)，选择通用订阅、AI 订阅与充值、免费试用转年付或 Web2App 模板。无需注册或 API Key。
 
 **离线使用**　下载 [IAP.html](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)，用桌面浏览器打开即可。首次体验可以从[发布页](https://github.com/Dot1226/iap-break-even/releases/latest)同时下载 `ai-subscription.json`，点击「导入」载入方案。
@@ -480,6 +494,7 @@ npm run dev
 | 命令 · Command | 用途 · Purpose |
 | :--- | :--- |
 | `npm test` | 模型与案例测试 · Regression tests |
+| `npm run verify:launch` | 构建本地工具并验证 100 组实验、CLI 和 MCP · Verify experiments and local tools |
 | `npm run audit` | 模型一致性检查 · Model consistency checks |
 | `npm run offline` | 生成离线文件 · Build `dist/IAP.html` |
 | `npm run build` | 类型检查与生产构建 · Type-check and build |

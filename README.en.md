@@ -1,10 +1,12 @@
 # Calculator guide
 
-[Project overview](README.md) · [Open calculator](https://dot1226.github.io/iap-break-even/) · [Download offline HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)
+[Project overview](README.md) · [Open calculator](https://dot1226.github.io/iap-break-even/?lang=en) · [Download offline HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)
 
 **Try it in English** · [24-month cash payback calculator](https://dot1226.github.io/iap-break-even/payback/) · [AI subscription costs](https://dot1226.github.io/iap-break-even/tokens/?lang=en)
 
-The full dashboard uses Simplified Chinese. Choose a task below to find the matching control. All example inputs are fictional.
+Select EN or 中文 in the top bar. This guide includes the original Chinese labels for reference. Choose a task below to find the matching control. All example inputs are fictional.
+
+[Compare 100 synthetic scenarios](docs/EXPERIMENTS.md) · [Run locally with an agent, CLI or MCP](docs/TOOLS.md)
 
 ## Start a scenario
 

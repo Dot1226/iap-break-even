@@ -1,0 +1,4 @@
+interface:
+  display_name: "IAP Break-Even"
+  short_description: "Model subscription payback, cash needs and AI costs"
+  default_prompt: "Use $iap-break-even to compare my app pricing scenarios and identify the assumptions that drive cash recovery."

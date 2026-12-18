@@ -42,3 +42,25 @@ by('inputs').onsubmit = e => e.preventDefault();
 by('inputs').onreset = () => requestAnimationFrame(draw);
 addEventListener('resize',draw);
 draw();
+
+function loadShared() {
+  if (!location.hash.startsWith('#v1=')) return;
+  const raw=location.hash.slice(4).split(',');
+  if(raw.length!==inputs.length || raw.some((s,i)=>{
+    const probe=inputs[i].cloneNode();
+    probe.value=s;
+    return !s || !probe.validity.valid || !Number.isFinite(probe.valueAsNumber);
+  })){by('note').textContent=zh?'分享参数无效。':'Invalid shared assumptions.';return;}
+  inputs.forEach((el,i)=>{el.value=raw[i]});
+  draw();
+}
+addEventListener('hashchange',loadShared);
+loadShared();
+by('copy').onclick=async()=>{
+  if(!by('inputs').reportValidity())return;
+  const link=location.href.split('#')[0]+'#v1='+inputs.map(i=>i.valueAsNumber).join(',');
+  if(!confirm((zh?'链接中将包含以下全部 10 项参数，任何收到链接的人都能查看。确认复制？':'Anyone with this link can read all ten assumptions. Copy?')+'\n\n'+inputs.map(i=>i.parentElement.textContent+' '+i.value).join('\n')))return;
+  try{await navigator.clipboard.writeText(link);by('copy').textContent=zh?'已复制':'Copied';}catch{prompt('URL',link);}
+};
+by('inputs').addEventListener('input',()=>{by('copy').textContent=zh?'复制方案链接':'Copy scenario link';if(location.hash)history.replaceState(null,'',location.pathname+location.search);});
+by('inputs').addEventListener('reset',()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);by('copy').textContent=zh?'复制方案链接':'Copy scenario link';});

@@ -1,3 +1,4 @@
+/** @jsxImportSource ../../locale */
 import React, { useMemo } from 'react';
 import {
   computeScenarios,

@@ -1,6 +1,6 @@
 {
   "name": "iap-commercial-model",
-  "version": "1.1.1",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,9 @@
     "preview": "vite preview --port 4173 --host 127.0.0.1",
     "test": "vitest run",
     "offline": "npm run build && node scripts/offline.mjs",
-    "audit": "node scripts/audit_invariants.mjs"
+    "audit": "node scripts/audit_invariants.mjs",
+    "agents": "node scripts/launch/build-agent.mjs",
+    "verify:launch": "npm run agents && node scripts/payback/check.mjs && node scripts/launch/check.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

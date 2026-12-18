@@ -43,6 +43,7 @@ for (const zh of [false, true]) {
 <form id="inputs"><div class="line"><h2>${t('Assumptions','测算假设')}</h2><button type="reset">${t('Reset','恢复示例')}</button></div>
 <div class="fields">${fields.map((label,i)=>`<label>${label}<input required type="number" min="0" max="${[2,4,5].includes(i)?100:i===9?24:10000000}" step="${[0,9].includes(i)?'1':'any'}" value="${defaults[i]}"></label>`).join('')}</div>
 <small>${t('Illustrative inputs. Calculations stay in your browser.','示例参数均为虚构，计算在浏览器本地完成。')}</small></form></div>
+<div class="line" style="margin:18px 0;flex-wrap:wrap"><a href="${origin}lab/${zh?'zh/':''}">${t('Explore 100 simulations','对照 100 组实验')} ↗</a><button id="copy">${t('Copy scenario link','复制方案链接')}</button></div>
 <details><summary>${t('Monthly data and CSV export','逐月数据与 CSV 导出')}</summary>
 <a id="csv" download="app-payback.csv">${t('Download CSV','下载 CSV')}</a>
 <div class="scroll"><table><thead><tr>${cols.map(col=>'<th>'+col+'</th>').join('')}</tr></thead><tbody id="data"></tbody></table></div></details>
@@ -52,7 +53,7 @@ for (const zh of [false, true]) {
 <h2>${t('How the break-even calculator works','如何计算回本周期')}</h2>
 <p>${t('Each month, retained subscribers plus new payers generate sales after store fees. Subtract acquisition, fixed and per-payer costs to get monthly profit. Cash uses actual payouts instead of sales. Both cumulative balances start at minus the upfront cost. Funding need is the largest month-end deficit including launch. Each milestone must hold through month 24.','每月留存订阅用户与新增付费用户共同产生销售额。扣除商店佣金、获客、固定和人均服务费用后得到月利润。现金按实际到账月份计算。累计利润和现金余额均从负的初始投入起算，含启动时点的最大月末缺口即所需资金。首次达到的里程碑需持续到第 24 个月。')}</p>
 <p>${t('This simplified monthly model assumes immediate conversion, constant rates and payment of costs in the same month. It excludes taxes, refunds, annual plans and within-month cash swings. For trial cohorts, renewals, refunds and remaining service costs, use the full IAP model.','简版假设当月转化、各项费率固定、成本当月支付，未计税收、退款、年付和月内现金波动。评估试用队列、续订、退款和剩余履约成本时，请使用完整模型。')}</p>
-</article></main><footer>${zh ? '<a href="'+origin+'app-monetization/">App 商业化与订阅转化指南</a>' : ''}<a href="${repo}">${t('Source on GitHub','GitHub 源码')} ↗</a><a href="${origin}tokens/?lang=${t('en','zh')}">${t('AI token costs','AI 用量成本')}</a><a href="${origin}">${t('Full model (中文)','完整测算台')}</a><a href="${repo}/blob/main/docs/SCENARIOS${t('.en','')}.md">${t('29 scenarios','29 组案例')}</a></footer>
+</article></main><footer>${zh ? '<a href="'+origin+'app-monetization/">App 商业化与订阅转化指南</a>' : ''}<a href="${repo}">${t('Source on GitHub','GitHub 源码')} ↗</a><a href="${origin}tokens/?lang=${t('en','zh')}">${t('AI token costs','AI 用量成本')}</a><a href="${origin}?lang=${zh?'zh':'en'}">${t('Full IAP model','完整测算台')}</a><a href="${repo}/blob/main/docs/SCENARIOS${t('.en','')}.md">${t('29 scenarios','29 组案例')}</a></footer>
 <script>const zh=${zh},cols=${JSON.stringify(cols)};
 ${project.toString()}
 ${read('interact.js')}</script></body></html>`;

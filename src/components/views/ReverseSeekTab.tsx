@@ -1,3 +1,4 @@
+/** @jsxImportSource ../../locale */
 import React from 'react';
 import {
   applyFunnelTargetCvr,

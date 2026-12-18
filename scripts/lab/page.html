@@ -1,0 +1,48 @@
+<!doctype html><html lang="[[en|zh-CN]]"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[[Subscription economics · 100 pricing and payback simulations|App 商业化模型 · 100 组订阅定价与回本模拟]] | IAP Break-Even</title>
+<meta name="description" content="[[Compare two-year cash flows for ten app categories across pricing, churn, acquisition and service costs. Download all 100 synthetic scenarios.|开源 IAP 商业模型的 100 组模拟实验。对照涨价、付费转化、获客、流失率和服务成本变化后的现金流与回本时间。]]">
+<link rel="canonical" href="https://dot1226.github.io/iap-break-even/lab/[[|zh/]]">
+<link rel="alternate" hreflang="en" href="https://dot1226.github.io/iap-break-even/lab/"><link rel="alternate" hreflang="zh-Hans" href="https://dot1226.github.io/iap-break-even/lab/zh/">
+<meta property="og:image" content="https://dot1226.github.io/iap-break-even/lab/pricing.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f6f7f3;color:#183c36;font:16px/1.6 system-ui,sans-serif;max-width:1120px;padding:0 4% 70px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header{padding:22px 0;border-bottom:1px solid #bccec4;font-weight:650}a{color:#076855;text-underline-offset:4px}h1{font:500 clamp(36px,4.5vw,60px)/1.14 Georgia,serif;letter-spacing:-.03em;margin:8px 0 20px}h2{font-size:21px;margin-top:36px}p{max-width:800px;color:#43625a}small{font-size:13px}aside{font:600 13px monospace;color:#076855;letter-spacing:.09em;margin:42px 0 14px}section{padding:24px 26px;background:white;border:1px solid #d6dfda;border-radius:16px;margin-top:20px}label{display:grid;gap:5px;font-size:13px;flex:1;min-width:0}select,button,.cta{background:white;font:inherit;font-size:15px;color:#164338;padding:10px 12px;border:1px solid #9db7ad;border-radius:8px;max-width:100%;cursor:pointer}.cta{background:#075d4f;color:white;text-decoration:none;border-color:#075d4f}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}td,th{padding:11px 9px;border-bottom:1px solid #dce5df}th{font-size:13px;color:#45675f}td:first-child,th:first-child{text-align:left}tr.chosen{background:#e5f3e9}td button{font:inherit;border:0;text-align:left;padding:0;background:none;color:#026c5b;text-decoration:underline;text-underline-offset:3px}
+.scroll{overflow:auto}strong{font:600 clamp(28px,3.4vw,44px) system-ui;letter-spacing:-.04em;display:block}.delta{display:grid;grid-template-columns:repeat(3,1fr);margin:26px 0;gap:12px}.delta div{border-top:2px solid #097668;padding-top:10px}.delta div:last-child{border-color:#b65332}summary{cursor:pointer}code{word-break:break-word}footer{margin-top:32px;padding-top:18px;border-top:1px solid #ccdcd3}
+@media(max-width:680px){.delta{grid-template-columns:1fr}.row{display:grid;grid-template-columns:1fr}section{padding:18px}small{font-size:12px}header{font-size:14px}.delta div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}h1{font-size:35px}}
+</style></head><body>
+<header><a href="ROOT/../?lang=[[en|zh]]">IAP Break-Even</a><nav><a id="lang" href="[[zh/|../]]">[[中文|English]]</a><a href="https://github.com/Dot1226/iap-break-even">GitHub ↗</a></nav></header>
+<aside>SUBSCRIPTION ECONOMICS　 /　 100 [[EXPERIMENTS|组实验]]</aside>
+<h1>[[Can fewer subscribers pay you back sooner?|涨价后，少一些付费用户能更早回本吗？]]</h1>
+<p>[[In a hypothetical photo app, a price increase from $9.99 to $12.99 shortens cash payback from month 22 to 18 if conversion drops from 6% to 5%. At 4%, cash is still negative after two years.|在虚构的 AI 图片应用中，月订阅从 9.99 美元涨到 12.99 美元，付费率从 6% 降到 5%，现金回本提前了 4 个月。若降到 4%，两年后还差 1,266 美元。]]</p>
+<section><div class="row"><label>[[App category|应用类型]]<select id="profile">PROFILE_OPTIONS</select></label><label>[[Change from baseline|与基准对照]]<select id="variant">VARIANT_OPTIONS</select></label></div>
+<div class="delta" id="delta"></div><p id="inputs"></p>
+<nav><a class="cta" id="edit">[[Adjust inputs|修改参数]] ↗</a><button id="share">[[Copy comparison link|复制对照链接]]</button><a href="ROOT/scenarios.csv">[[100 rows · CSV|100 组数据 · CSV]]</a><a href="ROOT/Payback.xlsx">Excel</a></nav>
+</section>
+<h2>[[Ten scenarios · 24 months in USD|十组情景对照 · 24 个月，美元]]</h2>
+<div class="scroll"><table><thead><tr><th>[[Scenario|情景]]</th><th>[[Price|月价]]</th><th>[[Paid|转化]]</th><th>[[Cash payback|现金回本]]</th><th>[[Peak need|资金峰值]]</th><th>[[Ending cash|期末现金]]</th></tr></thead><tbody></tbody></table></div>
+<h2>[[What the model measures|如何复算]]</h2>
+<p>[[All inputs are synthetic. The category labels illustrate different cost structures. They are not industry benchmarks. Each row changes only the listed variables. Price changes round to cents. CVR is the share of installs that pay.|全部使用虚构假设，类别用于展示不同成本结构，不能作为行业基准。每行只改变情景中列出的变量，价格按美分取整，转化率为安装到付费的比例。]]</p>
+<p>[[Retained subscribers plus new payers generate monthly sales. Cash deducts costs immediately and adds net sales after the payout delay. Funding includes the upfront cost. Payback must last through month 24. A dash means no sustained payback. Taxes, trials, refunds and daily cash swings are excluded.|留存订阅者与新增付费者产生销售额。成本当月支付，扣费后的销售收入按账期到账。资金缺口含初始开发费，现金回本要求持续到第 24 个月。横杠表示期内未持续回本。未计税、试用、退款与月内现金波动。]]</p>
+<footer><nav><a href="ROOT/../?lang=[[en|zh]]">[[Full IAP model|完整 IAP 商业模型]]</a><a href="https://github.com/Dot1226/iap-break-even/tree/main/scripts/lab">[[Source and assumptions|源码与假设]]</a><a href="https://github.com/Dot1226/iap-break-even">☆ [[Star on GitHub|收藏开源项目]]</a></nav></footer>
+<script>
+const data=SCENARIO_DATA;
+const by=id=>document.getElementById(id),p=by('profile'),v=by('variant'),zh=document.documentElement.lang!=='en';
+const usd=n=>(n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const month=n=>n?'M'+n:'—';
+function render(){
+ const a=+p.value*10,i=a+Number(v.value),r=data[i],b=data[a];
+ history.replaceState(null,'','#'+r.id);
+ by('lang').hash=r.id;
+ by('edit').href='ROOT/../payback/'+(zh?'zh/':'')+'#v1='+r.args.join(',');
+ by('share').textContent='[[Copy comparison link|复制对照链接]]';
+ by('delta').innerHTML=[ ['[[Baseline payback|基准回本]]',month(b.milestones[2])],['[[Scenario payback|当前回本]]',month(r.milestones[2])],['[[Cash change vs base|期末现金变化]]',usd(r.cash-b.cash)]].map(([s,n])=>'<div><small>'+s+'</small><strong>'+n+'</strong></div>').join('');
+ by('inputs').textContent=r.id+' · '+r.args.map((n,k)=>'[[Installs,CPI,CVR %,Price,Churn %,Fee %,Service per payer,Overhead,Build cost,Payout lag (mo)|月安装,CPI,转化率 %,月价,流失率 %,费率 %,人均服务费,固定费,开发费,回款月数]]'.split(',')[k]+' '+n).join('  ·  ');
+ document.querySelector('tbody').innerHTML=data.slice(a,a+10).map((s,k)=>'<tr class="'+(s===r?'chosen':'')+'"><td><button data-id="'+k+'">'+s.id+'　'+(zh?s.zh:s.variant)+'</button></td><td>$'+s.args[3].toFixed(2)+'</td><td>'+s.args[2]+'%</td><td>'+month(s.milestones[2])+'</td><td>'+usd(s.funding)+'</td><td>'+usd(s.cash)+'</td></tr>').join('');
+}
+function load(){const i=Math.max(0,data.findIndex(x=>x.id===location.hash.slice(1)));p.value=Math.floor(i/10);v.value=location.hash?i%10:1;render()}
+onhashchange=load;p.onchange=v.onchange=render;
+document.querySelector('tbody').onclick=e=>{if(e.target.dataset.id){v.value=e.target.dataset.id;render()}};
+by('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);by('share').textContent='[[Copied|已复制]]'}catch{prompt('URL',location.href)}};
+load();
+</script></body></html>

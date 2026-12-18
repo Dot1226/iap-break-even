@@ -1,3 +1,4 @@
+import { translate } from '../locale/text';
 import * as XLSX from 'xlsx';
 import {
   ceilSafeBudget,
@@ -782,6 +783,24 @@ export function buildModelWorkbook(inputs: ModelInputs, output: ModelOutput): XL
 
 export function exportModelToExcel(inputs: ModelInputs, output: ModelOutput): void {
   const wb = buildModelWorkbook(inputs, output);
+  // Keep sheet 7 and its input checksum byte-for-byte compatible with prior imports.
+  if (typeof document !== 'undefined' && document.documentElement.lang === 'en') {
+    wb.SheetNames.slice(0,6).forEach((name,i)=>{
+      const sheet=wb.Sheets[name];
+      for (const [key,cell] of Object.entries(sheet)) {
+        if (!key.startsWith('!') && typeof cell.v==='string') {
+          cell.v=translate(cell.v);
+          delete cell.w;
+        }
+      }
+      const translated=translate(name);
+      if(translated!==name){
+        wb.Sheets[translated]=sheet;
+        wb.SheetNames[i]=translated;
+        delete wb.Sheets[name];
+      }
+    });
+  }
   const safeName = (inputs.projectName || 'IAP_商业评估模型').replace(/[\\/:*?"<>|]/g, '_');
   const dateStr = new Date().toISOString().slice(0, 10);
   XLSX.writeFile(wb, `${safeName}_${dateStr}.xlsx`);

@@ -1,3 +1,5 @@
+/** @jsxImportSource ../../locale */
+import { ui } from "../../locale/text";
 import React, { useState } from 'react';
 import {
   Area,
@@ -69,21 +71,21 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ inputs, output }) => {
   const wf = unitEconomics.waterfallAtTarget;
   const gBase = wf.grossBookings > 0 ? wf.grossBookings : 1;
   const waterfallData = [
-    { name: '毛流水', amount: toDisp(wf.grossBookings), pct: 100, color: '#1967d2' },
-    { name: '退款', amount: -toDisp(wf.refunds), pct: -(wf.refunds / gBase) * 100, color: '#f43f5e' },
-    { name: '税费', amount: -toDisp(wf.tax), pct: -(wf.tax / gBase) * 100, color: '#fb923c' },
-    { name: '平台抽成', amount: -toDisp(wf.commission), pct: -(wf.commission / gBase) * 100, color: '#f59e0b' },
-    { name: '净收入', amount: toDisp(wf.netRevenue), pct: (wf.netRevenue / gBase) * 100, color: '#0ea5e9' },
+    { name: ui('毛流水'), amount: toDisp(wf.grossBookings), pct: 100, color: '#1967d2' },
+    { name: ui('退款'), amount: -toDisp(wf.refunds), pct: -(wf.refunds / gBase) * 100, color: '#f43f5e' },
+    { name: ui('税费'), amount: -toDisp(wf.tax), pct: -(wf.tax / gBase) * 100, color: '#fb923c' },
+    { name: ui('平台抽成'), amount: -toDisp(wf.commission), pct: -(wf.commission / gBase) * 100, color: '#f59e0b' },
+    { name: ui('净收入'), amount: toDisp(wf.netRevenue), pct: (wf.netRevenue / gBase) * 100, color: '#0ea5e9' },
     ...(inputs.tokenEconomy.enabled
       ? [
           {
-            name: 'Token算力',
+            name: ui('Token算力'),
             amount: -toDisp(wf.tokenCogs),
             pct: -(wf.tokenCogs / gBase) * 100,
             color: '#9333ea',
           },
           {
-            name: '其他COGS',
+            name: ui('其他COGS'),
             amount: -toDisp(wf.nonTokenCogs),
             pct: -(wf.nonTokenCogs / gBase) * 100,
             color: '#ec4899',
@@ -91,14 +93,14 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({ inputs, output }) => {
         ]
       : [
           {
-            name: '变动COGS',
+            name: ui('变动COGS'),
             amount: -toDisp(wf.variableCogs),
             pct: -(wf.variableCogs / gBase) * 100,
             color: '#ec4899',
           },
         ]),
     {
-      name: '贡献毛利',
+      name: ui('贡献毛利'),
       amount: toDisp(wf.contributionProfit),
       pct: (wf.contributionProfit / gBase) * 100,
       color: wf.contributionProfit >= 0 ? '#10b981' : '#e11d48',
