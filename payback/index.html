@@ -60,6 +60,7 @@ p{font-size:16px}.fields label{font-size:12px}svg{margin:22px 0}i{display:none}s
 <form id="inputs"><div class="line"><h2>Assumptions</h2><button type="reset">Reset</button></div>
 <div class="fields"><label>Installs / month<input required type="number" min="0" max="10000000" step="1" value="500"></label><label>Cost per install ($)<input required type="number" min="0" max="10000000" step="any" value="2"></label><label>Install to paid (%)<input required type="number" min="0" max="100" step="any" value="6"></label><label>Monthly price ($)<input required type="number" min="0" max="10000000" step="any" value="9.99"></label><label>Monthly churn (%)<input required type="number" min="0" max="100" step="any" value="10"></label><label>Store fee (%)<input required type="number" min="0" max="100" step="any" value="15"></label><label>Cost / payer ($/mo)<input required type="number" min="0" max="10000000" step="any" value="1"></label><label>Fixed costs ($/mo)<input required type="number" min="0" max="10000000" step="any" value="200"></label><label>Upfront cost ($)<input required type="number" min="0" max="10000000" step="any" value="2000"></label><label>Payout lag (months)<input required type="number" min="0" max="24" step="1" value="1"></label></div>
 <small>Illustrative inputs. Calculations stay in your browser.</small></form></div>
+<div class="line" style="margin:18px 0;flex-wrap:wrap"><a href="https://dot1226.github.io/iap-break-even/lab/">Explore 100 simulations ↗</a><button id="copy">Copy scenario link</button></div>
 <details><summary>Monthly data and CSV export</summary>
 <a id="csv" download="app-payback.csv">Download CSV</a>
 <div class="scroll"><table><thead><tr><th>Month</th><th>Payers</th><th>Net sales</th><th>Receipts</th><th>Costs</th><th>Profit</th><th>Cumulative profit</th><th>Cash balance</th></tr></thead><tbody id="data"></tbody></table></div></details>
@@ -69,7 +70,7 @@ p{font-size:16px}.fields label{font-size:12px}svg{margin:22px 0}i{display:none}s
 <h2>How the break-even calculator works</h2>
 <p>Each month, retained subscribers plus new payers generate sales after store fees. Subtract acquisition, fixed and per-payer costs to get monthly profit. Cash uses actual payouts instead of sales. Both cumulative balances start at minus the upfront cost. Funding need is the largest month-end deficit including launch. Each milestone must hold through month 24.</p>
 <p>This simplified monthly model assumes immediate conversion, constant rates and payment of costs in the same month. It excludes taxes, refunds, annual plans and within-month cash swings. For trial cohorts, renewals, refunds and remaining service costs, use the full IAP model.</p>
-</article></main><footer><a href="https://github.com/Dot1226/iap-break-even">Source on GitHub ↗</a><a href="https://dot1226.github.io/iap-break-even/tokens/?lang=en">AI token costs</a><a href="https://dot1226.github.io/iap-break-even/">Full model (中文)</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/SCENARIOS.en.md">29 scenarios</a></footer>
+</article></main><footer><a href="https://github.com/Dot1226/iap-break-even">Source on GitHub ↗</a><a href="https://dot1226.github.io/iap-break-even/tokens/?lang=en">AI token costs</a><a href="https://dot1226.github.io/iap-break-even/?lang=en">Full IAP model</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/SCENARIOS.en.md">29 scenarios</a></footer>
 <script>const zh=false,cols=["Month","Payers","Net sales","Receipts","Costs","Profit","Cumulative profit","Cash balance"];
 function project([installs, cpi, conversion, price, churn, fees, service, overhead, upfront, lag]) {
   const rows = [];
@@ -135,4 +136,26 @@ by('inputs').onsubmit = e => e.preventDefault();
 by('inputs').onreset = () => requestAnimationFrame(draw);
 addEventListener('resize',draw);
 draw();
+
+function loadShared() {
+  if (!location.hash.startsWith('#v1=')) return;
+  const raw=location.hash.slice(4).split(',');
+  if(raw.length!==inputs.length || raw.some((s,i)=>{
+    const probe=inputs[i].cloneNode();
+    probe.value=s;
+    return !s || !probe.validity.valid || !Number.isFinite(probe.valueAsNumber);
+  })){by('note').textContent=zh?'分享参数无效。':'Invalid shared assumptions.';return;}
+  inputs.forEach((el,i)=>{el.value=raw[i]});
+  draw();
+}
+addEventListener('hashchange',loadShared);
+loadShared();
+by('copy').onclick=async()=>{
+  if(!by('inputs').reportValidity())return;
+  const link=location.href.split('#')[0]+'#v1='+inputs.map(i=>i.valueAsNumber).join(',');
+  if(!confirm((zh?'链接中将包含以下全部 10 项参数，任何收到链接的人都能查看。确认复制？':'Anyone with this link can read all ten assumptions. Copy?')+'\n\n'+inputs.map(i=>i.parentElement.textContent+' '+i.value).join('\n')))return;
+  try{await navigator.clipboard.writeText(link);by('copy').textContent=zh?'已复制':'Copied';}catch{prompt('URL',link);}
+};
+by('inputs').addEventListener('input',()=>{by('copy').textContent=zh?'复制方案链接':'Copy scenario link';if(location.hash)history.replaceState(null,'',location.pathname+location.search);});
+by('inputs').addEventListener('reset',()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);by('copy').textContent=zh?'复制方案链接':'Copy scenario link';});
 </script></body></html>

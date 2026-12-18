@@ -60,6 +60,7 @@ p{font-size:16px}.fields label{font-size:12px}svg{margin:22px 0}i{display:none}s
 <form id="inputs"><div class="line"><h2>测算假设</h2><button type="reset">恢复示例</button></div>
 <div class="fields"><label>每月安装量<input required type="number" min="0" max="10000000" step="1" value="500"></label><label>每次安装成本 ($)<input required type="number" min="0" max="10000000" step="any" value="2"></label><label>安装转付费率 (%)<input required type="number" min="0" max="100" step="any" value="6"></label><label>月订阅价 ($)<input required type="number" min="0" max="10000000" step="any" value="9.99"></label><label>月流失率 (%)<input required type="number" min="0" max="100" step="any" value="10"></label><label>商店佣金 (%)<input required type="number" min="0" max="100" step="any" value="15"></label><label>人均服务成本 ($/月)<input required type="number" min="0" max="10000000" step="any" value="1"></label><label>每月固定费用 ($)<input required type="number" min="0" max="10000000" step="any" value="200"></label><label>初始投入 ($)<input required type="number" min="0" max="10000000" step="any" value="2000"></label><label>回款延迟（月）<input required type="number" min="0" max="24" step="1" value="1"></label></div>
 <small>示例参数均为虚构，计算在浏览器本地完成。</small></form></div>
+<div class="line" style="margin:18px 0;flex-wrap:wrap"><a href="https://dot1226.github.io/iap-break-even/lab/zh/">对照 100 组实验 ↗</a><button id="copy">复制方案链接</button></div>
 <details><summary>逐月数据与 CSV 导出</summary>
 <a id="csv" download="app-payback.csv">下载 CSV</a>
 <div class="scroll"><table><thead><tr><th>月份</th><th>付费人数</th><th>净销售额</th><th>到账</th><th>成本</th><th>当月利润</th><th>累计利润</th><th>现金余额</th></tr></thead><tbody id="data"></tbody></table></div></details>
@@ -69,7 +70,7 @@ p{font-size:16px}.fields label{font-size:12px}svg{margin:22px 0}i{display:none}s
 <h2>如何计算回本周期</h2>
 <p>每月留存订阅用户与新增付费用户共同产生销售额。扣除商店佣金、获客、固定和人均服务费用后得到月利润。现金按实际到账月份计算。累计利润和现金余额均从负的初始投入起算，含启动时点的最大月末缺口即所需资金。首次达到的里程碑需持续到第 24 个月。</p>
 <p>简版假设当月转化、各项费率固定、成本当月支付，未计税收、退款、年付和月内现金波动。评估试用队列、续订、退款和剩余履约成本时，请使用完整模型。</p>
-</article></main><footer><a href="https://dot1226.github.io/iap-break-even/app-monetization/">App 商业化与订阅转化指南</a><a href="https://github.com/Dot1226/iap-break-even">GitHub 源码 ↗</a><a href="https://dot1226.github.io/iap-break-even/tokens/?lang=zh">AI 用量成本</a><a href="https://dot1226.github.io/iap-break-even/">完整测算台</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/SCENARIOS.md">29 组案例</a></footer>
+</article></main><footer><a href="https://dot1226.github.io/iap-break-even/app-monetization/">App 商业化与订阅转化指南</a><a href="https://github.com/Dot1226/iap-break-even">GitHub 源码 ↗</a><a href="https://dot1226.github.io/iap-break-even/tokens/?lang=zh">AI 用量成本</a><a href="https://dot1226.github.io/iap-break-even/?lang=zh">完整测算台</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/SCENARIOS.md">29 组案例</a></footer>
 <script>const zh=true,cols=["月份","付费人数","净销售额","到账","成本","当月利润","累计利润","现金余额"];
 function project([installs, cpi, conversion, price, churn, fees, service, overhead, upfront, lag]) {
   const rows = [];
@@ -135,4 +136,26 @@ by('inputs').onsubmit = e => e.preventDefault();
 by('inputs').onreset = () => requestAnimationFrame(draw);
 addEventListener('resize',draw);
 draw();
+
+function loadShared() {
+  if (!location.hash.startsWith('#v1=')) return;
+  const raw=location.hash.slice(4).split(',');
+  if(raw.length!==inputs.length || raw.some((s,i)=>{
+    const probe=inputs[i].cloneNode();
+    probe.value=s;
+    return !s || !probe.validity.valid || !Number.isFinite(probe.valueAsNumber);
+  })){by('note').textContent=zh?'分享参数无效。':'Invalid shared assumptions.';return;}
+  inputs.forEach((el,i)=>{el.value=raw[i]});
+  draw();
+}
+addEventListener('hashchange',loadShared);
+loadShared();
+by('copy').onclick=async()=>{
+  if(!by('inputs').reportValidity())return;
+  const link=location.href.split('#')[0]+'#v1='+inputs.map(i=>i.valueAsNumber).join(',');
+  if(!confirm((zh?'链接中将包含以下全部 10 项参数，任何收到链接的人都能查看。确认复制？':'Anyone with this link can read all ten assumptions. Copy?')+'\n\n'+inputs.map(i=>i.parentElement.textContent+' '+i.value).join('\n')))return;
+  try{await navigator.clipboard.writeText(link);by('copy').textContent=zh?'已复制':'Copied';}catch{prompt('URL',link);}
+};
+by('inputs').addEventListener('input',()=>{by('copy').textContent=zh?'复制方案链接':'Copy scenario link';if(location.hash)history.replaceState(null,'',location.pathname+location.search);});
+by('inputs').addEventListener('reset',()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search);by('copy').textContent=zh?'复制方案链接':'Copy scenario link';});
 </script></body></html>
