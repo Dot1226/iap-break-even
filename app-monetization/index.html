@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App 商业化指南：用 IAP 商业模型测算付费转化与获客成本 | IAP Break-Even</title>
+<meta name="description" content="从 1 万次安装出发，推导订阅 App 的付费率、获客成本和投资回收期。对比三组试用转付费率，查看每批用户的经济性、投放规模和 AI 服务成本。附 GitHub 开源模型与可复算案例。">
+<link rel="canonical" href="https://dot1226.github.io/iap-break-even/app-monetization/">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="1 万次安装能带来多少付费用户？用 IAP 商业模型评估 App 商业化">
+<meta property="og:description" content="模拟订阅漏斗，对比付费转化、获客成本和回本时间。附 GitHub 开源模型。">
+<meta property="og:url" content="https://dot1226.github.io/iap-break-even/app-monetization/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://dot1226.github.io/iap-break-even/app-monetization/funnel.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","inLanguage":"zh-CN","headline":"用 IAP 商业模型评估 App 商业化","datePublished":"2026-12-18","image":"https://dot1226.github.io/iap-break-even/app-monetization/funnel.png","author":{"@type":"Person","name":"Dot1226","url":"https://github.com/Dot1226"},"mainEntityOfPage":"https://dot1226.github.io/iap-break-even/app-monetization/","about":{"@type":"SoftwareSourceCode","name":"IAP Break-Even","codeRepository":"https://github.com/Dot1226/iap-break-even"}}
+</script>
+<style>
+.mobile-break{display:none}*{box-sizing:border-box}body{margin:0;color:#102f36;background:#f7f8f4;font:17px/1.85 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,footer,main{width:min(94%,940px);margin:auto}header,footer,.row,.buttons,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}header,footer{padding:20px 0;border-bottom:1px solid #d2deda}
+nav{gap:22px;font-size:15px}a{color:#006e60;text-underline-offset:4px;font-weight:600}header a,footer a{text-decoration:none}a:hover{text-decoration:underline}.brand{font-size:21px;font-weight:780;letter-spacing:-.8px;color:inherit}.brand:before{content:'▂▄▆';color:#008872;font-size:14px;letter-spacing:2px;margin-right:12px;vertical-align:3px}
+.cta,button{border-radius:9px;border:0;font:inherit;font-weight:600;cursor:pointer;padding:7px 17px;background:#123d3d;color:white;text-decoration:none}
+.hero{margin:48px 0 32px}.tag{font-size:13px;color:#006957;letter-spacing:1.8px;font-weight:660}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.3vw,49px);line-height:1.27;letter-spacing:-.036em;margin:16px 0 18px}h2{font-size:clamp(23px,3.3vw,31px);letter-spacing:-.022em;line-height:1.4;margin:0 0 16px}h3{font-size:20px;margin-top:18px}
+p{color:#395056;margin-bottom:16px;max-width:850px}.hero p{font-size:18px}section{padding:28px 0;scroll-margin-top:8px}section+section{border-top:1px solid #d3dfdb}
+.box{background:#103c3d;border-radius:18px;padding:28px 32px;color:#fff}.box h2{margin:0;font-size:22px}.box p{color:#c5ded9;font-size:15px;margin:16px 0}.buttons{gap:6px}
+button{background:#285554;font-size:16px;line-height:1.6;padding:8px 16px}button[aria-pressed=true]{background:#99ebc6;color:#123e39}.grid{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #47706f;padding:20px 0;gap:12px}span{font-size:14px;color:#c3ded8}strong{display:block;color:#a5f3cf;font-size:clamp(30px,4vw,44px);line-height:1.4;letter-spacing:-.03em}.box a{color:#a5f3cf;font-size:16px}#result{color:white;font-size:16px}
+table{border-collapse:collapse;width:100%;text-align:right;margin:10px 0 18px;font-size:16px}td,th{padding:13px 8px;border-bottom:1px solid #d5e0dd}th{font-size:14px;color:#486562}th:first-child,td:first-child{text-align:left}.math{border-left:3px solid #087968;background:#e6f2ed;padding:16px 20px;margin-bottom:20px}footer{border-top:1px solid #d2deda;margin-bottom:28px;font-size:15px}small{color:#4f6c6a}b{color:#123e3d}
+@media(max-width:650px){.mobile-break{display:block}body{font-size:16px}header,footer,main{width:91%}header{gap:6px}.brand{font-size:17px}.brand:before{display:none}nav{gap:10px;font-size:14px}.cta{padding:6px 11px}.hero{margin:28px 0 20px}h1{font-size:clamp(24px,7.6vw,33px);text-wrap:balance}.hero p{font-size:16px}.tag{font-size:11px;letter-spacing:1px}.box{padding:20px 16px}.grid{grid-template-columns:1fr 1fr;gap:12px 4px;padding:14px 0}.grid div:first-child{grid-column:span 2}.grid div:first-child strong{font-size:38px}span{font-size:13px}strong{font-size:25px}table,th{font-size:13px}td,th{padding:10px 3px}.math{padding:14px}section{padding:24px 0}h3{font-size:18px}}
+</style></head>
+<body>
+<header><a class="brand" href="https://github.com/Dot1226/iap-break-even">IAP Break-Even</a><nav><a href="../">测算台</a><a class="cta" href="https://github.com/Dot1226/iap-break-even">GitHub ↗</a></nav></header>
+<main>
+<div class="hero">
+<div class="tag">APP 商业化指南　 /　订阅与应用内购</div>
+<h1>1 万次安装，<br class="mobile-break">能带来多少付费用户？</h1>
+<p>如果一次安装花 3 美元，1 万次安装就需要 3 万美元。要判断这笔投放值不值得继续，先算每位付费用户花多少钱获得，再看订阅期内的净贡献能否覆盖这笔成本。</p>
+<a href="https://github.com/Dot1226/iap-break-even">查看 GitHub 上的 IAP 商业模型与源码 ↗</a>
+</div>
+<section id="trial" class="box">
+<div class="row"><h2>试用转付费率</h2><div class="buttons" role="group" aria-label="选择试用转付费率"><button aria-pressed="false">34%</button><button aria-pressed="true">44%</button><button aria-pressed="false">50%</button></div></div>
+<p>模拟 10,000 次付费安装，80% 看见付费墙。其中 28% 开始试用，另有 0.8% 直接付费。切换上面的转化率，观察同一笔预算能获得多少订阅。</p>
+<div aria-live="polite"><div class="grid">
+<div><span>预期新增付费用户</span><strong id="payers">1,049.6</strong></div>
+<div><span>安装转付费率</span><strong id="rate">10.496%</strong></div>
+<div><span>每名付费用户成本</span><strong id="cac">$28.58</strong></div>
+</div><p id="result">2,240 人试用 × 44% ＋ 64 人直接购买，预计约 1,050 人付费。</p></div>
+<a id="open" href="../?case=trial&amp;v=44">在完整模型中复算 44% 的情景 →</a>
+</section>
+<section>
+<h2>如何用 IAP 商业模型评估 App 商业化？</h2>
+<p>IAP（In-App Purchase）是应用内购买。订阅、一次性功能解锁和按量购买的消耗品都可以用这种方式变现。选择商业模式时，先确认用户为什么付费，以及每次收款后产品还要提供多久的服务。</p>
+<h3>第一步　算清一名付费用户的成本</h3>
+<p>用试用转付费率 44% 的例子。1 万次安装带来 8,000 次付费墙曝光，其中 2,240 人开始试用。试用用户与直接购买用户分别计算，避免把同一个人算两次。</p>
+<div class="math">安装转付费率 = 80% ×（0.8% ＋ 28% × 44%）= <b>10.496%</b><br>每名付费用户的获客成本 = $3 ÷ 10.496% ≈ <b>$28.58</b></div>
+<p>这里的 $3 是每次安装成本（CPI），$28.58 是每名付费用户分摊的投放费。人数为统计期望值，因此保留小数。若同一批用户扣除退款、平台费用及相关服务成本后，人均仅贡献 $25，即使有超过一千人付费，仍未收回获客费。</p>
+<h3>第二步　把订阅续费和履约成本放进预测</h3>
+<p>这组年付示例中，年订阅占 70%，首年 $49.99，续年 $59.99。完整模型按每月新增用户分批追踪，纳入 7 天试用延迟、自然量、续费、退款及放量带来的转化变化。下表展示整个项目的 24 个月预测，规模与上方单批 1 万次安装不同。</p>
+<table><thead><tr><th>试用转付费</th><th>单月盈利</th><th>履约后净利</th><th>累计回本</th></tr></thead><tbody>
+<tr><td><a href="../?case=trial&amp;v=34">34%</a></td><td>第 17 月</td><td>−$1,081,798</td><td>期内未达到</td></tr>
+<tr><td><a href="../?case=trial&amp;v=44">44%</a></td><td>第 10 月</td><td>$636,625</td><td>第 22 月</td></tr>
+<tr><td><a href="../?case=trial&amp;v=50">50%</a></td><td>第 7 月</td><td>$1,667,679</td><td>第 17 月</td></tr>
+</tbody></table>
+<p>从 34% 到 44%，基准漏斗每万次安装多出 224 位预期付费用户。上线验证时，还要检查这批新增订阅的退款率和续订率。若它们也发生变化，应将新数据代入模型后再决定是否扩大投放。</p>
+<h3>第三步　用现金回收判断还要投入多少</h3>
+<p>每月开始盈利时，团队仍可能在填补前期亏损。年付订单还伴随未来的服务成本，渠道结算也有延迟。把两套方案放在相同预测期内，对照履约后净利、资金缺口峰值和累计回本月份。</p>
+<a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/MODEL.md">核对完整的利润和现金流计算口径 ↗</a>
+</section>
+<section><h2>选一个更接近你产品的情景</h2>
+<h3>月付订阅 App 多久回本？</h3><p>在<a href="../payback/zh/">月订阅回本计算器</a>中输入定价、流失率和初始投入。只改回款延迟，观察累计利润与现金余额何时分开。</p>
+<h3>AI 应用按月订阅，还是另售加购包？</h3><p>将免费、试用、会员和加购用量分开。用<a href="../tokens/?lang=zh">36 组 Token 成本模拟</a>检查重度使用时的获客回收率，再到<a href="../?case=packs&amp;v=100">充值包核销案例</a>查看用户用完额度后每包还剩多少贡献。</p>
+<h3>买量翻倍会让 App 更早回本吗？</h3><p>在<a href="../?case=scale&amp;v=9000">投放规模案例</a>中，峰值日预算从 9,000 美元增加到 12,000 美元，两档都在第 14 个月回本，后者却需要多准备约 64,829 美元。可同时核对新增订阅数，判断增加的规模是否值得额外占用现金。</p>
+<small>以上均为虚构示例，不能据此推断行业平均转化率。以广告展示为主的 IAA 应用需要另建广告收入假设。本项目重点分析订阅和内购。</small>
+</section></main>
+<footer><a href="https://github.com/Dot1226/iap-break-even">GitHub · IAP Break-Even ↗</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/SCENARIOS.md">29 组模拟与假设</a><a href="../payback/">English calculator</a><span style="color:#42655e">MIT · Dot1226</span></footer>
+<script>
+const buttons = document.querySelectorAll('button');
+const fmt = n => n.toLocaleString('en-US',{maximumFractionDigits:1});
+function select(button) {
+  const percent = parseInt(button.textContent,10);
+  const payers = 2240 * percent / 100 + 64;
+  for (const b of buttons) b.setAttribute('aria-pressed', String(b===button));
+  document.getElementById('payers').textContent = fmt(payers);
+  document.getElementById('rate').textContent = (payers/100).toFixed(3)+'%';
+  document.getElementById('cac').textContent = '$'+(30000/payers).toFixed(2);
+  document.getElementById('result').textContent = '2,240 人试用 × '+percent+'% ＋ 64 人直接购买，预计约 '+fmt(Math.round(payers))+' 人付费。';
+  const a=document.getElementById('open');
+  a.href='../?case=trial&v='+percent;
+  a.textContent='在完整模型中复算 '+percent+'% 的情景 →';
+}
+for(const b of buttons) b.addEventListener('click',()=>select(b));
+</script>
+</body></html>

@@ -4,12 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%231a73e8' stroke-width='7' stroke-linecap='round' d='M6 26v-7M16 26V12M26 26V5'/%3E%3C/svg%3E"/>
-    <meta name="description" content="评估订阅 App 是否值得立项、继续投入或扩大投放。用获客成本、续订、退款、AI Token 用量和商店账期测算资金缺口与现金回本周期。">
-<title>IAP Break-Even · 订阅应用商业模型与回本计算器</title>
+    <meta name="description" content="用开源 IAP 商业模型评估 App 商业化潜力。输入订阅定价、付费转化率、续订和 AI 使用成本，测算获客 ROI、资金缺口与投资回收期。可离线使用，源码托管于 GitHub。">
+<title>IAP 商业模型与 App 商业化测算工具 | IAP Break-Even</title>
 <link rel="canonical" href="https://dot1226.github.io/iap-break-even/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dot1226.github.io/iap-break-even/">
-<meta property="og:title" content="IAP Break-Even · 订阅应用商业模型与回本计算器"><meta property="og:description" content="评估订阅 App 是否值得立项、继续投入或扩大投放。用获客成本、续订、退款、AI Token 用量和商店账期测算资金缺口与现金回本周期。">
+<meta property="og:title" content="IAP 商业模型与 App 商业化测算工具 | IAP Break-Even"><meta property="og:description" content="用开源 IAP 商业模型评估 App 商业化潜力。输入订阅定价、付费转化率、续订和 AI 使用成本，测算获客 ROI、资金缺口与投资回收期。可离线使用，源码托管于 GitHub。">
 <meta property="og:image" content="https://dot1226.github.io/iap-break-even/payback/card.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "IAP Break-Even", "description": "用开源 IAP 商业模型评估 App 商业化潜力。输入订阅定价、付费转化率、续订和 AI 使用成本，测算获客 ROI、资金缺口与投资回收期。可离线使用，源码托管于 GitHub。", "url": "https://dot1226.github.io/iap-break-even/", "codeRepository": "https://github.com/Dot1226/iap-break-even", "programmingLanguage": "TypeScript", "license": "https://github.com/Dot1226/iap-break-even/blob/main/LICENSE", "author": {"@type": "Person", "name": "Dot1226", "url": "https://github.com/Dot1226"}}</script>
 <script type="module">(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const a of document.querySelectorAll('link[rel="modulepreload"]'))r(a);new MutationObserver(a=>{for(const o of a)if(o.type==="childList")for(const s of o.addedNodes)s.tagName==="LINK"&&s.rel==="modulepreload"&&r(s)}).observe(document,{childList:!0,subtree:!0});function n(a){const o={};return a.integrity&&(o.integrity=a.integrity),a.referrerPolicy&&(o.referrerPolicy=a.referrerPolicy),a.crossOrigin==="use-credentials"?o.credentials="include":a.crossOrigin==="anonymous"?o.credentials="omit":o.credentials="same-origin",o}function r(a){if(a.ep)return;a.ep=!0;const o=n(a);fetch(a.href,o)}})();var X1=typeof globalThis<"u"?globalThis:typeof window<"u"?window:typeof global<"u"?global:typeof self<"u"?self:{};function ti(e){return e&&e.__esModule&&Object.prototype.hasOwnProperty.call(e,"default")?e.default:e}var Rb={exports:{}},fm={};/**
  * @license React
  * react-jsx-runtime.production.js
@@ -439,8 +440,13 @@ EOD`}return{to_workbook:r,to_sheet:n,from_sheet:s}})(),fB=(function(){function e
 </style>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
-    <div id="root"><main style="padding:2rem"><h1>IAP Break-Even · 订阅应用商业模型与回本计算器</h1><p>评估订阅 App 是否值得立项、继续投入或扩大投放。用获客成本、续订、退款、AI Token 用量和商店账期测算资金缺口与现金回本周期。</p><p>完整模型需要 JavaScript。可直接阅读<a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/SCENARIOS.md">试算案例与假设</a>。</p></main></div>
-<nav style="padding:1rem;display:flex;gap:1.5rem;flex-wrap:wrap;font-size:14px;color:#145d55"><a href="https://github.com/Dot1226/iap-break-even">☆ GitHub · 开源项目</a><a href="https://dot1226.github.io/iap-break-even/payback/">App payback calculator</a><a href="https://dot1226.github.io/iap-break-even/payback/zh/">24 个月回本快算</a><a href="https://dot1226.github.io/iap-break-even/tokens/">AI Token 用量与获客成本</a></nav>
+    <div id="root"><main style="padding:2rem"><h1>IAP 商业模型与 App 商业化测算工具 | IAP Break-Even</h1><p>用开源 IAP 商业模型评估 App 商业化潜力。输入订阅定价、付费转化率、续订和 AI 使用成本，测算获客 ROI、资金缺口与投资回收期。可离线使用，源码托管于 GitHub。</p><p>完整模型需要 JavaScript。可直接阅读<a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/SCENARIOS.md">试算案例与假设</a>。</p></main></div>
+<section style="padding:32px 5% 12px;background:#f6faf9;color:#153c3b;line-height:1.8">
+<h1 style="font-size:22px;font-weight:650">IAP Break-Even · App 商业化与投资回收分析</h1>
+<p style="margin:8px 0;max-width:850px">这套开源 IAP 商业模型面向以应用内购买和订阅变现的 App。立项时，先用付费率和续订率估算每名用户的贡献。计划扩大投放时，再对照累计利润、剩余履约成本与实际到账，判断是否有足够的现金支持增长。</p>
+<a style="color:#006757;text-decoration:underline" href="https://dot1226.github.io/iap-break-even/app-monetization/">从 10,000 次安装开始，推算订阅转化与获客成本</a>
+</section>
+<nav style="padding:18px 5%;display:flex;gap:1.5rem;flex-wrap:wrap;font-size:14px;color:#145d55"><a href="https://github.com/Dot1226/iap-break-even">IAP Break-Even 开源商业模型 · GitHub ↗</a><a href="https://dot1226.github.io/iap-break-even/payback/">App payback calculator</a><a href="https://dot1226.github.io/iap-break-even/payback/zh/">24 个月回本快算</a><a href="https://dot1226.github.io/iap-break-even/tokens/">AI Token 用量与获客成本</a></nav>
   <details style="padding:1rem"><summary>License · 第三方许可</summary><pre style="white-space:pre-wrap">MIT License
 
 Copyright (c) 2026 IAP Break-Even contributors
