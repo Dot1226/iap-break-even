@@ -14,6 +14,8 @@ Select EN or 中文 in the top bar. This guide includes the original Chinese lab
 npx skills add Dot1226/iap-break-even --skill iap-break-even
 ```
 
+[**1,000-case study**](https://dot1226.github.io/iap-break-even/study/) · [AI credit pricing](docs/AI-CREDITS.md) · [Embed & badges](docs/STUDY.md#embed-the-calculator)
+
 ## Start a scenario
 
 Open **看案例** (Examples) to explore a saved comparison. Select an input value at the top to rerun the example. This resets manual edits in example mode. **返回我的方案** takes you back to your own workspace.

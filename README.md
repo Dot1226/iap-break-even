@@ -17,6 +17,8 @@ Open-source financial model for subscription apps, in-app purchases and AI token
 
 [**App payback calculator**](https://dot1226.github.io/iap-break-even/payback/) · [**回本快算**](https://dot1226.github.io/iap-break-even/payback/zh/) · [AI Token × 36](https://dot1226.github.io/iap-break-even/tokens/) · [商业化指南](https://dot1226.github.io/iap-break-even/app-monetization/)
 
+[**1,000 组回本模拟**](https://dot1226.github.io/iap-break-even/study/zh/) · [**1,000-case study**](https://dot1226.github.io/iap-break-even/study/) · [AI credit pricing](docs/AI-CREDITS.md) · [Embed & badges](docs/STUDY.md#embed-the-calculator)
+
 <sub>示例 · 第 8 个月单月盈利，第 22 个月现金回本。　In this simulation, cash recovery trails monthly break-even by 14 months.</sub>
 
 </div>

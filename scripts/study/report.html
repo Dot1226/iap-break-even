@@ -1,0 +1,29 @@
+<aside>SUBSCRIPTION ECONOMICS　 /　 2026</aside>
+<h1>[[When does a profitable app pay for itself?|App 已经单月盈利，多久能收回投入？]]</h1>
+<p>[[We ran 1,000 synthetic subscription scenarios across ten app profiles. Each tests a combination of monthly price, paid conversion and churn. These counts describe the grid, not the odds of success for real apps.|我们用 10 种虚构的应用成本结构，组合月价、付费转化率和月流失率，模拟 1,000 种情景。以下计数只反映这组实验，不能推断真实 App 的成功率。]]</p>
+<div class="metrics">
+<div><b>@@monthly@@</b><small>[[Sustained monthly profit|实现持续单月盈利]]</small></div>
+<div><b>@@recovered@@</b><small>[[Cash recovered by month 24|24 个月内现金回本]]</small></div>
+<div><b>@@gap@@</b><small>[[Monthly profit, cash still short|单月盈利但现金未回本]]</small></div>
+</div>
+<nav><a href="@@base@@study/grid.csv" download>[[Download 1,000 cases|下载 1,000 组数据]] · CSV</a><a href="#method">[[Method|计算方法]]</a><a href="#share">[[Embed calculator|嵌入计算器]]</a></nav>
+<section>
+<div class="line"><label>[[App profile|应用类型]]<select id="profile"></select></label><label>[[Monthly churn|月流失率]]<select id="churn"></select></label></div>
+<h2>[[When does cash break even?|何时现金回本？]]</h2>
+<small>[[Choose a cell. Rows show monthly price, columns show install-to-paid conversion. M denotes the month. A dash means no recovery within two years.|点击任意格子查看明细。行是月价，列是安装转付费率。M 表示回本月份，横杠表示两年内未回本。]]</small>
+<table><thead id="head"></thead><tbody id="body"></tbody></table>
+<div class="selected" aria-live="polite"><p id="result"></p><a id="edit">[[Edit this scenario|修改这组假设]] ↗</a>　<button id="copy">[[Copy case link|复制情景链接]]</button></div>
+<details><summary>[[Show all ten inputs|查看全部十个参数]]</summary><p id="assumptions"></p></details>
+</section>
+<h2>[[One retention change flips the decision|留存变化如何影响回本]]</h2>
+<p>[[At $12.99 a month and 4.5% paid conversion, the fictional photo app has $2,426 in cash after 24 months with 10% monthly churn. At 12% churn, it is $752 short. All other inputs stay fixed.|假设图片应用月价 12.99 美元，付费率 4.5%。月流失率为 10% 时，24 个月后现金结余 2,426 美元。只把月流失率改为 12%，现金就变为短缺 752 美元。]]</p>
+<nav><a href="#G0042">G0042 · 10%</a><a href="#G0067">G0067 · 12%</a><a href="@@base@@lab/@@suffix@@">[[Find minimum conversion|反推最低转化率]] ↗</a></nav>
+<h2 id="method">[[How to reproduce the study|复算这组模拟]]</h2>
+<p>[[Each of ten fixed profiles has five price levels (80%, 100%, 115%, 130%, 150% of baseline), five conversion levels (2/3, 3/4, 5/6, 1, 7/6 of baseline) and four churn levels (80%, 100%, 120%, 140% of baseline). These are independent assumptions. A higher price does not predict conversion.|每种应用取基准月价的 80%、100%、115%、130%、150%，基准付费率的 2/3、3/4、5/6、1、7/6，基准流失率的 80%、100%、120%、140%。三组假设独立变化，无法从涨价幅度预测实际转化率。]]</p>
+<p>[[Monthly profit counts sales net of fees when earned. Cash starts at the negative build cost and receives sales after the payout delay. Costs are paid immediately. A milestone must hold through month 24. In @@unsettled@@ cases, even cumulative profit was nonnegative while cash was negative. This model excludes taxes, refunds, trial periods and changes within a month. Service cost is fixed per subscriber.|单月利润按销售当月扣除平台费用和经营成本。现金从负的开发投入开始，账期后才收到销售款，成本当月支付。达到指标后须一直保持到第 24 个月。有 @@unsettled@@ 组累计利润已不低于零，但现金仍为负。模型不含税、退款、试用期和月内波动，每位订阅者的服务成本固定。]]</p>
+<nav><a href="@@repo@@/tree/main/scripts/study">[[Source and tests|源码与测试]]</a><a href="@@base@@?lang=[[en|zh]]&amp;case=usage">[[Model AI credits and top-ups|测算 AI 赠送额度和充值包]]</a></nav>
+<h2 id="share">[[Add the calculator to your site|在网站中嵌入计算器]]</h2>
+<p>[[Copy this HTML. The widget starts with the fictional photo app baseline. Visitors can change the inputs locally or download a GitHub badge. No private data is included in the embed code.|复制下方 HTML 即可嵌入。组件从虚构的图片应用基准情景开始，访客可在本地调整参数、下载 GitHub 徽章。嵌入代码不含私人数据。]]</p>
+<textarea readonly rows="4" id="snippet" aria-label="HTML">&lt;iframe src="@@base@@embed/@@suffix@@" title="IAP Break-Even" loading="lazy" width="100%" height="760" style="border:0"&gt;&lt;/iframe&gt;</textarea>
+<nav><button id="embed">[[Copy HTML|复制 HTML]]</button><a href="@@base@@embed/@@suffix@@">[[Preview calculator|预览计算器]] ↗</a></nav>
+<footer>MIT · <a href="@@repo@@">[[Star IAP Break-Even on GitHub|在 GitHub 收藏 IAP Break-Even]]</a></footer>
