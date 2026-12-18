@@ -3,11 +3,15 @@
 <img src="docs/assets/cover.svg" width="100%" alt="IAP Break-Even · 应用商业可行性与投资回收模型">
 
 **基于应用内购买（IAP）的商业决策模型**<br>
-An open-source financial model for app viability, growth and investment recovery.
+Open-source financial modeling for subscription apps, AI token costs and cash payback.
 
 [![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=1967d2)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
 
 **[试算&nbsp;Demo](https://dot1226.github.io/iap-break-even/)** · [下载&nbsp;HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) | [中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
+
+[**App payback calculator**](https://dot1226.github.io/iap-break-even/payback/) · [**回本快算**](https://dot1226.github.io/iap-break-even/payback/zh/) · [AI Token × 36](https://dot1226.github.io/iap-break-even/tokens/)
+
+<sub>示例 · 第 8 个月单月盈利，第 22 个月现金回本。　In this simulation, cash recovery trails monthly break-even by 14 months.</sub>
 
 </div>
 
@@ -61,6 +65,8 @@ The model follows each monthly acquisition cohort through conversion, renewals, 
 </details>
 
 <h2 id="en-start">Quick start</h2>
+
+**In English**　[Model a monthly subscription](https://dot1226.github.io/iap-break-even/payback/) or [compare 36 AI usage scenarios](https://dot1226.github.io/iap-break-even/tokens/?lang=en). The quick calculator uses a [simplified monthly model](scripts/payback/model.mjs).
 
 **Online**　[Open the calculator](https://dot1226.github.io/iap-break-even/). Choose subscriptions, AI with token top-ups, annual trials or Web2App. No sign-up or API key is required. The calculator interface is in Simplified Chinese. Use the [English control guide](README.en.md) for translations.
 
