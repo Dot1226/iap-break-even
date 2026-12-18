@@ -1,15 +1,19 @@
 <div align="center">
 
-<img src="docs/assets/cover.svg" width="100%" alt="IAP Break-Even · 应用商业可行性与投资回收模型">
+<img src="docs/assets/cover.svg" width="100%" alt="IAP Break-Even · 订阅应用的三条投资回收曲线">
 
-**基于应用内购买（IAP）的商业决策模型**<br>
-Open-source financial modeling for subscription apps, AI token costs and cash payback.
+<h1>IAP 商业模型与 App 商业化分析</h1>
+
+**IAP Break-Even** 是一套开源的应用内购买（IAP）商业模型。<br>
+用订阅定价、付费转化和续订数据，评估 App 是否值得立项、何时追加投入、多久能回本。
+
+Open-source financial model for subscription apps, in-app purchases and AI token costs.
 
 [![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=1967d2)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
 
 **[试算&nbsp;Demo](https://dot1226.github.io/iap-break-even/)** · [下载&nbsp;HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) | [中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
 
-[**App payback calculator**](https://dot1226.github.io/iap-break-even/payback/) · [**回本快算**](https://dot1226.github.io/iap-break-even/payback/zh/) · [AI Token × 36](https://dot1226.github.io/iap-break-even/tokens/)
+[**App payback calculator**](https://dot1226.github.io/iap-break-even/payback/) · [**回本快算**](https://dot1226.github.io/iap-break-even/payback/zh/) · [AI Token × 36](https://dot1226.github.io/iap-break-even/tokens/) · [商业化指南](https://dot1226.github.io/iap-break-even/app-monetization/)
 
 <sub>示例 · 第 8 个月单月盈利，第 22 个月现金回本。　In this simulation, cash recovery trails monthly break-even by 14 months.</sub>
 
@@ -246,11 +250,19 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
   <a href="#user-content-zh-help">帮助</a> · <a href="#user-content-en">English</a>
 </p>
 
-## 从产品立项到投资回收
+## 如何用 IAP 商业模型评估一款 App
 
-**IAP Break-Even** 是面向应用开发者、产品负责人和经营团队的开源商业模型。它将用户获取、付费转化、订阅续费与服务成本纳入同一份财务预测，用于评估应用的商业可行性、持续投入价值与回收周期。
+做 App 商业化决策时，团队往往同时关心两个问题。每次安装能带来多少净收入？把研发、投放和后续服务都算进去，项目什么时候能收回投入？
 
-模型按获客月份追踪各批用户的收入与成本，区分账单利润、履约利润与现金流。团队可以用实际数据预测利润和现金缺口，也可以设定评估周期与目标回报，倒推项目所需的获客成本、付费率和续订水平。
+**IAP Break-Even** 按获客月份跟踪每批用户的试用、付费、续订和退款，把订单、履约成本和实际到账分开。既可以从现有数据预测利润和资金缺口，也可以从回本期限倒推可承受的获客成本与最低付费转化率。
+
+| 想验证的假设 | 建议先看 | 直接复算 |
+| --- | --- | --- |
+| 付费墙改版能否缩短回本周期 | 安装转付费率、试用转付费率、累计回本月份 | [年付订阅漏斗](https://dot1226.github.io/iap-break-even/app-monetization/#trial) |
+| 买量预算翻倍后是否仍值得追加投入 | 每次安装成本（CPI）、新增订阅、资金缺口峰值 | [投放规模对比](https://dot1226.github.io/iap-break-even/?case=scale&v=6000) |
+| AI 会员重度使用后订阅价格是否还合理 | 人均推理成本、充值包毛利、180 天获客回收率 | [Token 成本模拟](https://dot1226.github.io/iap-break-even/tokens/?lang=zh) |
+
+模型覆盖订阅、应用内购和 Token 加购。以广告展示为主要收入来源的 App 还需单独评估广告填充率、展示量和千次展示收入。
 
 ### 四项核心决策
 
