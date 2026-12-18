@@ -1,6 +1,7 @@
 import {strict as assert} from 'node:assert';
 import {execFileSync,spawnSync} from 'node:child_process';
-import {experiments} from '../lab/data.mjs';
+import {project} from '../payback/model.mjs';
+import {experiments, minimumConversion} from '../lab/data.mjs';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -8,7 +9,16 @@ import {mkdtempSync,rmSync} from 'node:fs';
 
 assert.equal(new Set(experiments.map(r=>r.id)).size,100);
 assert.equal(experiments.filter(r=>r.milestones[0]&&!r.milestones[2]).length,26);
+assert.equal(minimumConversion([0,1,0,1,0,0,0,0,0,0]),0);
+assert.equal(minimumConversion([1,1,0,1,100,0,0,0,0,0]),100);
+assert.equal(minimumConversion([1,1,0,1,0,0,2,0,1,0]),null);
 for(const x of experiments){
+  const at = rate => project(x.args.map((value,i)=>i===2?rate:value)).rows.at(-1).cash;
+  if(x.floor===null) assert.ok(at(100)<-1e-8,x.id);
+  else {
+    assert.ok(x.floor>=0 && x.floor<=100 && at(x.floor)>=-1e-8,x.id);
+    if(x.floor>0) assert.ok(at(x.floor-.01)<-1e-8,x.id);
+  }
   const [n,cpi,paid,price,churn,fee,service,fixed,build,lag]=x.args;
   const payerMonths=m=>Array.from({length:Math.max(0,m)},(_,i)=>n*paid/100*(1-churn/100)**i*(m-i)).reduce((a,b)=>a+b,0);
   const r=Array.from({length:24},(_,i)=>{

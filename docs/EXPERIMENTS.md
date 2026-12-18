@@ -17,6 +17,14 @@
 
 S004 的累计利润为正 766 美元。还有约 2,032 美元没到账，现金仍为负。22.5 人是按概率计算的期望值。对比 S002 和 S004，验证转化变化比单独估算涨价收入更有用。
 
+### 24 个月现金回本所需付费率
+
+在 [S004](https://dot1226.github.io/iap-break-even/lab/zh/#S004) 中，固定月价 12.99 美元和其他假设。付费率为 4.17% 时，期末现金为 −10.70 美元。提高到 4.18% 时，期末现金为 +63.14 美元。点击「试算临界值」可查看这组输入的逐月结果。
+
+这套简化模型的第 24 个月现金余额随付费率线性变化。设 C₀ 和 C₁ 分别是付费率为 0% 和 100% 的期末现金，临界付费比例为 −C₀ / (C₁ − C₀)，向上取整到 0.01 个百分点。若 C₀ 已非负则取 0%，若两端均为负则无解。该目标只适用于本页的固定参数，无法预测用户对涨价的反应。
+
+**Minimum conversion for cash recovery.** At $12.99 per month, S004 ends month 24 at −$10.70 with 4.17% conversion and +$63.14 with 4.18%. Select **Test this rate** to inspect the monthly schedule. The model changes only conversion, finds the zero of the linear ending-cash function and rounds up to the nearest basis point. Use **Save result** for a shareable image of a synthetic case.
+
 ## What changes across 100 simulations?
 
 Ten fictional profiles cover AI photo, video, chat and coding tools, fitness, language learning, productivity, photography, micro SaaS and web checkout. Each block of ten starts with a baseline, tests three price and conversion pairs, then varies acquisition cost, churn, service cost, settlement, fees and scale. Each variant restarts from its baseline.

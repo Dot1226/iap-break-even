@@ -25,10 +25,24 @@ export const variants = [
  ['Installs × 2 · CPI +15%','安装翻倍 · 获客单价 +15%',a=>{a[0]*=2;a[1]*=1.15;}]
 ];
 function price(a,multiple){a[3]=Number((a[3]*1.3).toFixed(2));a[2]*=multiple;}
+// With fixed acquisition and linear subscriber costs, final cash is affine in conversion.
+// Return the first whole basis point that makes cash nonnegative, or null if impossible.
+export function minimumConversion(args) {
+  const end = pct => {
+    const input = [...args];
+    input[2] = pct;
+    return project(input).rows.at(-1).cash;
+  };
+  const zero = end(0), full = end(100);
+  if (zero >= -1e-8) return 0;
+  if (full < -1e-8) return null;
+  const bp = Math.ceil(-zero * 10000 / (full - zero));
+  return end((bp - 1) / 100) >= -1e-8 ? (bp - 1) / 100 : bp / 100;
+}
 export const experiments=profiles.flatMap(([profile,cn,base],p)=>variants.map(([variant,zh,apply],v)=>{
   const a=[...base];apply(a);
   const args=a.map(n=>Number(n.toFixed(6)));
   const {rows,milestones,funding}=project(args);
   return {id:'S'+String(10*p+v+1).padStart(3,'0'),profile,cn,variant,zh,args,milestones,
-    funding,cash:rows.at(-1).cash,profit:rows.at(-1).profit};
+    floor:minimumConversion(args),funding,cash:rows.at(-1).cash,profit:rows.at(-1).profit};
 }));

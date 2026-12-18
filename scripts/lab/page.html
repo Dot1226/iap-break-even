@@ -6,18 +6,31 @@
 <meta property="og:image" content="https://dot1226.github.io/iap-break-even/lab/pricing.png"><meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f6f7f3;color:#183c36;font:16px/1.6 system-ui,sans-serif;max-width:1120px;padding:0 4% 70px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
-header{padding:22px 0;border-bottom:1px solid #bccec4;font-weight:650}a{color:#076855;text-underline-offset:4px}h1{font:500 clamp(36px,4.5vw,60px)/1.14 Georgia,serif;letter-spacing:-.03em;margin:8px 0 20px}h2{font-size:21px;margin-top:36px}p{max-width:800px;color:#43625a}small{font-size:13px}aside{font:600 13px monospace;color:#076855;letter-spacing:.09em;margin:42px 0 14px}section{padding:24px 26px;background:white;border:1px solid #d6dfda;border-radius:16px;margin-top:20px}label{display:grid;gap:5px;font-size:13px;flex:1;min-width:0}select,button,.cta{background:white;font:inherit;font-size:15px;color:#164338;padding:10px 12px;border:1px solid #9db7ad;border-radius:8px;max-width:100%;cursor:pointer}.cta{background:#075d4f;color:white;text-decoration:none;border-color:#075d4f}
+header{padding:22px 0;border-bottom:1px solid #bccec4;font-weight:650}a{color:#076855;text-underline-offset:4px}h1{text-wrap:balance;font:500 clamp(36px,4.5vw,60px)/1.14 Georgia,serif;letter-spacing:-.03em;margin:8px 0 20px}h2{font-size:21px;margin-top:36px}p{max-width:800px;color:#43625a}small{font-size:13px}aside{font:600 13px monospace;color:#076855;letter-spacing:.09em;margin:42px 0 14px}section{padding:24px 26px;background:white;border:1px solid #d6dfda;border-radius:16px;margin-top:20px}label{display:grid;gap:5px;font-size:13px;flex:1;min-width:0}select,button,.cta{background:white;font:inherit;font-size:15px;color:#164338;padding:10px 12px;border:1px solid #9db7ad;border-radius:8px;max-width:100%;cursor:pointer}.cta{background:#075d4f;color:white;text-decoration:none;border-color:#075d4f}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}td,th{padding:11px 9px;border-bottom:1px solid #dce5df}th{font-size:13px;color:#45675f}td:first-child,th:first-child{text-align:left}tr.chosen{background:#e5f3e9}td button{font:inherit;border:0;text-align:left;padding:0;background:none;color:#026c5b;text-decoration:underline;text-underline-offset:3px}
 .scroll{overflow:auto}strong{font:600 clamp(28px,3.4vw,44px) system-ui;letter-spacing:-.04em;display:block}.delta{display:grid;grid-template-columns:repeat(3,1fr);margin:26px 0;gap:12px}.delta div{border-top:2px solid #097668;padding-top:10px}.delta div:last-child{border-color:#b65332}summary{cursor:pointer}code{word-break:break-word}footer{margin-top:32px;padding-top:18px;border-top:1px solid #ccdcd3}
+.decision{background:#eff6f1;padding:16px 18px;border-radius:10px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px}
+.decision b{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.decision p{flex:1 1 280px;margin:0;font-size:15px}
+.decision small{display:block;color:#335a4e}
+details{margin:14px 0 18px;font-size:14px}
+#threshold{white-space:nowrap}
 @media(max-width:680px){.delta{grid-template-columns:1fr}.row{display:grid;grid-template-columns:1fr}section{padding:18px}small{font-size:12px}header{font-size:14px}.delta div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}h1{font-size:35px}}
 </style></head><body>
 <header><a href="ROOT/../?lang=[[en|zh]]">IAP Break-Even</a><nav><a id="lang" href="[[zh/|../]]">[[中文|English]]</a><a href="https://github.com/Dot1226/iap-break-even">GitHub ↗</a></nav></header>
 <aside>SUBSCRIPTION ECONOMICS　 /　 100 [[EXPERIMENTS|组实验]]</aside>
-<h1>[[Can fewer subscribers pay you back sooner?|涨价后，少一些付费用户能更早回本吗？]]</h1>
+<h1>[[Can fewer subscribers pay you back sooner?|涨价后付费人数减少，回本会更快吗？]]</h1>
 <p>[[In a hypothetical photo app, a price increase from $9.99 to $12.99 shortens cash payback from month 22 to 18 if conversion drops from 6% to 5%. At 4%, cash is still negative after two years.|在虚构的 AI 图片应用中，月订阅从 9.99 美元涨到 12.99 美元，付费率从 6% 降到 5%，现金回本提前了 4 个月。若降到 4%，两年后还差 1,266 美元。]]</p>
 <section><div class="row"><label>[[App category|应用类型]]<select id="profile">PROFILE_OPTIONS</select></label><label>[[Change from baseline|与基准对照]]<select id="variant">VARIANT_OPTIONS</select></label></div>
-<div class="delta" id="delta"></div><p id="inputs"></p>
-<nav><a class="cta" id="edit">[[Adjust inputs|修改参数]] ↗</a><button id="share">[[Copy comparison link|复制对照链接]]</button><a href="ROOT/scenarios.csv">[[100 rows · CSV|100 组数据 · CSV]]</a><a href="ROOT/Payback.xlsx">Excel</a></nav>
+<div class="delta" id="delta"></div>
+<div class="decision" aria-live="polite">
+<div><small>[[24-month break-even conversion|24 个月现金回本所需付费率]]</small><b id="threshold"></b></div>
+<p id="why"></p>
+<a id="test">[[Test this rate|试算临界值]] ↗</a>
+</div>
+<details><summary>[[Inputs and calculation|查看参数与算法]]</summary><p id="inputs"></p>
+<p>[[Hold every other input fixed. Find the lowest install-to-paid conversion in 0.01 percentage point increments that leaves cash at or above zero at month 24. This is a target, not a forecast of demand.|保持其他输入不变，以 0.01 个百分点为步长，找出使第 24 个月末现金余额不低于零的最低安装付费率。它是测算目标，无法预测涨价后的实际需求。]]</p></details>
+<nav><a class="cta" id="edit">[[Adjust inputs|修改参数]] ↗</a><button id="share">[[Copy comparison link|复制对照链接]]</button><button id="card">[[Save result · PNG|保存结果图 · PNG]]</button><a href="ROOT/scenarios.csv">[[100 rows · CSV|100 组数据 · CSV]]</a><a href="ROOT/Payback.xlsx">Excel</a></nav>
 </section>
 <h2>[[Ten scenarios · 24 months in USD|十组情景对照 · 24 个月，美元]]</h2>
 <div class="scroll"><table><thead><tr><th>[[Scenario|情景]]</th><th>[[Price|月价]]</th><th>[[Paid|转化]]</th><th>[[Cash payback|现金回本]]</th><th>[[Peak need|资金峰值]]</th><th>[[Ending cash|期末现金]]</th></tr></thead><tbody></tbody></table></div>
@@ -35,10 +48,51 @@ function render(){
  history.replaceState(null,'','#'+r.id);
  by('lang').hash=r.id;
  by('edit').href='ROOT/../payback/'+(zh?'zh/':'')+'#v1='+r.args.join(',');
+ const threshold = r.floor===null ? '—' : r.floor.toFixed(2)+'%';
+ by('threshold').textContent=threshold;
+ const amount=usd(r.profit-r.cash);
+ by('why').textContent=zh
+   ? '付费率 '+r.args[2]+'% 时，24 个月累计利润 '+usd(r.profit)+'，期末现金 '+usd(r.cash)+'。'+(r.args[9]?'尚有 '+amount+' 未到账。':'收入当月到账。')
+   : 'At '+r.args[2]+'% conversion, 24-month profit is '+usd(r.profit)+' and ending cash is '+usd(r.cash)+'. '+(r.args[9]?amount+' is still due.':'Sales settle immediately.');
+ by('test').hidden=r.floor===null;
+ by('test').href=by('edit').href.split('#')[0]+'#v1='+r.args.map((n,k)=>k===2?r.floor:n).join(',');
+ by('card').onclick=()=>saveCard(r,threshold);
  by('share').textContent='[[Copy comparison link|复制对照链接]]';
  by('delta').innerHTML=[ ['[[Baseline payback|基准回本]]',month(b.milestones[2])],['[[Scenario payback|当前回本]]',month(r.milestones[2])],['[[Cash change vs base|期末现金变化]]',usd(r.cash-b.cash)]].map(([s,n])=>'<div><small>'+s+'</small><strong>'+n+'</strong></div>').join('');
  by('inputs').textContent=r.id+' · '+r.args.map((n,k)=>'[[Installs,CPI,CVR %,Price,Churn %,Fee %,Service per payer,Overhead,Build cost,Payout lag (mo)|月安装,CPI,转化率 %,月价,流失率 %,费率 %,人均服务费,固定费,开发费,回款月数]]'.split(',')[k]+' '+n).join('  ·  ');
  document.querySelector('tbody').innerHTML=data.slice(a,a+10).map((s,k)=>'<tr class="'+(s===r?'chosen':'')+'"><td><button data-id="'+k+'">'+s.id+'　'+(zh?s.zh:s.variant)+'</button></td><td>$'+s.args[3].toFixed(2)+'</td><td>'+s.args[2]+'%</td><td>'+month(s.milestones[2])+'</td><td>'+usd(s.funding)+'</td><td>'+usd(s.cash)+'</td></tr>').join('');
+}
+function saveCard(r,threshold){
+ const canvas=document.createElement('canvas');
+ canvas.width=1440;canvas.height=810;
+ const ctx=canvas.getContext('2d');
+ const ink='#f6f7f3',mint='#78ebbf',dim='#bbd9ce';
+ const text=(str,x,y,size,color=ink,weight=500,max=1280)=>{
+   ctx.fillStyle=color;
+   ctx.font=weight+' '+size+'px system-ui,sans-serif';
+   ctx.fillText(str,x,y,max);
+ };
+ ctx.fillStyle='#103d37';ctx.fillRect(0,0,1440,810);
+ text('IAP BREAK-EVEN     /     '+r.id+'     /     '+(zh?r.cn:r.profile),76,86,28,mint,650);
+ text(zh?'24 个月内现金回本，付费率要达到多少？':'What conversion pays back in 24 months?',76,187,54,ink,620);
+ text(threshold,70,343,125,mint,650);
+ text((zh?'最低付费率   ·   月价 $':'Required conversion   ·   $')+r.args[3].toFixed(2)+(zh?'':' per month'),80,399,33);
+ const values=[
+   [zh?'假设付费率':'Assumed conversion',r.args[2]+'%'],
+   [zh?'累计利润':'Cumulative profit',usd(r.profit)],
+   [zh?'期末现金':'Ending cash',usd(r.cash)]
+ ];
+ values.forEach(([name,value],i)=>{
+   const x=80+435*i;
+   ctx.fillStyle='#639083';ctx.fillRect(x,465,392,2);
+   text(name,x,520,29,dim);
+   text(value,x,598,56,value.startsWith('−')?'#ffb08d':ink,600,390);
+ });
+ text(zh?'虚构模拟  ·  仅改变付费率，按 0.01 个百分点向上取整  ·  美元':'Synthetic example  ·  Change only conversion, rounded up to 0.01 pp  ·  USD',80,695,27,dim);
+ text('github.com/Dot1226/iap-break-even',80,757,32,mint,600);
+ const link=document.createElement('a');
+ link.download='IAP-'+r.id+(zh?'-zh':'-en')+'.png';
+ link.href=canvas.toDataURL('image/png');link.click();
 }
 function load(){const i=Math.max(0,data.findIndex(x=>x.id===location.hash.slice(1)));p.value=Math.floor(i/10);v.value=location.hash?i%10:1;render()}
 onhashchange=load;p.onchange=v.onchange=render;
