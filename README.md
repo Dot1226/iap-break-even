@@ -34,6 +34,12 @@ Open-source financial model for subscription apps, in-app purchases and AI token
   <a href="#user-content-en-help">Help</a> · <a href="#user-content-zh">中文</a>
 </p>
 
+**[Install the agent skill](docs/TOOLS.md#agent-skill)** · Node 24 · Local calculations
+
+```sh
+npx skills add Dot1226/iap-break-even --skill iap-break-even
+```
+
 ### The price of losing five new subscribers
 
 In a fictional monthly app, raising the price from $9.99 to $12.99 while conversion drops from 6% to 5% cuts cash payback from month 22 to 18. At 4%, the app has positive cumulative profit and negative cash at month 24.

@@ -11,7 +11,7 @@
     "offline": "npm run build && node scripts/offline.mjs",
     "audit": "node scripts/audit_invariants.mjs",
     "agents": "node scripts/launch/build-agent.mjs",
-    "verify:launch": "npm run agents && node scripts/payback/check.mjs && node scripts/launch/check.mjs"
+    "verify:launch": "node scripts/launch/build-agent.mjs --check && node scripts/payback/check.mjs && node scripts/launch/check.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

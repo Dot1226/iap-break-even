@@ -8,6 +8,12 @@ Select EN or 中文 in the top bar. This guide includes the original Chinese lab
 
 [Compare 100 synthetic scenarios](docs/EXPERIMENTS.md) · [Run locally with an agent, CLI or MCP](docs/TOOLS.md)
 
+**[Install the agent skill](docs/TOOLS.md#agent-skill)** · Node 24 · Local calculations
+
+```sh
+npx skills add Dot1226/iap-break-even --skill iap-break-even
+```
+
 ## Start a scenario
 
 Open **看案例** (Examples) to explore a saved comparison. Select an input value at the top to rerun the example. This resets manual edits in example mode. **返回我的方案** takes you back to your own workspace.
