@@ -4,9 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%231a73e8' stroke-width='7' stroke-linecap='round' d='M6 26v-7M16 26V12M26 26V5'/%3E%3C/svg%3E"/>
-    <meta name="description" content="从单客回报到现金回本。用 9 个交互案例试算订阅、AI Token、退款、投放与账期。A local-first break-even simulator for subscription and AI apps." />
-    <title>IAP Break-Even · 应用回本测算台</title>
-    <script type="module">(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const a of document.querySelectorAll('link[rel="modulepreload"]'))r(a);new MutationObserver(a=>{for(const o of a)if(o.type==="childList")for(const s of o.addedNodes)s.tagName==="LINK"&&s.rel==="modulepreload"&&r(s)}).observe(document,{childList:!0,subtree:!0});function n(a){const o={};return a.integrity&&(o.integrity=a.integrity),a.referrerPolicy&&(o.referrerPolicy=a.referrerPolicy),a.crossOrigin==="use-credentials"?o.credentials="include":a.crossOrigin==="anonymous"?o.credentials="omit":o.credentials="same-origin",o}function r(a){if(a.ep)return;a.ep=!0;const o=n(a);fetch(a.href,o)}})();var X1=typeof globalThis<"u"?globalThis:typeof window<"u"?window:typeof global<"u"?global:typeof self<"u"?self:{};function ti(e){return e&&e.__esModule&&Object.prototype.hasOwnProperty.call(e,"default")?e.default:e}var Rb={exports:{}},fm={};/**
+    <meta name="description" content="评估订阅 App 是否值得立项、继续投入或扩大投放。用获客成本、续订、退款、AI Token 用量和商店账期测算资金缺口与现金回本周期。">
+<title>IAP Break-Even · 订阅应用商业模型与回本计算器</title>
+<link rel="canonical" href="https://dot1226.github.io/iap-break-even/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://dot1226.github.io/iap-break-even/">
+<meta property="og:title" content="IAP Break-Even · 订阅应用商业模型与回本计算器"><meta property="og:description" content="评估订阅 App 是否值得立项、继续投入或扩大投放。用获客成本、续订、退款、AI Token 用量和商店账期测算资金缺口与现金回本周期。">
+<meta property="og:image" content="https://dot1226.github.io/iap-break-even/payback/card.png"><meta name="twitter:card" content="summary_large_image">
+<script type="module">(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const a of document.querySelectorAll('link[rel="modulepreload"]'))r(a);new MutationObserver(a=>{for(const o of a)if(o.type==="childList")for(const s of o.addedNodes)s.tagName==="LINK"&&s.rel==="modulepreload"&&r(s)}).observe(document,{childList:!0,subtree:!0});function n(a){const o={};return a.integrity&&(o.integrity=a.integrity),a.referrerPolicy&&(o.referrerPolicy=a.referrerPolicy),a.crossOrigin==="use-credentials"?o.credentials="include":a.crossOrigin==="anonymous"?o.credentials="omit":o.credentials="same-origin",o}function r(a){if(a.ep)return;a.ep=!0;const o=n(a);fetch(a.href,o)}})();var X1=typeof globalThis<"u"?globalThis:typeof window<"u"?window:typeof global<"u"?global:typeof self<"u"?self:{};function ti(e){return e&&e.__esModule&&Object.prototype.hasOwnProperty.call(e,"default")?e.default:e}var Rb={exports:{}},fm={};/**
  * @license React
  * react-jsx-runtime.production.js
  *
@@ -435,7 +439,8 @@ EOD`}return{to_workbook:r,to_sheet:n,from_sheet:s}})(),fB=(function(){function e
 </style>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
-    <div id="root"></div>
+    <div id="root"><main style="padding:2rem"><h1>IAP Break-Even · 订阅应用商业模型与回本计算器</h1><p>评估订阅 App 是否值得立项、继续投入或扩大投放。用获客成本、续订、退款、AI Token 用量和商店账期测算资金缺口与现金回本周期。</p><p>完整模型需要 JavaScript。可直接阅读<a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/SCENARIOS.md">试算案例与假设</a>。</p></main></div>
+<nav style="padding:1rem;display:flex;gap:1.5rem;flex-wrap:wrap;font-size:14px;color:#145d55"><a href="https://github.com/Dot1226/iap-break-even">☆ GitHub · 开源项目</a><a href="https://dot1226.github.io/iap-break-even/payback/">App payback calculator</a><a href="https://dot1226.github.io/iap-break-even/payback/zh/">24 个月回本快算</a><a href="https://dot1226.github.io/iap-break-even/tokens/">AI Token 用量与获客成本</a></nav>
   <details style="padding:1rem"><summary>License · 第三方许可</summary><pre style="white-space:pre-wrap">MIT License
 
 Copyright (c) 2026 IAP Break-Even contributors

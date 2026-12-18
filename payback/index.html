@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<title>Subscription App Break-Even Calculator | IAP Break-Even</title><meta name="description" content="Forecast monthly profit, peak funding needs and cash payback for a subscription app. Change conversion, churn and payout delays in a free, open-source 24-month model.">
+<link rel="canonical" href="https://dot1226.github.io/iap-break-even/payback/">
+<link rel="alternate" hreflang="en" href="https://dot1226.github.io/iap-break-even/payback/">
+<link rel="alternate" hreflang="zh-CN" href="https://dot1226.github.io/iap-break-even/payback/zh/">
+<link rel="alternate" hreflang="x-default" href="https://dot1226.github.io/iap-break-even/payback/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://dot1226.github.io/iap-break-even/payback/">
+<meta property="og:title" content="Subscription App Break-Even Calculator | IAP Break-Even"><meta property="og:description" content="Forecast monthly profit, peak funding needs and cash payback for a subscription app. Change conversion, churn and payout delays in a free, open-source 24-month model.">
+<meta property="og:image" content="https://dot1226.github.io/iap-break-even/payback/card.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Subscription App Break-Even Calculator | IAP Break-Even","url":"https://dot1226.github.io/iap-break-even/payback/","description":"Forecast monthly profit, peak funding needs and cash payback for a subscription app. Change conversion, churn and payout delays in a free, open-source 24-month model.","inLanguage":"en","operatingSystem":"Web","applicationCategory":"BusinessApplication","isAccessibleForFree":true,"license":"https://github.com/Dot1226/iap-break-even/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>*{box-sizing:border-box}
+body{background:#f6f6f1;color:#112f32;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main,header,footer{max-width:1140px;width:92%;margin:auto}
+header,footer,nav,.line,.legend,.brand{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:20px 0;border-bottom:1px solid #d4ddd7}
+nav{gap:22px}i{background:#058371;box-shadow:7px -5px #058371,14px -10px #058371;display:inline-block;width:5px;height:12px;margin:8px 8px 0 0;transform:skewY(-10deg)}
+a,button,summary{font:inherit;color:#006755;cursor:pointer;text-decoration:none;font-weight:620}
+button{border:0;background:none;padding:0}
+a:hover,button:hover,summary:hover{text-decoration:underline}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.8px;color:#112f32}
+.cta{background:#123635;color:white;padding:9px 17px;border-radius:8px}
+.eyebrow{color:#007864;font-weight:700;letter-spacing:1.6px;font-size:12px;margin:34px auto 10px}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,4.4vw,57px);line-height:1.12;letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:21px;letter-spacing:-.6px}p{margin:12px 0 24px;color:#445c5c;font-size:17px;max-width:830px}
+section,.panel,.fields{display:grid;gap:14px}
+section{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+section div,form,.plot{padding:22px 24px;border:1px solid #dae1dc;border-radius:16px;background:white}
+section div{display:flex;flex-direction:column;justify-content:space-between;font-weight:580;font-size:14px}
+section div:nth-child(3){background:#0b413e;color:#adf5d5;border-color:#0b413e}
+strong{font-size:clamp(24px,2.5vw,36px);letter-spacing:-.045em;line-height:1.15;margin-top:8px;overflow-wrap:anywhere}
+.panel{grid-template-columns:1.64fr 1fr;align-items:stretch}.plot{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.legend{justify-content:flex-start;flex-wrap:wrap;font-size:14px;gap:16px}
+b:before{content:"";display:inline-block;background:#127e70;height:4px;width:20px;border-radius:6px;margin-right:8px;vertical-align:middle}
+b+b:before{background:#c75935}
+svg{display:block;width:100%;margin:16px 0;overflow:visible}
+.note{border-top:1px solid #e3ebe4;padding-top:16px;font-size:15px;font-weight:550}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px;margin:14px 0}
+label,small{color:#435d5a;font-size:13px;display:block}label{font-weight:530}
+input{display:block;border:1px solid #cbdad4;font:600 16px/1.3 system-ui;padding:7px 10px;width:100%;border-radius:6px;margin-top:4px;color:#173f3d;background:#f6f9f7}
+input:invalid{outline:2px solid #bf5039}
+details{padding:18px 0;border-bottom:1px solid #cfdad6}summary{padding:4px 0}.scroll{overflow:auto}
+table{font-size:14px;text-align:right;width:100%;white-space:nowrap}th,td{padding:6px 10px;border-bottom:1px solid #d6e0dc}
+article{margin:34px auto;max-width:830px}footer{padding:26px 0;flex-wrap:wrap;border-top:1px solid #cfdad6}
+@media(max-width:920px){.panel{grid-template-columns:1fr}section{grid-template-columns:1fr 1fr}.fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}header,.brand,nav{gap:10px}.brand{font-size:16px}nav{font-size:13px}.cta{padding:8px}.legend{font-size:12px;gap:8px}.note{font-size:14px}
+section div,form,.plot{padding:14px}section div{font-size:12px}section{gap:9px}.eyebrow{font-size:10px;letter-spacing:1px;margin-top:22px}
+p{font-size:16px}.fields label{font-size:12px}svg{margin:22px 0}i{display:none}strong{font-size:22px}footer{font-size:14px}}
+:lang(zh-CN) h1{font-size:clamp(25px,7.5vw,49px);letter-spacing:-.025em}
+</style></head><body>
+<header><a href="https://github.com/Dot1226/iap-break-even" class="brand"><i></i>IAP Break-Even</a><nav><a id="language" href="zh/">中文</a><a class="cta" href="https://github.com/Dot1226/iap-break-even">☆ Star on GitHub</a></nav></header>
+<main>
+<div class="eyebrow">SUBSCRIPTION APPS　/　24 MONTHS　/　USD</div>
+<h1>When will your app pay for itself?</h1>
+<p>Compare your first profitable month with the month your cash catches up. Edit any assumption to see how much funding you need.</p>
+<section id="results" aria-live="polite"><div><span>Monthly break-even</span><strong id="m0"></strong></div><div><span>Cumulative break-even</span><strong id="m1"></strong></div><div><span>Cash payback</span><strong id="m2"></strong></div><div><span>Peak funding need</span><strong id="m3"></strong></div></section>
+<div class="panel">
+<div class="plot"><div class="legend"><b>Cumulative profit</b><b>Cash balance</b></div><svg id="chart" viewBox="0 0 660 265" role="img" aria-label="Cumulative profit and cash balances. Data table below."></svg>
+<div class="legend note" id="note"></div></div>
+<form id="inputs"><div class="line"><h2>Assumptions</h2><button type="reset">Reset</button></div>
+<div class="fields"><label>Installs / month<input required type="number" min="0" max="10000000" step="1" value="500"></label><label>Cost per install ($)<input required type="number" min="0" max="10000000" step="any" value="2"></label><label>Install to paid (%)<input required type="number" min="0" max="100" step="any" value="6"></label><label>Monthly price ($)<input required type="number" min="0" max="10000000" step="any" value="9.99"></label><label>Monthly churn (%)<input required type="number" min="0" max="100" step="any" value="10"></label><label>Store fee (%)<input required type="number" min="0" max="100" step="any" value="15"></label><label>Cost / payer ($/mo)<input required type="number" min="0" max="10000000" step="any" value="1"></label><label>Fixed costs ($/mo)<input required type="number" min="0" max="10000000" step="any" value="200"></label><label>Upfront cost ($)<input required type="number" min="0" max="10000000" step="any" value="2000"></label><label>Payout lag (months)<input required type="number" min="0" max="24" step="1" value="1"></label></div>
+<small>Illustrative inputs. Calculations stay in your browser.</small></form></div>
+<details><summary>Monthly data and CSV export</summary>
+<a id="csv" download="app-payback.csv">Download CSV</a>
+<div class="scroll"><table><thead><tr><th>Month</th><th>Payers</th><th>Net sales</th><th>Receipts</th><th>Costs</th><th>Profit</th><th>Cumulative profit</th><th>Cash balance</th></tr></thead><tbody id="data"></tbody></table></div></details>
+<article><h2>Why can an app be profitable and still need cash?</h2>
+<p>In the default example, 500 installs at $2 each bring in 30 new paying users a month. With a $9.99 subscription and 10% monthly churn, monthly profit turns positive in month 8. It takes until month 19 to cover the initial $2,000 and early losses. With a one-month payout lag, cash turns positive in month 22.</p>
+<p>Try changing payout lag from 1 to 2. Cumulative profit stays at $4,525 after 24 months, while the cash balance falls from $2,181 to −$141. The missing cash is still due from the store.</p>
+<h2>How the break-even calculator works</h2>
+<p>Each month, retained subscribers plus new payers generate sales after store fees. Subtract acquisition, fixed and per-payer costs to get monthly profit. Cash uses actual payouts instead of sales. Both cumulative balances start at minus the upfront cost. Funding need is the largest month-end deficit including launch. Each milestone must hold through month 24.</p>
+<p>This simplified monthly model assumes immediate conversion, constant rates and payment of costs in the same month. It excludes taxes, refunds, annual plans and within-month cash swings. For trial cohorts, renewals, refunds and remaining service costs, use the full IAP model.</p>
+</article></main><footer><a href="https://github.com/Dot1226/iap-break-even">Source on GitHub ↗</a><a href="https://dot1226.github.io/iap-break-even/tokens/?lang=en">AI token costs</a><a href="https://dot1226.github.io/iap-break-even/">Full model (中文)</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/SCENARIOS.en.md">29 scenarios</a></footer>
+<script>const zh=false,cols=["Month","Payers","Net sales","Receipts","Costs","Profit","Cumulative profit","Cash balance"];
+function project([installs, cpi, conversion, price, churn, fees, service, overhead, upfront, lag]) {
+  const rows = [];
+  let active = 0, profit = -upfront, cash = -upfront, funding = upfront;
+  for (let month = 1; month <= 24; month++) {
+    active = active * (1 - churn / 100) + installs * conversion / 100;
+    const earned = active * price * (1 - fees / 100);
+    const received = lag === 0 ? earned : (rows[month - 1 - lag]?.earned ?? 0);
+    const cost = installs * cpi + overhead + active * service;
+    const net = earned - cost;
+    profit += net;
+    cash += received - cost;
+    funding = Math.max(funding, -cash);
+    rows.push({ month, active, earned, received, cost, net, profit, cash });
+  }
+  // Treat sub-cent rounding noise as zero. Require recovery to hold through month 24.
+  const milestones = ['net', 'profit', 'cash'].map(key =>
+    rows.find((_, i) => rows.slice(i).every(row => row[key] >= -1e-8))?.month ?? null
+  );
+  return { rows, funding, milestones };
+}
+const by = id => document.getElementById(id);
+const inputs = [...document.querySelectorAll('input')];
+const money = n => (n < -0.005 ? '−' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+const month = n => n ? (zh ? '第 ' + n + ' 个月' : 'Month ' + n) : (zh ? '期内未达到' : 'Not in 24 mo');
+let csv;
+function draw() {
+  const ok = inputs.every(i => i.validity.valid);
+  by('csv').hidden = !ok;
+  by('data').replaceChildren();
+  by('chart').replaceChildren();
+  if (csv) URL.revokeObjectURL(csv);
+  if (!ok) {
+    for (let i=0; i<4; i++) by('m'+i).textContent = '—';
+    by('note').textContent = zh ? '请检查标记的输入项。' : 'Check the highlighted inputs.';
+    return;
+  }
+  const args = inputs.map(i => i.valueAsNumber);
+  const {rows, milestones, funding} = project(args);
+  [...milestones.map(month),money(funding)].forEach((s,i) => { by('m'+i).textContent=s; });
+  const end = rows.at(-1);
+  by('note').textContent = (zh ? '第 24 个月　累计利润 ' : 'Month 24   ·   Profit ') + money(end.profit)
+    + (zh ? '　现金余额 ' : '   ·   Cash ') + money(end.cash);
+  const points = [{profit:-args[8],cash:-args[8]}, ...rows];
+  const hi = Math.max(0,...points.map(p => p.profit));
+  const lo = Math.min(-1,...points.map(p => p.cash));
+  const x = i => 94 + 22.6*i;
+  const y = v => 18 + 202*(hi-v)/(hi-lo);
+  const font = innerWidth < 620 ? 21 : 15;
+  const tick = n => Math.abs(n) >= 100000 ? n.toExponential(1) : money(n);
+  const labels = [hi,0,lo].filter((v,i) => i===1 || Math.abs(y(v)-y(0))>font+6);
+  const grid = labels.map(v => '<path d="M94 '+y(v)+'h543" stroke="'+(v===0?'#66877d':'#d5dfd8')+'" stroke-dasharray="5 4"/><text text-anchor="end" x="86" y="'+(y(v)+5)+'">'+tick(v)+'</text>').join('');
+  const dates = [0,6,12,18,24].map(i => '<text x="'+x(i)+'" y="257" text-anchor="middle">M'+i+'</text>').join('');
+  const line = (key,color) => '<polyline points="'+points.map((r,i) => x(i)+','+y(r[key])).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="4.5" stroke-linejoin="round"/><circle r="6" cx="'+x(24)+'" cy="'+y(end[key])+'" fill="'+color+'"/>';
+  by('chart').innerHTML = '<g font-size="'+font+'" fill="#47665f">'+grid+dates+'</g>'+line('profit','#127e70')+line('cash','#c75935');
+  const cells = rows.map(r => Object.values(r).map((n,i) => i===0?n:n.toFixed(2)));
+  by('data').innerHTML = cells.map(row => '<tr><td>'+row.join('</td><td>')+'</td></tr>').join('');
+  csv = URL.createObjectURL(new Blob(['\ufeff'+[cols,...cells].map(row => row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  by('csv').href = csv;
+}
+by('inputs').oninput = draw;
+by('inputs').onsubmit = e => e.preventDefault();
+by('inputs').onreset = () => requestAnimationFrame(draw);
+addEventListener('resize',draw);
+draw();
+</script></body></html>
