@@ -1,8 +1,45 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { mark, tokens, fontLicenses } from '../theme.mjs';
+import { origin } from '../identity.mjs';
 import { drawing } from './drawing.mjs';
 const read = (n) => readFileSync(new URL(n, import.meta.url), 'utf8');
+const alternates = `<link rel="alternate" hreflang="zh-Hans" href="${origin}">
+<link rel="alternate" hreflang="en" href="${origin}en/">
+<link rel="alternate" hreflang="x-default" href="${origin}">`;
+
+// The English landing page links to the same dashboard. It needs no React bundle.
+function englishHome(site, shell, markup) {
+  const title = 'Subscription app payback calculator and IAP financial model | IAP Break-Even';
+  const description = 'Estimate how much cash a subscription app needs, when it breaks even and what you can spend per install. Compare prices, churn and AI token costs. Open source on GitHub.';
+  const head = shell
+    .replace('lang="zh-CN"', 'lang="en"')
+    .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
+    .replace(/(og:title" content=")[^"]+/, '$1' + title)
+    .replace(/(description" content=")[^"]+/g, '$1' + description)
+    .replaceAll(origin + '"', origin + 'en/"')
+    .replace(/(<script type="application\/ld\+json">)(.*?)(<\/script>)/, (_, open, json, close) =>
+      open + JSON.stringify({ ...JSON.parse(json), description, inLanguage: 'en' }) + close);
+  const page = markup
+    .replace(/(data-us="([^"]*)">)[^<]*/g, '$1$2')
+    .replace('id="locale" href="en/">English', 'id="locale" href="../">中文')
+    .replace('id="front"', 'id="front" data-base="../"')
+    .replaceAll('href="?lang=zh"', 'href="../?lang=en"')
+    .replace(/href="(payback|cpi|lab|study)\/zh\/"/g, 'href="../$1/"')
+    .replace('href="tokens/?lang=zh"', 'href="../tokens/en/"')
+    .replace('href="app-monetization/"', 'href="../app-monetization/"')
+    .replace('#user-content-zh"', '#user-content-en"')
+    .replace('poster="./cover.png"', 'poster="../cover.png"')
+    .replace('src="./workspace-zh.png"', 'src="../workspace-en.png"')
+    .replace('alt="完整测算台的参数设置、经营评估与月度趋势"', 'alt="Inputs, decision report and monthly trends"')
+    .replace('aria-label="查找工具"', 'aria-label="Find a tool"')
+    .replace('aria-label="投入决策"', 'aria-label="Investment decisions"')
+    .replace('aria-label="项目阶段"', 'aria-label="Project stage"');
+  mkdirSync(join(site, 'en'), { recursive: true });
+  writeFileSync(join(site, 'en/index.html'),
+    head + alternates + '<style>' + tokens + read('style.css') +
+    '</style></head><body style="margin:0">' + page + '<!--' + fontLicenses + '--></body></html>');
+}
 export function home(site, preview = false) {
   const shell = read('../../../index.html')
     .split('</head>')[0]
@@ -43,6 +80,7 @@ export function home(site, preview = false) {
     writeFileSync(join(site, 'index.html'), page);
     return;
   }
+  englishHome(site, shell, bodyMarkup);
   // Insert at unique, validated anchors. Reports within the bundle also contain HTML tags.
   const meta = '<meta charset="UTF-8" />',
     mount = '<div id="root"></div>';
@@ -54,7 +92,7 @@ export function home(site, preview = false) {
     join(site, 'index.html'),
     app
       .replace('payback/card.png', 'cover.png')
-      .replace(meta, () => meta + ui + '<style>' + read('style.css') + '</style>')
+      .replace(meta, () => meta + alternates + ui + '<style>' + read('style.css') + '</style>')
       .replace(mount, () => mount + bodyMarkup),
   );
 }

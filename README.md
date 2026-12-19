@@ -7,7 +7,7 @@
 **评估 App 商业化潜力、资金缺口与回本周期。**<br>
 从订阅定价、付费转化和续订成本，判断何时立项、追加投入或调整方案。
 
-Open-source financial model for subscription apps, in-app purchases and AI token costs.
+[Open-source financial model for subscription apps](https://dot1226.github.io/iap-break-even/en/). Estimate cash payback, acquisition budgets and AI token costs.
 
 [![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=075dd6)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-253349)](LICENSE)
 

@@ -1,25 +1,28 @@
-import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { checkPages } from './check.mjs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import {home} from './home/build.mjs';
+import { tokenPage } from './token-page.mjs';
+import { home } from './home/build.mjs';
 import { origin, theme } from './identity.mjs';
 const site = process.argv[2];
 if (!site) throw Error('Specify a site output folder');
 mkdirSync(site, { recursive: true });
 home(site);
-const paths = [''];
-for (const page of ['tokens', 'app-monetization']) {
-  const dir = join(site, page);
-  mkdirSync(dir, { recursive: true });
-  const src = readFileSync(new URL(page + '.html', import.meta.url), 'utf8');
-  writeFileSync(join(dir, 'index.html'), theme(src, page, true));
-  paths.push(page + '/');
-}
+const paths = ['', 'en/', 'tokens/', 'tokens/en/', 'app-monetization/'];
+const tokenSource = readFileSync(new URL('tokens.html', import.meta.url), 'utf8');
+mkdirSync(join(site, 'tokens/en'), { recursive: true });
+writeFileSync(join(site, 'tokens/index.html'), tokenPage(tokenSource, true));
+writeFileSync(join(site, 'tokens/en/index.html'), tokenPage(tokenSource, false));
+const guide = readFileSync(new URL('app-monetization.html', import.meta.url), 'utf8');
+mkdirSync(join(site, 'app-monetization'), { recursive: true });
+writeFileSync(join(site, 'app-monetization/index.html'), theme(guide, 'app-monetization', true));
 for (const page of ['payback', 'lab', 'study', 'acquisition']) {
   execFileSync(process.execPath, ['scripts/' + page + '/build.mjs', site], { stdio: 'inherit' });
   const path = page === 'acquisition' ? 'cpi' : page;
   paths.push(path + '/', path + '/zh/');
 }
+checkPages(site, paths);
 writeFileSync(
   join(site, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

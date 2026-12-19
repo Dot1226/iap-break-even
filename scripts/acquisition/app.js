@@ -156,12 +156,13 @@ function localize() {
   for (const a of document.querySelectorAll('.mast nav a')) {
     const u = new URL(a.href);
     if (u.searchParams.has('lang')) u.searchParams.set('lang', english ? 'en' : 'zh');
+    else if (u.pathname.includes('/tokens/')) u.pathname = u.pathname.replace(/tokens\/(en\/)?$/, english ? 'tokens/en/' : 'tokens/');
     else u.pathname = u.pathname.replace(/(zh\/)?$/, english ? '' : 'zh/');
     a.href = u.href;
   }
   $('watch').href = 'https://dot1226.github.io/iap-break-even/cpi/' + (english ? '' : 'zh/') + 'demo.mp4';
   reportImport();
-  document.title = document.querySelector('h1').textContent + ' · IAP Break-Even';
+  document.title = pick('App 获客成本上限计算器 · IAP 商业模型', 'Subscription app CPI calculator with RevenueCat CSV import') + ' | IAP Break-Even';
   $('full').href = 'https://dot1226.github.io/iap-break-even/?lang=' + document.documentElement.lang;
   draw();
 }

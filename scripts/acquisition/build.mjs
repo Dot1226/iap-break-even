@@ -1,5 +1,6 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { example } from './example.mjs';
 import { project } from '../payback/model.mjs';
 import { calculate } from './ceiling.mjs';
 import { summarizeCSV } from './revenuecat.mjs';
@@ -14,7 +15,7 @@ for (const zh of [false, true]) {
     );
   const base = origin + 'cpi/';
   const url = base + (zh ? 'zh/' : '');
-  const title = zh ? 'App 获客成本上限计算器 · IAP 商业模型' : 'App CPI Calculator · Subscription payback';
+  const title = zh ? 'App 获客成本上限计算器 · IAP 商业模型' : 'Subscription app CPI calculator with RevenueCat CSV import';
   const desc = zh
     ? '反推 6、12、18、24 个月现金回本需要的获客成本上限，支持 RevenueCat 月订阅交易 CSV 本地试算。'
     : 'Calculate the maximum cost per install for a subscription app. Set a cash payback deadline or import monthly RevenueCat transactions locally.';
@@ -25,7 +26,7 @@ for (const zh of [false, true]) {
 <link rel="alternate" hreflang="en" href="${base}"><link rel="alternate" hreflang="zh-Hans" href="${base}zh/">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
 <meta property="og:image" content="${url}card.png"><meta name="twitter:card" content="summary_large_image">
-<style>${read('style.css')}</style></head><body>${text}
+<style>${read('style.css')}</style></head><body>${text.replace('<footer>', () => example(zh) + '<footer>')}
 <script>
 ${project}
 ${calculate}

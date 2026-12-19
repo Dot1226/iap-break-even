@@ -245,3 +245,23 @@
 .cpi #copy[hidden] {
   display: none;
 }
+
+.cpi #payout-lag {
+  max-width: 780px;
+  margin: 54px auto 38px;
+  line-height: 1.65;
+}
+.cpi #payout-lag h2 { font: 600 clamp(24px, 3vw, 32px)/1.2 var(--display); }
+.cpi #payout-lag h3 { font-size: 1.2rem; margin-top: 30px; }
+.cpi #payout-lag p { margin: 12px 0; }
+.cpi #payout-lag table {
+  width: 100%;
+  font-size: clamp(12px, 2vw, 16px);
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  text-align: right;
+}
+.cpi #payout-lag caption { text-align: left; margin: 14px 0 6px; color: var(--sub); }
+.cpi #payout-lag :is(td, th) { padding: 10px 2px; border-bottom: 1px solid var(--rim); }
+.cpi #payout-lag th:first-child { text-align: left; }
+.cpi #payout-lag td:nth-child(2) { color: var(--primary); font-weight: 600; }

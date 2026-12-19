@@ -21,7 +21,8 @@ export function theme(html, page, zh = false) {
   const links = nav
     .map(([slug, en, cn]) => {
       const url =
-        origin + (slug ? slug + '/' : '') + (!slug || slug === 'tokens' ? '?lang=' + locale : zh ? 'zh/' : '');
+        origin + (slug ? slug + '/' : '') +
+        (!slug ? '?lang=' + locale : slug === 'tokens' ? (zh ? '?lang=zh' : 'en/') : zh ? 'zh/' : '');
       return (
         '<a data-zh="' +
         cn +
@@ -40,7 +41,7 @@ export function theme(html, page, zh = false) {
   const old = html.match(/<header>.*?<\/header>/s)[0];
   const lang = old.match(/<(?:button|a) id="lang(?:uage)?".*?<\/(?:button|a)>/)?.[0] || '';
   const header = `<header class="mast">
- <a class="wordmark" href="${origin}" target="_blank" rel="noopener">${mark}IAP Break-Even</a>
+ <a class="wordmark" href="${origin}${zh || widget ? '' : 'en/'}" target="_blank" rel="noopener">${mark}IAP Break-Even</a>
 ${widget ? '' : '<nav aria-label="' + t('Calculators', '分析工具') + '">' + links + '</nav>'}
  <div class="tools">${lang}<a class="git" target="_blank" rel="noopener" href="${repo}">GitHub</a></div></header>`;
   html = html

@@ -5,11 +5,13 @@ if (!document.documentElement.classList.contains('is-home') && document.getEleme
   return;
 }
 const el = (id) => root.querySelector('#' + id);
+const base = root.dataset.base || './';
 let en = !navigator.language.startsWith('zh');
 try {
   const lang = localStorage.getItem('iap-language');
   if (lang) en = lang === 'en';
 } catch {}
+if (root.dataset.base) en = true;
 const pick = (zh, us) => (en ? us : zh);
 function labels() {
   el('jump').ariaLabel = el('jump').title = pick('查找工具', 'Find a tool');
@@ -29,21 +31,22 @@ function localize() {
   document.documentElement.lang = en ? 'en' : 'zh-CN';
   document.title = pick(
     'IAP 商业模型与 App 商业化测算工具 | IAP Break-Even',
-    'Subscription app economics and payback | IAP Break-Even',
+    'Subscription app payback calculator and IAP financial model | IAP Break-Even',
   );
   root.querySelectorAll('[data-us]').forEach((n) => (n.textContent = pick(n.dataset.cn, n.dataset.us)));
+  el('locale').href = base + pick('en/', '');
   el('locale').textContent = pick('English', '中文');
   for (const a of root.querySelectorAll('[data-route]')) {
     const slug = a.dataset.route;
     a.href =
       slug === 'model'
-        ? '?lang=' + pick('zh', 'en')
+        ? base + '?lang=' + pick('zh', 'en')
         : slug === 'tokens'
-          ? './tokens/?lang=' + pick('zh', 'en')
-          : './' + slug + '/' + pick('zh/', '');
+          ? base + pick('tokens/?lang=zh', 'tokens/en/')
+          : base + slug + '/' + pick('zh/', '');
   }
   if (el('product')) {
-    el('product').src = './workspace-' + pick('zh', 'en') + '.png';
+    el('product').src = base + 'workspace-' + pick('zh', 'en') + '.png';
     el('product').alt = pick(
       '完整测算台的参数设置、经营评估与月度趋势',
       'Full model with inputs, decision report and monthly trends',
@@ -51,7 +54,9 @@ function localize() {
   }
   labels();
 }
-el('locale').onclick = () => {
+el('locale').onclick = (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
   en = !en;
   try {
     localStorage.setItem('iap-language', en ? 'en' : 'zh');
@@ -113,8 +118,8 @@ document.addEventListener('keydown', (e) => {
   }
 });
 el('watch').onclick = () => {
-  movie.poster = './workspace-' + pick('zh', 'en') + '.png';
-  movie.src = './overview-' + pick('zh', 'en') + '.mp4';
+  movie.poster = base + 'workspace-' + pick('zh', 'en') + '.png';
+  movie.src = base + 'overview-' + pick('zh', 'en') + '.mp4';
   film.showModal();
   movie.play().catch(() => {});
 };
