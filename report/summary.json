@@ -1,0 +1,114 @@
+{
+  "version": "2026.1",
+  "datePublished": "2026-12-19",
+  "synthetic": true,
+  "currency": "USD",
+  "horizonMonths": 24,
+  "description": "10,000 synthetic model outputs. Each cell contains the same 1,000 hypothetical subscription plans. Counts describe this grid only. They do not estimate population rates.",
+  "report": "https://dot1226.github.io/iap-break-even/report/",
+  "csv": "https://dot1226.github.io/iap-break-even/report/plans.csv",
+  "archive": "https://raw.githubusercontent.com/Dot1226/iap-break-even/d6e9a699949a7fe025eabd385a5276d6258250fe/report/plans.csv",
+  "sha256": "3ab2ab75040d00d4eef2aa58bc8432cbb5f75b340787eaff8173dcbf227c1e18",
+  "methods": "https://github.com/Dot1226/iap-break-even/blob/main/docs/RESEARCH.md",
+  "definitions": {
+    "monthly": "Sustained monthly operating break-even",
+    "cumulative": "Sustained cumulative profit after upfront investment",
+    "recovered": "Sustained cumulative cash recovery by month 24",
+    "waiting": "Cumulative profit recovered but cash still negative",
+    "unrecoveredCosts": "Monthly operating break-even reached but cumulative profit still negative",
+    "lag": "Payout delay in whole months",
+    "factor": "Multiplier on service cost per active payer"
+  },
+  "cells": [
+    {
+      "factor": 1,
+      "lag": 0,
+      "monthly": 920,
+      "cumulative": 712,
+      "recovered": 712,
+      "waiting": 0,
+      "unrecoveredCosts": 208
+    },
+    {
+      "factor": 1,
+      "lag": 1,
+      "monthly": 920,
+      "cumulative": 712,
+      "recovered": 649,
+      "waiting": 63,
+      "unrecoveredCosts": 208
+    },
+    {
+      "factor": 1,
+      "lag": 2,
+      "monthly": 920,
+      "cumulative": 712,
+      "recovered": 583,
+      "waiting": 129,
+      "unrecoveredCosts": 208
+    },
+    {
+      "factor": 1,
+      "lag": 3,
+      "monthly": 920,
+      "cumulative": 712,
+      "recovered": 506,
+      "waiting": 206,
+      "unrecoveredCosts": 208
+    },
+    {
+      "factor": 1,
+      "lag": 4,
+      "monthly": 920,
+      "cumulative": 712,
+      "recovered": 419,
+      "waiting": 293,
+      "unrecoveredCosts": 208
+    },
+    {
+      "factor": 2,
+      "lag": 0,
+      "monthly": 787,
+      "cumulative": 535,
+      "recovered": 535,
+      "waiting": 0,
+      "unrecoveredCosts": 252
+    },
+    {
+      "factor": 2,
+      "lag": 1,
+      "monthly": 787,
+      "cumulative": 535,
+      "recovered": 467,
+      "waiting": 68,
+      "unrecoveredCosts": 252
+    },
+    {
+      "factor": 2,
+      "lag": 2,
+      "monthly": 787,
+      "cumulative": 535,
+      "recovered": 389,
+      "waiting": 146,
+      "unrecoveredCosts": 252
+    },
+    {
+      "factor": 2,
+      "lag": 3,
+      "monthly": 787,
+      "cumulative": 535,
+      "recovered": 315,
+      "waiting": 220,
+      "unrecoveredCosts": 252
+    },
+    {
+      "factor": 2,
+      "lag": 4,
+      "monthly": 787,
+      "cumulative": 535,
+      "recovered": 241,
+      "waiting": 294,
+      "unrecoveredCosts": 252
+    }
+  ]
+}
