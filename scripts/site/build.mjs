@@ -36,3 +36,5 @@ writeFileSync(
     paths.map((p) => '<url><loc>' + origin + p + '</loc></url>').join('\n') +
     '\n</urlset>\n',
 );
+// A plain-text alternative for crawlers. Keep both outputs on the same canonical list.
+writeFileSync(join(site, 'sitemap.txt'), paths.map((p) => origin + p).join('\n') + '\n');

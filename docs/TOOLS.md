@@ -4,6 +4,35 @@
 
 [Monthly model for JavaScript and GitHub Actions](ACQUISITION.md#javascript) · [Starter project integrations](STARTERS.md)
 
+## Desktop bundle and coding agents
+
+[Download the MCP bundle](https://github.com/Dot1226/iap-break-even/releases/download/v2.1.1/iap-break-even.mcpb) · [SHA-256 checksums](https://github.com/Dot1226/iap-break-even/releases/download/v2.1.1/MCP-SHA256SUMS) · [Registry metadata](https://github.com/Dot1226/iap-break-even/releases/download/v2.1.1/server.json)
+
+Use an MCPB-compatible client with a Node runtime. Review the package before installing. The archive contains the MIT license, a manifest and a self-contained Node script. For clients that accept a local stdio command, use the configuration below. The server metadata is provided for validation and does not imply a registry listing.
+
+支持 MCPB 的桌面客户端可使用上方安装包。也可以在支持本地 stdio 的客户端配置下方命令。仅用虚构参数或已脱敏的数字测试，客户端可能将对话内容发给模型提供商。
+
+Try this with an agent that has access to the tools.
+
+> Call iap_payback with the ten inputs in the JSON example below. Show monthly break-even, profit recovery, cash recovery and peak funding separately. Change only lagMonths from 1 to 2 and repeat. Flag any milestones missing at month 24.
+
+For an app builder without MCP, use this implementation brief.
+
+> Add a private planning page to my subscription app starter. Use the monthly example in [the starter guide](STARTERS.md). Render all ten inputs, show the units, handle missing recovery dates and keep billing records out of client logs. Test the one-month payout example against months 8, 19 and 22. Never request store credentials.
+
+## Reproduce the 2026 report
+
+[Read the report](https://dot1226.github.io/iap-break-even/report/) · [中文报告](https://dot1226.github.io/iap-break-even/report/zh/) · [Download CSV](https://dot1226.github.io/iap-break-even/report/plans.csv)
+
+Run these commands from the repository root with Node 24. The first prints the ten comparison cells. The second regenerates the CSV. No package installation is needed for this check.
+
+```sh
+node scripts/economics/data.mjs
+node --input-type=module -e "import { table } from './scripts/economics/data.mjs'; process.stdout.write(table)" > plans.csv
+```
+
+Each of the 1,000 hypothetical plans has ten rows, one for each pair of payout delay and service cost multiplier. Match on `case_id`, use `payout_months` and `cost_multiplier` as filters, and count nonempty `cash_payback_month` cells. The cost column already includes the multiplier. The script checks all 240,000 monthly balances against a separate cohort sum. A zero-month delay means cash arrives during the sale month. A blank recovery month means no sustained recovery within 24 months.
+
 ## Choose a model
 
 | Decision | Model | Input |
