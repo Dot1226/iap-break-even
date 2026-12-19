@@ -2,10 +2,10 @@
 
 <img src="docs/assets/cover.svg" width="100%" alt="IAP Break-Even 月订阅示例，单月盈利、累计利润回正和现金回本的三个时间点">
 
-<h1>开源 IAP 商业模型</h1>
+<h1>IAP Break-Even · 开源 IAP 商业模型</h1>
 
-**评估 App 商业化潜力、资金缺口与回本周期。**<br>
-从订阅定价、付费转化和续订成本，判断何时立项、追加投入或调整方案。
+**这款订阅 App 值得投入吗？多久能回本？**<br>
+用应用内购买（IAP）和订阅数据评估 App 商业化潜力，算出资金缺口、获客成本上限和回本周期。
 
 [Open-source financial model for subscription apps](https://dot1226.github.io/iap-break-even/en/). Estimate cash payback, acquisition budgets and AI token costs.
 
