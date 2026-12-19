@@ -1,635 +1,685 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" /><style>html.js:not(.is-home) .front,.is-home body>details{display:none}</style><script>const params=new URLSearchParams(location.search);document.documentElement.classList.add("js");document.documentElement.classList.toggle("is-home",!["lang","case","v","model"].some(k=>params.has(k))&&!location.hash.startsWith("#plan="))</script><style>.front {
-  --pad: clamp(28px, 5vw, 64px);
-  --hero: clamp(640px, calc(100svh - 76px), 840px);
-  background: var(--paper);
+    <meta charset="UTF-8" /><style>html.js:not(.is-home) .front,.is-home body>details{display:none}</style><script>const params=new URLSearchParams(location.search);document.documentElement.classList.add("js");document.documentElement.classList.toggle("is-home",!["lang","case","v","model"].some(k=>params.has(k))&&!location.hash.startsWith("#plan="))</script><style>/* Hallmark · shape: Stat-Led · genre: modern-minimal · theme: Cobalt (by request) · job: try · draw: f36121 · hero: Stage · nav: floating links and search · footer: index · signature: cash flow diagram and investment stages */
+/* Critique · P5 H5 E4 S5 R4 V4 · direct decisions first. */
+/* Hallmark · waive 77 · one download action aligned with its privacy terms · the closing HTML download needs only one line about local processing */
+/* Hallmark · waive 80 · labelled receipts and spending curves · explain the IAP Break-Even funding gap with no fictitious payback date */
+:root {
+  --dots: oklch(77% 0.02 256/0.65);
+  --inlay: inset 0 2px 6px oklch(26% 0.05 255/0.09), inset 0 -1px 1px var(--surface);
+  --node: 0 3px 7px oklch(22% 0.06 256/0.055), 0 1px 1px oklch(22% 0.06 256/0.08);
+}
+.front {
+  --lead: var(--color-ink-2);
   color: var(--ink);
-  font: 400 16px/1.5 var(--body);
-  font-variant-numeric: tabular-nums;
+  font: 400 16px/1.55 var(--body);
   min-height: 100vh;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
 }
 .front * {
   box-sizing: border-box;
 }
-.front :is(h1, h2, h3, figure, p, dl, dt, dd) {
+.front :is(h1, h2, h3, p, figure, dl, dt, dd, ul) {
   margin: 0;
+  padding: 0;
 }
 .front :is(h1, h2, h3) {
-  font: 600 var(--text-section) / 1.04 var(--display);
-  letter-spacing: var(--tracking-display);
+  font: 600 var(--text-section)/1.12 var(--display);
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.front :is(button, a) {
+.front :is(a, button) {
   color: inherit;
   text-decoration: none;
   cursor: pointer;
 }
 .front :is(button, input) {
   font: inherit;
-  border: none;
   background: none;
+  border: none;
   padding: 0;
 }
-.front :is(button, a, input):focus-visible {
+.front :is(a, button, summary):hover {
+  color: var(--primary);
+}
+.front svg {
+  flex: none;
+  display: block;
+}
+.front :is(a, input, button, summary):focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 4px;
 }
 .front .frame {
-  width: 100%;
-  max-width: var(--container);
-  margin: auto;
-  padding-inline: var(--pad);
+  width: min(calc(100% - 2 * var(--pad)), var(--width));
+  margin-inline: auto;
 }
-.front .topline {
-  border-bottom: 1px solid var(--line);
-  background: var(--paper);
+.front {
+  --width: 1192px;
+  --pad: clamp(20px, 5vw, 80px);
+  --soft: var(--color-paper-2);
+  --blue: var(--primary);
+  --panel: var(--color-graphite);
+  --ring: var(--color-rule-2);
+  --dark-rule: var(--color-graphite-glyph-1);
+  --pale: var(--color-graphite-ink);
+  --grid: radial-gradient(circle at center, var(--dots) 1px, transparent 1.2px) center/18px 18px;
+  --outline: var(--color-key-edge);
+  --blue-ink: var(--color-accent-deep);
+  --round: 24px;
+  background: var(--surface);
+}
+.front [hidden] {
+  display: none;
+}
+.front :is(section, footer) {
+  scroll-margin-top: 92px;
+}
+.front :disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 .front .topline .frame,
-.front :is(.heroActions, .headlinks, .signature, .finder, .adjust, .under, .bid-price) {
+.front #tools {
+  width: min(93%, 1400px);
+  margin-inline: auto;
+}
+.front
+  :where(
+    .topline .frame,
+    .signature,
+    .topline nav,
+    .headlinks,
+    .repo,
+    .heroActions,
+    .key,
+    #watch,
+    #jump,
+    .open,
+    .decision strong,
+    .advice a,
+    .textlink
+  ) {
   display: flex;
   align-items: center;
 }
+.front .topline {
+  position: sticky;
+  top: 0;
+  padding-top: var(--space-sm);
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
 .front .topline .frame {
-  min-height: 76px;
+  pointer-events: auto;
+  min-height: 56px;
+  padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) 28px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
   justify-content: space-between;
-  position: relative;
   gap: var(--space-md);
 }
 .front .signature {
-  font: 600 25px/1 var(--display);
-  letter-spacing: -0.035em;
   gap: var(--space-xs);
+  font: 600 22px/1 var(--display);
+  letter-spacing: -0.04em;
   white-space: nowrap;
 }
 .front .signature svg {
-  width: 28px;
-  height: 36px;
+  width: 23px;
+  height: 30px;
+}
+.front .topline nav,
+.front .headlinks {
+  font: 500 14px/1.35 var(--body);
+  gap: clamp(var(--space-md), 2.4vw, 36px);
 }
 .front .headlinks {
-  gap: var(--space-lg);
-  font: 500 16px var(--display);
+  gap: 20px;
 }
-.front .facet {
-  border: 1px solid var(--rim);
-  border-radius: var(--radius-input);
-  background: var(--tray);
-}
-.front .finder {
-  width: clamp(280px, 32%, 416px);
-  left: 50%;
-  transform: translateX(-50%);
-  position: absolute;
-  gap: var(--space-sm);
-  color: var(--sub);
-  font: 500 15px var(--display);
-  padding: 0 var(--space-sm);
-  height: 44px;
-}
-.front .finder span {
-  margin-right: auto;
-}
-.front kbd {
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 2px 0 var(--rim);
-  font: 500 14px var(--display);
-  border-radius: 4px;
-  border: 1px solid var(--rim);
-  height: 24px;
-  width: 24px;
-}
-.front kbd + kbd {
-  margin-left: calc(-1 * var(--space-xs));
-}
-.front .key {
-  background: var(--surface);
+.front .topline nav a,
+.front .headlinks > * {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-xs);
-  border: 1px solid var(--rim);
-  border-radius: var(--radius-input);
-  box-shadow: var(--shadow-key);
-  font: 500 17px var(--display);
-  padding: 0 20px;
-  min-height: 48px;
-  transition:
-    transform var(--dur-micro) var(--ease-out),
-    box-shadow var(--dur-micro) var(--ease-out);
-}
-.front .headlinks .key {
-  min-height: 40px;
-  font-size: 15px;
-  padding: 0 var(--space-md);
-}
-.front .key:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--raised);
-}
-.front .mainkey {
-  background: var(--primary);
-  border-color: var(--press);
-  color: var(--white);
-  box-shadow: var(--shadow-key-accent);
-}
-.front .mainkey:hover {
-  background: var(--color-accent-deep);
-  box-shadow: var(--shadow-key-accent);
-}
-.front .key:active {
-  transform: translateY(3px);
-  box-shadow: var(--shadow-key-press);
-}
-.front .current {
-  position: relative;
-  isolation: isolate;
-  max-width: var(--container);
-  margin: auto;
-  --stride: min(80px, round(down, calc(var(--hero) / 8), 8px));
-}
-.front #stream {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  mask-image:
-    linear-gradient(90deg, transparent 2%, var(--ink) 44%),
-    linear-gradient(0deg, var(--ink), transparent 26%, transparent 76%, var(--ink));
-}
-.front .current .frame {
-  height: var(--hero);
-  display: flex;
-  align-items: center;
-}
-.front .heroActions,
-.front .copy,
-.front .key {
-  margin-left: 0;
-}
-.front .heroActions {
-  margin-left: 0;
-  flex-shrink: 1;
-}
-.front .copy {
-  width: 54%;
-  position: relative;
-  min-width: 0;
-}
-.front .copy:before {
-  content: '';
-  position: absolute;
-  inset: -8% -4% -8% -12%;
-  background: radial-gradient(ellipse 64% 65% at 38% 50%, var(--paper) 48%, transparent 100%);
-  z-index: -1;
-}
-.front .copy h1 {
-  font-size: clamp(48px, 5.22vw, 76px);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
-}
-.front .copy p {
-  font-size: clamp(18px, 1.55vw, 22px);
-  line-height: 1.46;
-  color: var(--color-ink-2);
-  max-width: min(452px, 87%);
-  margin-top: var(--space-lg);
-  text-wrap: pretty;
-}
-.front .heroActions {
-  gap: var(--space-md);
-  margin-top: 32px;
-}
-.front .adjust {
-  margin: 32px 0 var(--space-sm);
-  width: max-content;
-  background: var(--surface);
-  font: 500 16px var(--display);
-}
-.front .adjust label {
-  padding: 0 var(--space-lg) 0 var(--space-md);
-}
-.front .adjust button {
-  font-size: 22px;
-  line-height: 1;
-  background: var(--tray);
-  border-inline: 1px solid var(--line);
-  width: 44px;
-  height: 44px;
-}
-.front .adjust button:last-child {
-  border-right: 0;
-}
-.front .bid-price {
-  font: 500 16px var(--mono);
-  padding-left: var(--space-md);
-}
-.front #bid {
-  width: 7ch;
-  height: 44px;
-  color: var(--primary);
-  appearance: textfield;
-}
-.front #bid::-webkit-inner-spin-button,
-.front #bid::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-}
-.front #bid:invalid {
-  color: var(--warning);
-}
-.front .adjust button:hover,
-.front .finder:hover {
-  background: var(--selected);
-  color: var(--primary);
-}
-.front .copy small {
-  font-size: 14px;
-  color: var(--color-ink-2);
-}
-.front .readout {
-  position: absolute;
-  right: var(--pad);
-  width: calc(37% - var(--pad));
-  top: 50%;
-  transform: translateY(-50%);
-  font: 500 clamp(16px, 1.26vw, 18px) var(--display);
-}
-.front .readout div {
-  display: flex;
-  align-items: center;
-  height: var(--stride, 80px);
-  justify-content: space-between;
-}
-.front .readout :is(dt, dd) {
-  background: var(--paper);
-  padding: var(--space-2xs) var(--space-xs);
   white-space: nowrap;
 }
-.front .readout dd {
-  font: 500 0.94em var(--mono);
-}
-.front .readout div:nth-child(3) {
-  color: var(--primary);
-}
-.front .readout div:nth-child(3) dd {
-  background: var(--selected);
-  border-radius: 4px;
-}
-.front .under {
-  position: absolute;
-  bottom: 32px;
-  right: var(--pad);
-  font: 500 15px var(--display);
-  gap: var(--space-md);
-}
-.front .square {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--rim);
-  background: var(--surface);
-  border-radius: 6px;
-}
-.front a:not(.key, .signature):hover,
-.front #locale:hover {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.front .under a {
-  border-bottom: 1px solid var(--rim);
-}
-.front:lang(zh) .copy h1 {
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-}
-.front:lang(zh) .readout dd {
-  font: 500 1em var(--display);
-}
-@supports (corner-shape: bevel) {
-  .front .facet {
-    border-radius: var(--small-notch);
-    corner-shape: bevel round bevel round;
-  }
-}
-@media (max-width: 940px) {
-  .front .readout {
-    right: 16px;
-    width: 37%;
-    font-size: 15px;
-  }
-  .front .readout :is(dt, dd) {
-    padding-inline: var(--space-2xs);
-  }
-  .front .copy h1 {
-    font-size: 5.6vw;
-  }
-  .front .copy {
-    width: 58%;
-  }
-  .front .topline .finder {
-    width: 240px;
-  }
-}
-@media (max-width: 759px) {
-  .front {
-    --pad: 20px;
-  }
-  .front .topline .frame {
-    min-height: 68px;
-    gap: var(--space-sm);
-  }
-  .front .signature {
-    font-size: 21px;
-    gap: var(--space-2xs);
-  }
-  .front .signature svg {
-    width: 22px;
-  }
-  .front .topline .finder {
-    margin-left: auto;
-    width: 40px;
-    justify-content: center;
-    height: 40px;
-    padding: 0;
-    position: static;
-    transform: none;
-  }
-  .front .finder :is(span, kbd) {
-    display: none;
-  }
-  .front .headlinks {
-    gap: var(--space-sm);
-    font-size: 14px;
-  }
-  .front .headlinks .key {
-    font-size: 14px;
-    padding: 0 var(--space-sm);
-    min-height: 36px;
-  }
-  .front .current .frame {
-    display: block;
-    height: auto;
-    padding-top: var(--space-xl);
-    padding-bottom: 20px;
-  }
-  .front .copy {
-    width: 100%;
-  }
-  .front .copy:before {
-    display: none;
-  }
-  .front .copy h1 {
-    font-size: clamp(36px, 9.9vw, 56px);
-  }
-  .front .copy p {
-    font-size: 17px;
-    margin-top: var(--space-md);
-    max-width: 420px;
-  }
-  .front .key {
-    padding: 0 var(--space-md);
-    font-size: 16px;
-    min-height: 44px;
-  }
-  .front .heroActions,
-  .front .adjust {
-    margin-top: var(--space-lg);
-    gap: 0;
-  }
-  .front .heroActions {
-    gap: var(--space-sm);
-  }
-  .front .adjust {
-    width: 100%;
-    max-width: 390px;
-    font-size: 15px;
-  }
-  .front .adjust label {
-    margin-right: auto;
-    padding: 0 var(--space-sm);
-  }
-  .front .adjust .bid-price {
-    font-size: 16px;
-    padding: 0 0 0 var(--space-sm);
-  }
-  .front .current #stream {
-    top: auto;
-    bottom: 68px;
-    height: 236px;
-    mask-image: none;
-  }
-  .front .readout {
-    width: 70%;
-    font-size: 16px;
-    position: static;
-    transform: none;
-    margin: 32px 0 var(--space-lg) auto;
-  }
-  .front .readout div {
-    height: 44px;
-  }
-  .front .under {
-    position: static;
-    justify-content: flex-end;
-    height: 32px;
-  }
-}
-@media (max-width: 420px) {
-  .front {
-    --pad: 16px;
-  }
-  .front .topline .frame {
-    gap: var(--space-xs);
-  }
-  .front .signature {
-    font-size: 19px;
-  }
-  .front .headlinks {
-    gap: var(--space-xs);
-  }
-  .front .headlinks .key {
-    padding-inline: var(--space-xs);
-  }
-  .front .readout {
-    font-size: 15px;
-  }
-  .front .adjust label {
-    padding: 0 var(--space-xs);
-  }
-}
-@media (max-width: 356px) {
-  .front .headlinks .key {
-    display: none;
-  }
-  .front .adjust label {
-    font-size: 14px;
-  }
-  .front .copy h1 {
-    font-size: 32px;
-  }
-  .front .readout {
-    font-size: 14px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .front #still {
-    display: none;
-  }
-  .front .key {
-    transform: none !important;
-  }
-}
-.front .compare,
-.front .directory,
-.front .tail {
-  padding-block: var(--section-gap-s) var(--space-3xl);
-  border-top: 1px solid var(--line);
-}
-.front .pairing {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: end;
-  gap: var(--space-xl);
-  margin-bottom: var(--space-xl);
-}
-.front .pairing p,
-.front .tail p {
-  font-size: var(--text-lead);
-  color: var(--color-ink-2);
-  max-width: 48ch;
-  text-wrap: pretty;
-}
-.front .pairing h2,
-.front .tail h2 {
-  font-size: clamp(34px, 4.3vw, 60px);
-}
-.front:lang(zh) h2 {
-  line-height: 1.24;
-}
-.front .trials {
-  display: inline-flex;
-  background: var(--faint);
-  padding: var(--space-xs);
+.front #jump {
+  justify-content: center;
+  min-width: 44px;
+  color: var(--lead);
   gap: var(--space-xs);
-  border-radius: 8px;
+}
+.front #jump kbd {
+  font: 500 12px var(--mono);
+  background: var(--surface);
+  padding: var(--space-2xs) var(--space-xs);
+  border-radius: 6px;
   border: 1px solid var(--line);
 }
-.front .trials button {
-  font: 500 17px var(--display);
-  padding: var(--space-sm) var(--space-lg);
-  border: 1px solid transparent;
-  border-radius: 6px;
-}
-.front .trials [aria-pressed='true'] {
-  background: var(--selected);
-  border-color: var(--color-glyph-2);
-  box-shadow: var(--shadow-key-press);
+.front #jump:hover {
   color: var(--primary);
 }
-.front .trials button:hover {
-  color: var(--primary);
+.front .repo {
+  gap: var(--space-xs);
 }
-.front .plotbox {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
-  align-items: center;
-  background: var(--night);
-  color: var(--color-graphite-ink);
-  padding: clamp(var(--space-lg), 4vw, var(--space-2xl));
-  gap: var(--space-xl);
-  margin-top: 28px;
+.front .current {
+  background: var(--grid), var(--paper);
+  margin-top: calc(-1 * var(--space-sm));
 }
-.front .plotbox h3 {
-  font: 500 18px var(--display);
-  color: var(--fog);
+.front .current .frame {
+  text-align: center;
+  padding-block: clamp(124px, 10.4vw, 156px) clamp(44px, 4vw, 60px);
 }
-.front .plotbox strong {
-  display: block;
-  font: 600 clamp(48px, 5vw, 76px) / 1.2 var(--display);
+.front .lead {
+  margin-inline: auto;
+}
+.front #question {
+  font: 550 clamp(54px, 5.15vw, 76px)/0.99 var(--display);
+  letter-spacing: -0.051em;
+}
+.front:lang(zh) #question {
+  font-size: clamp(44px, 4.36vw, 63px);
   letter-spacing: -0.04em;
-  margin: var(--space-sm) 0;
+  line-height: 1.19;
+  font-weight: 600;
 }
-.front .plotbox a {
-  display: inline-block;
-  color: var(--mint);
-  margin-top: 32px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.front .lead p {
+  max-width: 57ch;
+  margin: var(--space-lg) auto 28px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.55;
+  color: var(--lead);
+  text-wrap: balance;
 }
-.front .plotbox a:hover {
-  color: var(--surface) !important;
+.front:lang(zh) .lead p {
+  max-width: 29em;
+  line-height: 1.75;
 }
-.front #curve {
+.front .heroActions {
+  justify-content: center;
+  gap: var(--space-sm);
+  font: 500 16px/1.3 var(--body);
+}
+.front .key,
+.front #watch,
+.front .open {
+  border-radius: var(--radius-pill);
+  padding-inline: var(--space-lg);
+  height: 48px;
+  justify-content: center;
+  gap: var(--space-sm);
+  white-space: nowrap;
+  font-weight: 500;
+}
+.front .key,
+.front .open {
+  color: var(--white);
+  background: var(--primary);
+}
+.front .open {
+  height: 46px;
+  padding-inline: 20px;
+}
+.front #watch {
+  background: var(--faint);
+  gap: var(--space-xs);
+}
+.front .key:hover,
+.front .open:hover {
+  background: var(--blue-ink);
+  color: var(--white);
+}
+.front #watch:hover {
+  color: var(--blue-ink);
+  background: var(--selected);
+}
+.front :is(.open, .key, #watch):active {
+  transform: translateY(1px);
+}
+.front .flow {
+  --step: 92px;
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 22% 16% 24% 16% 22%;
+  max-width: 1000px;
+  margin: clamp(48px, 4.4vw, 68px) auto 0;
+}
+.front .flow :is(.sources, .outcomes) {
+  display: grid;
+  grid-template-rows: repeat(3, var(--step));
+  align-items: center;
+}
+.front .flow :is(.sources, .outcomes) > div,
+.front .flow figcaption {
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1px solid var(--ring);
+  position: relative;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-inline: 20px;
+  box-shadow: var(--node);
+  font: 500 16px/1.26 var(--body);
+  text-align: left;
+}
+.front .flow .outcomes > div {
+  background: var(--selected);
+  color: var(--blue-ink);
+  border-color: var(--color-glyph-2);
+}
+.front .flow div svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+.front .flow figcaption {
+  font: 600 clamp(16px, 1.65vw, 24px)/1 var(--display);
+  letter-spacing: -0.04em;
+  justify-content: center;
+  padding-inline: var(--space-xs);
+  gap: var(--space-xs);
+  height: 82px;
+  white-space: nowrap;
+  box-shadow: var(--raised);
+  border-color: var(--color-glyph-2);
+}
+.front .flow figcaption svg {
+  width: 32px;
+  height: 40px;
+}
+.front .flow .wires {
+  height: calc(2 * var(--step));
   width: 100%;
-  display: block;
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 1.6;
   overflow: visible;
-  color: var(--mint);
 }
-.front #curve text {
-  font: 500 17px var(--display);
-  fill: var(--fog);
+.front .flow .wires path {
+  vector-effect: non-scaling-stroke;
 }
-.front .bevel {
-  border-radius: var(--radius-card);
+.front .flow :is(.sources > div, figcaption):after,
+.front .flow :is(.outcomes > div, figcaption):before {
+  position: absolute;
+  content: '';
+  right: -5px;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--sub);
+  border-radius: 50%;
+  z-index: 1;
 }
-@supports (corner-shape: bevel) {
-  .front .bevel {
-    border-radius: var(--notch);
-    corner-shape: bevel round bevel round;
+.front .flow :is(.outcomes > div, figcaption):before {
+  left: -5px;
+  right: auto;
+  background: var(--primary);
+}
+.front .flow figcaption:after {
+  background: var(--primary);
+}
+.front .flow .signal {
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.055 0.27833;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .front .signal {
+    animation: transmit 1.24s var(--ease-in-out) 0.18s;
+  }
+  .front .outgoing .signal {
+    animation-delay: 1.32s;
+  }
+  @keyframes transmit {
+    0% {
+      stroke-dashoffset: 0.056;
+      opacity: 0;
+    }
+    16%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: -0.33;
+      opacity: 0;
+    }
+  }
+  .front .desk figure:not([hidden]),
+  .front .advice article:not([hidden]) {
+    animation: showplan 0.25s ease-out;
+  }
+  @keyframes showplan {
+    from {
+      opacity: 0.3;
+      transform: translateY(4px);
+    }
+  }
+  .front :where(a, button) {
+    transition:
+      color 0.16s,
+      background-color 0.16s,
+      box-shadow 0.16s;
   }
 }
-.front #tools a,
-.front #matches a {
+.front .desk {
+  --primary: var(--color-accent-2);
+  --ink: var(--pale);
+  --paper: var(--panel);
+  --sub: var(--fog);
+  --rim: var(--dark-rule);
+  background: var(--panel);
+  color: var(--pale);
+  padding: 44px 52px;
   display: grid;
-  grid-template-columns: 32% minmax(0, 1fr) auto;
+  grid-template-columns: 41% 54%;
+  grid-template-rows: auto 1fr;
+  column-gap: 5%;
+  margin-block: 100px;
+  border-radius: var(--round);
   align-items: center;
-  gap: var(--space-md);
-  border-block-end: 1px solid var(--line);
-  padding: var(--space-lg) var(--space-xs);
 }
-.front #tools a:first-child {
-  border-top: 1px solid var(--line);
+.front .choices {
+  grid-area: 1/2;
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
 }
-.front #tools strong {
-  font: 500 clamp(20px, 2vw, 28px) var(--display);
+.front .choices button,
+.front .advice a {
+  border-radius: var(--radius-pill);
+  background: var(--deep);
+  min-height: 44px;
+  padding-inline: var(--space-md);
+  font-size: 15px;
+  white-space: nowrap;
+  color: var(--pale);
+}
+.front .choices button[aria-pressed='true'] {
+  background: var(--selected);
+  color: var(--blue-ink);
+}
+.front .choices button:hover,
+.front .advice a:hover {
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.front .advice {
+  grid-area: 1/1/3/2;
+}
+.front .advice h2 {
+  font-size: clamp(30px, 2.55vw, 38px);
+  line-height: 1.2;
+}
+.front .advice p {
+  color: var(--fog);
+  line-height: 1.65;
+  margin-block: 20px 28px;
+}
+.front .advice li {
+  list-style: none;
+  position: relative;
+  padding-left: var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+.front .advice li:before {
+  position: absolute;
+  content: '';
+  width: 12px;
+  height: 6px;
+  border: solid var(--primary);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+  top: 7px;
+  left: 1px;
+}
+.front .advice a,
+.front .textlink {
+  gap: var(--space-sm);
+  width: fit-content;
+  margin-top: 32px;
+  font-weight: 500;
+}
+.front .advice a {
+  background: var(--selected);
+  color: var(--blue-ink);
+  min-height: 44px;
+  padding-inline: 20px;
+}
+.front .desk figure {
+  grid-area: 2/2;
+  position: relative;
+  width: 100%;
+  font: 500 15px/1.3 var(--body);
+  aspect-ratio: 660/460;
+}
+.front .drawing svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.front .drawing figcaption > span {
+  position: absolute;
+  white-space: nowrap;
+}
+.front .returns {
+  right: 15%;
+  top: 4%;
+  color: var(--primary);
+}
+.front .spend {
+  right: 5%;
+  top: 37%;
+  background: var(--paper);
+}
+.front .crossing {
+  right: 42%;
+  top: 20.4%;
+  transform: translateY(-50%);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 1.1em;
+}
+.front .gap {
+  left: 30%;
+  top: 82%;
+  transform: translateY(-50%);
+  background: var(--paper);
+}
+.front :is(.limit, .fork):not([hidden]) {
+  background: radial-gradient(circle at center, var(--dark-rule) 1px, transparent 1.2px) center/18px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 36px;
+  text-align: center;
+}
+.front .desk :is(.limit, .fork) > * {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  position: relative;
+}
+.front .desk :is(.limit, .fork) > :not(:last-child):after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: 36px;
+  border-left: 1px solid var(--fog);
+}
+.front :is(.limit, .fork) :is(span:not([data-us]), figcaption),
+.front :is(.limit, .fork) > div:not(:has(span)) {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--deep);
+  border-radius: 10px;
+  border: 1px solid var(--dark-rule);
+}
+.front .desk :is(.limit, .fork) figcaption {
+  color: var(--blue-ink);
+  background: var(--selected);
+}
+.front #tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  background: var(--soft);
+  border-radius: var(--round);
+}
+.front #tools h2 {
+  grid-row: span 2;
+  padding: 36px;
+  line-height: 1.19;
+  font-size: clamp(30px, 3.24vw, 46px);
+}
+.front .decision {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  box-shadow: var(--inlay);
+  background: var(--faint);
+}
+.front .decision > svg {
+  width: 56px;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  margin-bottom: var(--space-lg);
+}
+.front .shade {
+  stroke: none;
+  fill: var(--color-glyph-2);
+}
+.front .rule {
+  stroke: var(--sub);
+  stroke-width: 1.25;
+}
+.front .soft {
+  stroke: var(--ink);
+}
+.front .decision h3 {
+  font-size: clamp(21px, 1.75vw, 28px);
+  line-height: 1.24;
   letter-spacing: -0.02em;
 }
-.front :is(#tools, #matches) a:after {
-  content: '';
-  width: 10px;
-  height: 10px;
-  border-right: 2px solid currentColor;
-  border-top: 2px solid currentColor;
-  transform: rotate(45deg);
-  margin-right: var(--space-xs);
+.front .decision p {
+  color: var(--lead);
+  line-height: 1.65;
+  margin-block: var(--space-sm) 28px;
 }
-.front :is(#tools, #matches) a:hover {
+.front .decision strong {
+  color: var(--blue);
+  margin-top: auto;
+  gap: var(--space-xs);
+  font-size: 15px;
+  font-weight: 500;
+}
+.front .decision:hover {
   background: var(--selected);
-  text-decoration: none !important;
+  color: var(--blue-ink);
 }
-.front #tools a > span {
-  color: var(--color-ink-2);
+.front .work {
+  display: grid;
+  grid-template-columns: 38% 56%;
+  gap: 6%;
+  align-items: center;
+  margin-block: 132px;
 }
-.front .tail p {
-  margin: var(--space-lg) 0 32px;
+.front .work h2,
+.front .local h2 {
+  line-height: 1.19;
+  font-size: clamp(32px, 3.3vw, 48px);
 }
-.front .tail .key {
-  margin-right: var(--space-lg);
+.front .instructions p,
+.front .local p {
+  font-size: 17px;
+  line-height: 1.75;
+  margin-top: 20px;
+  color: var(--lead);
+}
+.front .textlink {
+  color: var(--primary);
+}
+.front .textlink:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.front .screen {
+  display: block;
+  background: var(--grid), var(--soft);
+  padding: var(--space-lg);
+  border-radius: var(--round);
+}
+.front .screen img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: var(--node);
+  display: block;
+}
+.front .local {
+  background: var(--grid), var(--paper);
+  text-align: center;
+}
+.front .local .frame {
+  padding-block: var(--space-3xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  text-align: left;
+}
+.front .local p {
+  max-width: 62ch;
+  margin-inline: 0;
+  text-wrap: pretty;
+}
+.front .local .key {
+  flex: none;
+  width: fit-content;
+}
+.front .foot {
+  display: grid;
+  grid-template-columns: 34% 22% 26% 18%;
+  padding-block: 68px 84px;
+}
+.front .foot h2 {
+  font-size: 17px;
+  letter-spacing: 0;
+  line-height: 30px;
+}
+.front .foot a:not(.signature) {
+  color: var(--sub);
+  display: block;
+  width: fit-content;
+  margin-top: var(--space-sm);
+  font-size: 15px;
+}
+.front .foot a:hover {
+  color: var(--primary);
 }
 .front dialog {
-  color: var(--ink);
-  background: var(--paper);
   margin: auto;
-  width: min(560px, 93%);
+  width: min(560px, 92%);
+  background: var(--paper);
+  color: var(--ink);
   padding: var(--space-lg);
+  border-radius: 18px;
   border: 1px solid var(--rim);
   max-height: 85dvh;
 }
@@ -644,6 +694,13 @@
   padding-bottom: var(--space-md);
   border-bottom: 1px solid var(--line);
 }
+.front dialog .square {
+  font-size: 26px;
+  width: 40px;
+  height: 40px;
+  background: var(--soft);
+  border-radius: 50%;
+}
 .front #query {
   min-width: 0;
   flex: 1;
@@ -651,210 +708,537 @@
   padding: var(--space-xs);
 }
 .front #matches a {
+  display: block;
   padding: var(--space-sm) var(--space-xs);
-  grid-template-columns: minmax(0, 1fr) auto;
+  border-bottom: 1px solid var(--line);
 }
-.front #matches a > span {
-  display: none;
-}
-.front dialog#film {
-  width: min(1000px, 94%);
+.front #empty {
   padding: var(--space-md);
 }
+.front #film {
+  width: min(1000px, 93%);
+}
 .front #film video {
+  display: block;
+  aspect-ratio: 16/9;
   width: 100%;
   max-height: 65vh;
-  background: var(--night);
-  display: block;
+  background: var(--panel);
 }
-.front .square:hover {
-  color: var(--primary);
+.front:lang(zh) :is(h2, h3) {
+  line-height: 1.35;
+  letter-spacing: -0.025em;
 }
-.front :disabled,
-.front [aria-disabled='true'] {
-  opacity: 0.6;
-  cursor: not-allowed;
+.front:lang(zh) :is(.instructions p, .advice p, .decision p) {
+  line-height: 1.8;
 }
-.front [hidden] {
-  display: none;
-}
-@media (max-width: 759px) {
-  .front .pairing,
-  .front .plotbox {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+@media (max-width: 1140px) {
+  .front .topline nav,
+  .front .headlinks {
+    gap: var(--space-md);
   }
-  .front .compare,
-  .front .directory,
-  .front .tail {
-    padding-block: 56px;
+  .front .repo span,
+  .front #jump kbd {
+    display: none;
   }
-  .front .pairing {
-    margin-bottom: var(--space-lg);
+  .front .repo {
+    min-width: 44px;
+    justify-content: center;
   }
-  .front .trials {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: var(--space-2xs);
+  .front .flow :is(.sources, .outcomes) > div {
+    padding-inline: var(--space-sm);
+    font-size: 15px;
+    gap: var(--space-xs);
+  }
+  .front .desk {
+    padding: 32px;
+    grid-template-columns: 43% 54%;
+    column-gap: 3%;
+    margin-block: 84px;
+  }
+  .front .choices button {
+    padding-inline: var(--space-sm);
+    font-size: 14px;
+  }
+  .front .desk figure {
+    font-size: 14px;
+  }
+  .front .desk :is(.limit, .fork) div > span:not([data-us]) {
+    padding: var(--space-xs);
+  }
+  .front .work {
+    grid-template-columns: 43% 53%;
+    gap: 4%;
+  }
+  .front #tools {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .front #tools h2 {
+    grid-row: auto;
+    grid-column: 1/-1;
+    padding: var(--space-lg);
+  }
+  .front .decision {
+    padding: var(--space-lg);
+  }
+  .front .work {
+    margin-block: 88px;
+  }
+}
+@media (max-width: 1000px) {
+  .front .topline nav {
+    display: none;
+  }
+  .front .topline .frame {
+    padding-left: 20px;
+  }
+  .front .flow {
+    grid-template-columns: 25% 12% 26% 12% 25%;
+  }
+  .front .desk {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    padding: var(--space-xl);
+    gap: 32px;
+  }
+  .front .desk figure {
+    max-width: 540px;
+    margin: auto;
+  }
+  .front .advice h2 {
+    font-size: 34px;
+  }
+  .front .advice p {
+    max-width: 56ch;
+  }
+  .front .advice li {
+    margin-bottom: var(--space-xs);
+  }
+  .front .advice a {
+    margin-top: 20px;
+  }
+  .front .work {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 36px;
+  }
+  .front .local .frame {
+    display: block;
+    text-align: center;
+  }
+  .front .local p {
+    margin-inline: auto;
+  }
+  .front .local .key {
+    margin: 32px auto 0;
+  }
+  .front .foot {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+@media (max-width: 760px) {
+  .front .current .frame {
+    padding-block: 120px 52px;
+  }
+  .front .flow {
+    --step: 76px;
+    grid-template-columns: 28% 9% 26% 9% 28%;
+    margin-top: 44px;
+  }
+  .front .flow :is(.sources, .outcomes) > div {
+    padding-inline: var(--space-xs);
+    font-size: 14px;
+  }
+  .front .flow figcaption {
+    font-size: 16px;
+    gap: var(--space-2xs);
+    height: 68px;
+  }
+  .front .flow figcaption svg {
+    width: 22px;
+    height: 30px;
+  }
+  .front .flow div svg {
+    width: 20px;
+  }
+  .front .current .frame {
+    width: 92%;
+  }
+  .front .desk {
+    margin-block: 60px;
+  }
+  .front #tools {
+    width: 94%;
+  }
+  .front .work {
+    margin-block: 72px;
+  }
+}
+@media (max-width: 620px) {
+  .front {
+    --pad: 5vw;
+    --round: 18px;
+  }
+  .front .topline .frame {
+    width: 95%;
+    min-height: 48px;
+    gap: var(--space-2xs);
+    padding-left: var(--space-sm);
+  }
+  .front .signature {
+    font-size: 18px;
     gap: var(--space-2xs);
   }
-  .front .trials button {
-    padding: var(--space-sm) 0;
-    font-size: clamp(13px, 3.6vw, 17px);
+  .front .signature svg {
+    width: 19px;
+    height: 26px;
   }
-  .front #tools a {
-    grid-template-columns: minmax(0, 1fr) auto;
+  .front .headlinks {
+    gap: var(--space-sm);
+    font-size: 13px;
+  }
+  .front .headlinks .repo {
+    display: none;
+  }
+  .front .open {
+    height: 38px;
+    padding-inline: var(--space-sm);
+  }
+  .front #question {
+    font-size: clamp(38px, 10.8vw, 56px);
+    line-height: 1.04;
+  }
+  .front:lang(zh) #question {
+    font-size: clamp(30px, 8.48vw, 46px);
+    line-height: 1.27;
+  }
+  .front .lead p {
+    font-size: 16px;
+    max-width: 35ch;
+    margin-block: 20px var(--space-lg);
+  }
+  .front:lang(zh) .lead p {
+    max-width: 23em;
+    text-wrap: balance;
+  }
+  .front:lang(en) .lead p br {
+    display: none;
+  }
+  .front .heroActions {
+    font-size: 15px;
     gap: var(--space-xs);
-    padding: var(--space-md) 0;
   }
-  .front #tools a:after {
-    grid-row: 1/3;
-    grid-column: 2;
+  .front .key,
+  .front #watch {
+    padding-inline: var(--space-md);
+    gap: var(--space-xs);
+    height: 44px;
   }
-  .front #tools a > span {
+  .front .flow {
+    grid-template-columns: 100%;
+    grid-template-rows: auto 56px auto 56px auto;
+    justify-items: center;
+    max-width: 460px;
+  }
+  .front .flow :is(.sources, .outcomes) {
+    grid-template-rows: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: var(--space-xs);
+  }
+  .front .flow :is(.sources, .outcomes) > div {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-xs) var(--space-2xs);
+    font-size: 13px;
+    gap: var(--space-2xs);
+    height: 80px;
+    text-wrap: balance;
+  }
+  .front .flow div svg {
+    width: 21px;
+    height: 21px;
+  }
+  .front .flow .wires {
+    width: 56px;
+    height: calc((92vw + 8px) * 0.6734);
+    max-height: 315px;
+    transform: rotate(90deg);
+  }
+  .front .flow figcaption {
+    height: 56px;
+    font-size: 19px;
+    padding-inline: 20px;
+    gap: var(--space-xs);
+  }
+  .front .flow :is(.sources > div, figcaption):after,
+  .front .flow :is(.outcomes > div, figcaption):before {
+    right: auto;
+    left: calc(50% - 4px);
+    top: auto;
+    bottom: -5px;
+  }
+  .front .flow :is(.outcomes > div, figcaption):before {
+    bottom: auto;
+    top: -5px;
+  }
+  .front .desk {
+    padding: var(--space-lg);
+    width: 94%;
+    gap: var(--space-lg);
+    margin-block: 52px;
+  }
+  .front .choices {
+    gap: var(--space-2xs);
+  }
+  .front .choices button {
+    font-size: 13px;
+    padding-inline: var(--space-sm);
+  }
+  .front .advice h2 {
+    font-size: 27px;
+  }
+  .front .advice p,
+  .front .advice li {
     font-size: 15px;
   }
-  .front .plotbox a {
-    margin-top: var(--space-md);
+  .front .advice p {
+    margin-block: var(--space-md);
   }
-  .front #curve text {
-    font-size: 24px;
+  .front .desk figure {
+    font-size: clamp(12px, 3.2vw, 15px);
   }
-}
-.front .heroActions {
-  margin-left: 0;
-}
-.front .heroActions svg {
-  width: 16px;
-  height: 16px;
-}
-.front .readout,
-.front :is(h1, h2, p, dt, dd, dl) {
-  text-align: left;
-}
-.front .adjust {
-  overflow: clip;
-}
-.front video {
-  aspect-ratio: 16/9;
-}
-.front .finder > span > span {
-  margin: 0;
-}
-.front :is(.readout dd, #bid, #balance) {
-  font-variant-numeric: tabular-nums;
-}
-.front .readout dd {
-  letter-spacing: -0.02em;
-}
-.front .readout dt {
-  font-weight: 500;
-}
-.front .readout div:nth-child(3) dd {
-  font-weight: 600;
-}
-
-.front .adjust {
-  border-color: var(--sub);
-}
-.front .adjust button {
-  outline-offset: -4px;
-  border-color: var(--sub);
-}
-.front #bid {
-  background: var(--surface);
-  border-radius: 0;
-  outline-offset: -3px;
-}
-.front .adjust .bid-price {
-  background: var(--surface);
-}
-.front .heroActions {
-  justify-content: flex-start;
-  flex-wrap: wrap;
-}
-.front .heroActions .key {
-  flex-shrink: 0;
-}
-.front .heroActions svg {
-  height: 16px;
-  width: 16px;
-}
-.front .heroActions .key span {
-  display: inline;
-}
-.front .heroActions .key:hover {
-  cursor: pointer;
-}
-.front .heroActions .key:disabled {
-  background: var(--tray);
-  color: var(--sub);
-  cursor: not-allowed;
-}
-.front .heroActions .key:focus-visible {
-  outline: 3px solid var(--primary);
-}
-.front :is(#details, #locale) {
-  min-height: 36px;
-  display: inline-flex;
-  align-items: center;
-}
-.front #details {
-  background: var(--paper);
-}
-@media (max-width: 360px) {
-  .front .heroActions .key {
+  .front .spend {
+    top: 40%;
+  }
+  .front .desk :is(.fork, .limit) {
+    min-height: 240px;
+  }
+  .front #tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .front #tools h2 {
+    font-size: 28px;
+    padding: 20px var(--space-md);
+  }
+  .front .decision {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: var(--space-xs) var(--space-md);
+    align-items: center;
+  }
+  .front .decision > svg {
+    width: 44px;
+    margin: 0;
+  }
+  .front .decision h3 {
+    font-size: 20px;
+  }
+  .front .decision :is(p, strong) {
+    grid-column: 1/-1;
+  }
+  .front .decision p {
     font-size: 15px;
+    margin: 0 0 var(--space-xs);
+  }
+  .front .work h2,
+  .front .local h2 {
+    font-size: 30px;
+  }
+  .front .screen {
+    padding: var(--space-xs);
+  }
+  .front .instructions p,
+  .front .local p {
+    font-size: 16px;
+  }
+  .front .local .frame {
+    padding-block: 68px;
+  }
+  .front .foot {
+    gap: 32px var(--space-md);
+    padding-block: 44px;
+  }
+  .front .foot div:first-child,
+  .front .foot div:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .front .foot div:last-child {
+    grid-area: 2/2;
+  }
+  .front dialog {
+    padding: var(--space-md);
+  }
+}
+@media (max-width: 400px) {
+  .front .headlinks {
+    gap: 0;
+  }
+  .front .headlinks #locale {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .front .topline .frame {
+    padding-left: var(--space-sm);
+  }
+  .front .headlinks .open {
+    display: none;
+  }
+  .front .headlinks .repo {
+    display: inline-flex;
+  }
+  .front .choices button {
+    font-size: 12px;
+    padding-inline: var(--space-xs);
+  }
+  .front .desk {
+    padding: 20px;
+  }
+  .front .heroActions {
+    font-size: 14px;
+  }
+  .front .heroActions :is(#watch, .key) {
     padding-inline: var(--space-sm);
   }
 }
 
-.front .tail {
+.front:lang(zh) .advice h2,
+.front:lang(zh) .decision h3 {
+  text-wrap: balance;
+}
+.front .fork .pair {
+  border: 1px solid var(--dark-rule);
+  border-radius: 12px;
+  background: var(--deep);
+}
+.front .fork .pair > span {
+  border: 0;
+  border-radius: 12px;
+}
+.front .desk .limit div:first-child {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+.front .desk .limit div:first-child > span {
+  display: grid;
+  align-items: center;
+  height: 100%;
+}
+.front .limit figcaption {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xl);
-  padding-block: var(--space-2xl);
-  background: var(--tray);
+  gap: var(--space-sm);
 }
-.front .tail h2 {
-  font-size: clamp(32px, 3.2vw, 46px);
+.front .desk figure figcaption {
+  margin: 0;
 }
-.front .tail p {
-  margin: var(--space-md) 0 0;
-  font-size: 18px;
+.front .desk .limit div:nth-child(2) {
+  background: var(--panel);
+  border: 1px solid var(--color-accent-2);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-pill);
 }
-.front .endactions {
-  flex: none;
+.front .choices button:focus-visible {
+  outline-color: var(--selected);
 }
-.front #curve text {
-  font-feature-settings: 'tnum';
-}
-@media (max-width: 820px) {
-  .front .tail {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-lg);
+@media (min-width: 761px) and (max-height: 825px) {
+  .front .current .frame {
+    padding-block: 120px var(--space-xl);
   }
-  .front .plotbox {
-    padding: var(--space-md);
+  .front .flow {
+    margin-top: 44px;
+    --step: 80px;
   }
-  .front #curve text {
-    font-size: clamp(20px, calc(49px - 4vw), 35px);
+  .front #question {
+    font-size: clamp(48px, 5vw, 64px);
   }
-  .front .compare h2:lang(zh) span {
-    white-space: pre-line;
+  .front:lang(zh) #question {
+    font-size: clamp(46px, 4.3vw, 56px);
   }
 }
-@media (max-width: 440px) {
-  .front .compare h2:lang(zh) {
-    font-size: clamp(26px, 7.5vw, 32px);
+@media (max-width: 620px) {
+  .front .flow .wires {
+    position: relative;
+    z-index: 0;
   }
-  .front .directory h2:lang(zh) {
-    font-size: clamp(26px, 7.4vw, 32px);
+  .front .choices {
+    justify-content: space-between;
   }
-  .front .trials button {
-    font-size: clamp(12px, 3.5vw, 16px);
+  .front .choices button {
+    flex-grow: 1;
+  }
+  .front .desk .limit div:first-child {
+    gap: var(--space-2xs);
+  }
+  .front .desk .limit div:first-child > span {
+    padding: var(--space-xs) var(--space-2xs);
+  }
+  .front .desk .pair {
+    gap: var(--space-2xs);
+  }
+  .front .choices button {
+    min-height: 44px;
+  }
+}
+
+.front:lang(en) .zh-break {
+  display: none;
+}
+.front .key {
+  box-shadow: var(--shadow-key-accent);
+}
+.front .key:active {
+  box-shadow: var(--shadow-key-press);
+}
+.front .desk .budgets {
+  gap: 36px;
+}
+.front .desk .budgets::before {
+  content: '';
+  position: absolute;
+  width: 36px;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%);
+  border-top: 1px solid var(--fog);
+}
+.front .desk .fork .pair {
+  background: var(--deep);
+}
+.front .desk .limit div:nth-child(2) {
+  border-color: var(--color-accent-2);
+}
+@media (max-width: 430px) {
+  .front:lang(zh) .lead p {
+    font-size: clamp(13px, 3.9vw, 16px);
+  }
+  .front .headlinks {
+    gap: 0;
+  }
+  .front .headlinks #locale {
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 355px) {
+  .front .topline .frame {
+    padding-left: var(--space-xs);
+  }
+  .front .topline .signature {
+    font-size: 16px;
+  }
+  .front .topline .signature svg {
+    width: 17px;
+  }
+  .front .repo,
+  .front #jump {
+    min-width: 40px;
   }
 }
 </style>
@@ -1299,193 +1683,150 @@ EOD`}return{to_workbook:r,to_sheet:n,from_sheet:s}})(),TB=(function(){function e
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
     <div id="root"></div><div class="front" id="front"><header class="topline"><div class="frame">
 <a class="signature" href="./"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40" fill="none" aria-hidden="true"><path fill="#075dd6" d="M1 16h5v8H1zm0 11h5v8H1zm9-18h5v8h-5zm0 11h5v8h-5zm9-18h5v8h-5zm0 11h5v8h-5z"/><path fill="#075dd6" d="M10 31h5v4h-5zm9-7h5v11h-5z" opacity=".35"/></svg> IAP Break-Even</a>
-<button class="finder facet" id="jump"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span><span data-cn="查找工具" data-us="Jump to a tool">查找工具</span></span><kbd>⌘</kbd><kbd>K</kbd></button>
-<div class="headlinks"><button id="locale">中文</button><a class="key" href="https://github.com/Dot1226/iap-break-even">GitHub</a></div>
-</div></header>
+<nav><a href="#decisions"><span data-cn="投入决策" data-us="Investment decisions">投入决策</span></a><a href="#tools"><span data-cn="专项工具" data-us="Calculators">专项工具</span></a><a href="#workspace"><span data-cn="测算台" data-us="Workspace">测算台</span></a><a id="guide" href="https://github.com/Dot1226/iap-break-even#user-content-zh"><span data-cn="使用指南" data-us="Guide">使用指南</span></a></nav>
+<div class="headlinks">
+<button id="jump" aria-label="查找工具" aria-keyshortcuts="Control+k Meta+k"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd aria-hidden="true">⌘ K</kbd></button>
+<button id="locale">English</button>
+<a aria-label="GitHub" class="repo" href="https://github.com/Dot1226/iap-break-even"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2.18c-3.27.72-3.96-1.4-3.96-1.4-.54-1.37-1.31-1.73-1.31-1.73-1.07-.74.08-.72.08-.72 1.18.09 1.81 1.22 1.81 1.22 1.05 1.8 2.76 1.28 3.43.98.1-.76.41-1.28.75-1.57-2.61-.3-5.36-1.31-5.36-5.81 0-1.28.46-2.34 1.21-3.16-.12-.3-.52-1.5.12-3.12 0 0 .99-.32 3.24 1.21A11 11 0 0 1 12 6.17c1 0 2 .13 2.94.39 2.25-1.53 3.24-1.21 3.24-1.21.64 1.62.24 2.82.12 3.12.75.82 1.21 1.88 1.21 3.16 0 4.51-2.75 5.51-5.37 5.81.42.36.8 1.08.8 2.18v3.22c0 .31.2.66.81.56A11.7 11.7 0 0 0 12 .6Z"/></svg><span>GitHub</span></a><a class="open" data-route="model" href="?lang=zh"><span data-cn="开始测算" data-us="Get started">开始测算</span></a>
+</div></div></header>
 <main>
 <section class="current" aria-labelledby="question">
-<canvas id="stream" aria-hidden="true"></canvas>
 <div class="frame">
-<div class="copy">
-<h1 id="question"><span data-cn="这款 App，" data-us="When will your app">这款 App，</span><br><span data-cn="多久能回本？" data-us="pay for itself?">多久能回本？</span></h1>
-<p><span data-cn="用订阅定价、获客成本和 AI 用量，评估一款应用的投入与回报。" data-us="Model subscriptions, acquisition costs and AI usage before you invest in an app.">用订阅定价、获客成本和 AI 用量，评估一款应用的投入与回报。</span></p>
-<div class="heroActions"><a class="key mainkey" data-route="model" href="?lang=en"><span data-cn="打开测算台" data-us="Open the model">打开测算台</span></a><button class="key" id="watch"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5 13 8 4 13.5Z"/></svg><span data-cn="观看演示" data-us="Watch demo">观看演示</span></button></div>
-<div class="adjust facet">
-<label for="bid"><span data-cn="每次安装成本" data-us="Cost per install">每次安装成本</span></label>
-<button id="minus" aria-label="Decrease CPI">−</button>
-<div class="bid-price"><span>$</span><input type="number" id="bid" min="0" step=".01" max="999" value="2.00"></div>
-<button id="plus" aria-label="Increase CPI">+</button>
+<div class="lead">
+<h1 id="question"><span data-cn="这款 App 值得做吗？" data-us="Is your app worth">这款 App 值得做吗？</span><br><span data-cn="多久能回本？" data-us="the investment?">多久能回本？</span></h1>
+<p><span data-cn="面向开发者和产品团队的开源 IAP 商业模型。" data-us="An open-source financial model for subscription apps. ">面向开发者和产品团队的开源 IAP 商业模型。</span><br><span data-cn="算清订阅 App 的启动资金和追加投入回报。" data-us="See when you’ll break even and whether to invest more.">算清订阅 App 的启动资金和追加投入回报。</span></p>
+<div class="heroActions">
+<a class="key" data-route="model" href="?lang=zh"><span data-cn="开始测算" data-us="Open the model">开始测算</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<button id="watch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5 15 12 10 15.5Z" fill="currentColor"/></svg><span data-cn="观看演示" data-us="Watch demo">观看演示</span></button>
 </div>
-<small><span data-cn="模拟示例，每月安装 500 次，订阅月价 $9.99。" data-us="Example with 500 installs a month and a $9.99 plan.">模拟示例，每月安装 500 次，订阅月价 $9.99。</span></small>
 </div>
-<dl class="readout" aria-live="polite">
-<div><dt><span data-cn="单月盈利" data-us="Monthly profit">单月盈利</span></dt><dd><span data-cn="第 8 个月" data-us="Month 8">第 8 个月</span></dd></div>
-<div><dt><span data-cn="累计利润回正" data-us="Cumulative profit">累计利润回正</span></dt><dd><span data-cn="第 19 个月" data-us="Month 19">第 19 个月</span></dd></div>
-<div><dt><span data-cn="现金回本" data-us="Cash payback">现金回本</span></dt><dd><span data-cn="第 22 个月" data-us="Month 22">第 22 个月</span></dd></div>
-<div><dt><span data-cn="峰值资金需求" data-us="Peak funding">峰值资金需求</span></dt><dd>$6,591</dd></div>
-<div><dt><span data-cn="第 24 月末现金" data-us="Cash at month 24">第 24 月末现金</span></dt><dd>+$2,181</dd></div>
-</dl>
-<div class="under"><button id="still" class="square" aria-label="Pause animation" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg></button><a id="details" href="payback/"><span data-cn="查看 24 个月现金流" data-us="See the 24-month forecast">查看 24 个月现金流</span></a></div>
+<figure class="flow">
+<div class="sources">
+<div><svg viewBox="0 0 24 24"><path d="M4 20V5c0-1 1-2 2-2h12v18H6a2 2 0 0 1 0-4h12M8 7h6M8 10h4"/></svg><span data-cn="开发与运营成本" data-us="Build & run costs">开发与运营成本</span></div>
+<div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4"/><path d="M2 21v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 5a3 3 0 0 1 0 6M18 14q4 1 4 6"/></svg><span data-cn="获客预算" data-us="Acquisition spend">获客预算</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/><path d="M12 8v8m2-6h-3a1 1 0 0 0 0 2h2a1 1 0 0 1 0 2h-3"/></svg><span data-cn="订阅定价与续订" data-us="Pricing & renewals">订阅定价与续订</span></div>
+</div>
+<svg class="wires incoming" viewBox="0 0 250 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1 C151 1 99 100 250 100 M0 100H250 M0 199 C151 199 99 100 250 100" pathLength="1"/><path class="signal" d="M0 1 C151 1 99 100 250 100 M0 100H250 M0 199 C151 199 99 100 250 100" pathLength="1"/></svg>
+<figcaption><svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40" fill="none" aria-hidden="true"><path fill="#075dd6" d="M1 16h5v8H1zm0 11h5v8H1zm9-18h5v8h-5zm0 11h5v8h-5zm9-18h5v8h-5zm0 11h5v8h-5z"/><path fill="#075dd6" d="M10 31h5v4h-5zm9-7h5v11h-5z" opacity=".35"/></svg> IAP Break-Even</figcaption>
+<svg class="wires outgoing" viewBox="0 0 250 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C151 100 99 1 250 1 M0 100H250 M0 100C151 100 99 199 250 199"/><path class="signal" d="M0 100C151 100 99 1 250 1 M0 100H250 M0 100C151 100 99 199 250 199" pathLength="1"/></svg>
+<div class="outcomes">
+<div><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h13v4M3 6v12c0 1 1 2 2 2h16V8H5Q3 8 3 6ZM21 12h-5v4h5"/></svg><span data-cn="峰值资金需求" data-us="Peak funding need">峰值资金需求</span></div>
+<div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 10h18M8 15l3 3 5-5"/></svg><span data-cn="现金回本时间" data-us="Time to payback">现金回本时间</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M3 3v17h18M7 15l5-6 3 3 6-7m-6 0h6v6"/></svg><span data-cn="累计利润" data-us="Cumulative profit">累计利润</span></div>
+</div>
+</figure>
 </div></section>
-<section class="frame compare" id="compare">
-<div class="pairing"><h2><span data-cn="涨价后，回本更快吗？" data-us="What if you raise the price?">涨价后，回本更快吗？</span></h2><p><span data-cn="本组实验固定每次安装成本为 2 美元，对比三组月价与付费转化率。" data-us="Compare three pricing scenarios at a fixed cost of $2 per install.">本组实验固定每次安装成本为 2 美元，对比三组月价与付费转化率。</span></p></div>
-<div class="trials" role="group" aria-label="Pricing">
-<button aria-pressed="true" data-plan="0">$9.99 / 6%</button><button aria-pressed="false" data-plan="1">$12.99 / 5%</button><button aria-pressed="false" data-plan="2">$12.99 / 4%</button>
+<section class="desk frame" id="decisions" aria-label="投入决策">
+<div class="choices" role="group" aria-label="项目阶段">
+<button data-mode="0" aria-pressed="true"><span data-cn="立项前" data-us="Before launch">立项前</span></button>
+<button data-mode="1" aria-pressed="false"><span data-cn="上线后" data-us="After launch">上线后</span></button>
+<button data-mode="2" aria-pressed="false"><span data-cn="扩大投放" data-us="Scaling">扩大投放</span></button>
 </div>
-<div class="plotbox bevel">
-<div class="caption"><h3><span data-cn="累计现金余额" data-us="Cumulative cash">累计现金余额</span></h3><strong id="balance">+$2,181</strong><p id="status" aria-live="polite"><span data-cn="第 22 个月现金回本" data-us="Cash recovery in month 22">第 22 个月现金回本</span></p><a href="lab/zh/#S001" id="experiment"><span data-cn="查看实验假设" data-us="Inspect assumptions">查看实验假设</span></a></div>
-<figure><svg id="curve" viewBox="0 0 640 260" role="img" aria-label="24 months"></svg></figure>
+<div class="advice">
+<article>
+<h2><span data-cn="立项要准备多少钱？" data-us="How much cash do I need to launch?">立项要准备多少钱？</span></h2>
+<p><span data-cn="开发和投放先花钱，商店结算后才到账。手里的现金够不够撑到回本？" data-us="Development and advertising bills arrive before the store pays you. Can your budget cover that gap?">开发和投放先花钱，商店结算后才到账。手里的现金够不够撑到回本？</span></p>
+<ul><li><span data-cn="计入前期开发费和每月固定支出。" data-us="Include upfront costs and monthly overhead.">计入前期开发费和每月固定支出。</span></li>
+<li><span data-cn="找到现金余额最低的月份，算出资金缺口。" data-us="Find the month when cash runs lowest.">找到现金余额最低的月份，算出资金缺口。</span></li></ul>
+<a id="details" data-route="payback" data-tags="cash payback runway 现金 回款 资金 回本" href="payback/zh/"><span data-cn="测算现金流" data-us="Plan cash flow">测算现金流</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article>
+<article hidden>
+<h2><span data-cn="上线后，还值得继续投吗？" data-us="Is it worth investing more?">上线后，还值得继续投吗？</span></h2>
+<p><span data-cn="单月盈利时，前期投入可能还没收回。下一版要增加人手，这笔钱能赚回来吗？" data-us="A profitable month can still leave you short of cash. Compare the cost of another release with the profit it could add.">单月盈利时，前期投入可能还没收回。下一版要增加人手，这笔钱能赚回来吗？</span></p>
+<ul><li><span data-cn="保留相同的历史投入，比较维持和追加两套预算。" data-us="Keep past spending identical across both plans.">保留相同的历史投入，比较维持和追加两套预算。</span></li>
+<li><span data-cn="核对新增利润、额外资金需求和回本时间。" data-us="Compare extra profit with the additional cash required.">核对新增利润、额外资金需求和回本时间。</span></li></ul>
+<a data-route="model" data-tags="ROI dashboard full model 投资 测算台 追加 经营评估" href="?lang=zh"><span data-cn="对比投入方案" data-us="Compare budgets">对比投入方案</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article>
+<article hidden>
+<h2><span data-cn="加大投放，能出多高的价？" data-us="How high can I bid for installs?">加大投放，能出多高的价？</span></h2>
+<p><span data-cn="放大预算后，新增用户可能越来越贵。先定下希望收回投入的期限，再判断渠道报价能否接受。" data-us="A larger audience can cost more to reach. Set a deadline for recovering your spend before you raise your bid.">放大预算后，新增用户可能越来越贵。先定下希望收回投入的期限，再判断渠道报价能否接受。</span></p>
+<ul><li><span data-cn="按扣除平台抽成和退款后的实际收入计算。" data-us="Use your actual proceeds after fees and refunds.">按扣除平台抽成和退款后的实际收入计算。</span></li>
+<li><span data-cn="对照每次安装的成本上限，筛选投放渠道。" data-us="Compare channel quotes with the cost ceiling.">对照每次安装的成本上限，筛选投放渠道。</span></li></ul>
+<a data-route="cpi" href="cpi/zh/"><span data-cn="倒推投放上限" data-us="Find my bid limit">倒推投放上限</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></article>
 </div>
+<figure class="drawing">
+<svg viewBox="0 0 660 460" width="660" height="460" aria-hidden="true" fill="none">
+ <defs>
+ <pattern id="fine" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(32)"><path d="M0 0V7" stroke="var(--primary)" opacity=".34" stroke-width="1.7"/></pattern>
+ <pattern id="grid" patternUnits="userSpaceOnUse" width="36" height="36" x="0" y="10"><path d="M0 36V0H36" stroke="var(--rim)" stroke-width="1"/><path d="M0 3V0H3" stroke="var(--sub)" stroke-width="1.6"/></pattern>
+ <radialGradient id="fade"><stop offset=".52" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="vignette"><ellipse cx="330" cy="245" rx="400" ry="238" fill="url(#fade)"/></mask>
+ </defs>
+ <path fill="url(#grid)" mask="url(#vignette)" d="M0 0H660V460H0Z"/>
+ <g stroke="var(--primary)" stroke-width="1.25"><path opacity="0.619" d="M36 373.94 Q328 357.84 620 -2.63"/><path opacity="0.599" d="M36 374.05 Q328 355.98 620 7.29"/><path opacity="0.578" d="M36 374.16 Q328 354.13 620 17.21"/><path opacity="0.558" d="M36 374.27 Q328 352.27 620 27.13"/><path opacity="0.538" d="M36 374.38 Q328 350.41 620 37.05"/><path opacity="0.519" d="M36 374.50 Q328 348.56 620 46.97"/><path opacity="0.499" d="M36 374.61 Q328 346.70 620 56.89"/><path opacity="0.480" d="M36 374.72 Q328 344.85 620 66.81"/><path opacity="0.461" d="M36 374.83 Q328 342.99 620 76.73"/><path opacity="0.442" d="M36 374.94 Q328 341.14 620 86.65"/><path opacity="0.424" d="M36 375.06 Q328 339.28 620 96.57"/><path opacity="0.406" d="M36 375.17 Q328 337.43 620 106.49"/><path opacity="0.388" d="M36 375.28 Q328 335.57 620 116.41"/><path opacity="0.370" d="M36 375.39 Q328 333.72 620 126.33"/><path opacity="0.353" d="M36 375.51 Q328 331.86 620 136.25"/><path opacity="0.336" d="M36 375.62 Q328 330.01 620 146.17"/><path opacity="0.319" d="M36 375.73 Q328 328.15 620 156.09"/><path opacity="0.302" d="M36 375.84 Q328 326.30 620 166.01"/><path opacity="0.286" d="M36 375.95 Q328 324.44 620 175.92"/><path opacity="0.270" d="M36 376.07 Q328 322.59 620 185.84"/><path opacity="0.255" d="M36 376.18 Q328 320.73 620 195.76"/><path opacity="0.239" d="M36 376.29 Q328 318.88 620 205.68"/><path opacity="0.224" d="M36 376.40 Q328 317.02 620 215.60"/><path opacity="0.210" d="M36 376.51 Q328 315.17 620 225.52"/><path opacity="0.195" d="M36 376.63 Q328 313.31 620 235.44"/><path opacity="0.181" d="M36 376.74 Q328 311.46 620 245.36"/><path opacity="0.168" d="M36 376.85 Q328 309.60 620 255.28"/><path opacity="0.155" d="M36 376.96 Q328 307.75 620 265.20"/><path opacity="0.142" d="M36 377.07 Q328 305.89 620 275.12"/><path opacity="0.129" d="M36 377.19 Q328 304.04 620 285.04"/><path opacity="0.117" d="M36 377.30 Q328 302.18 620 294.96"/><path opacity="0.106" d="M36 377.41 Q328 300.33 620 304.88"/><path opacity="0.095" d="M36 377.52 Q328 298.47 620 314.80"/><path opacity="0.084" d="M36 377.64 Q328 296.62 620 324.72"/><path opacity="0.074" d="M36 377.75 Q328 294.76 620 334.64"/><path opacity="0.065" d="M36 377.86 Q328 292.91 620 344.56"/><path opacity="0.056" d="M36 377.97 Q328 291.05 620 354.48"/><path opacity="0.047" d="M36 378.08 Q328 289.20 620 364.40"/><path opacity="0.040" d="M36 378.20 Q328 287.34 620 374.32"/><path opacity="0.033" d="M36 378.31 Q328 285.49 620 384.24"/><path opacity="0.027" d="M36 378.42 Q328 283.63 620 394.16"/><path opacity="0.023" d="M36 378.53 Q328 281.78 620 404.08"/><path opacity="0.020" d="M36 378.64 Q328 279.92 620 414.00"/></g>
+ <path fill="url(#fine)" d="M36 373.82 Q234 364.24 432 190.00 L36 287.02Z"/>
+ <path d="M36 287.02 Q328 215.48 620 143.94" stroke="var(--ink)" stroke-width="2"/>
+ <path class="inkstroke" pathLength="1" d="M36 373.82 Q328 359.69 620 -12.55" stroke="var(--primary)" stroke-width="4"/>
+ <g stroke="var(--sub)" stroke-dasharray="3 4"><path d="M432 191V414M36 414H620"/></g>
+ <path d="M432 180V94H393M155 309V378H186" stroke="var(--primary)" stroke-width="1.2"/>
+ <circle cx="155" cy="309" r="3.5" fill="var(--primary)"/>
+ <path d="M36 410V418M432 408V420M620 410V418" stroke="var(--sub)"/>
+ <circle cx="432" cy="190" r="15" fill="var(--primary)" opacity=".12"/>
+ <circle cx="432" cy="190" r="8" fill="var(--primary)" stroke="var(--paper)" stroke-width="3"/>
+ </svg>
+<figcaption>
+<span class="returns"><span data-cn="累计回款" data-us="Cash received">累计回款</span></span><span class="spend"><span data-cn="累计支出" data-us="Cash paid">累计支出</span></span>
+<span class="crossing"><span data-cn="现金回本" data-us="Cash payback">现金回本</span></span><span class="gap"><span data-cn="资金缺口" data-us="Funding gap">资金缺口</span></span>
+</figcaption>
+</figure>
+<figure class="fork" hidden>
+<div class="budgets"><span><span data-cn="维持预算" data-us="Current budget">维持预算</span></span><span><span data-cn="追加预算" data-us="Higher budget">追加预算</span></span></div>
+<div class="pair"><span><span data-cn="累计利润" data-us="Profit">累计利润</span></span><span><span data-cn="资金峰值" data-us="Cash needed">资金峰值</span></span><span><span data-cn="回本时间" data-us="Payback">回本时间</span></span></div>
+<figcaption><span data-cn="对比投入回报" data-us="Compare the returns">对比投入回报</span></figcaption>
+</figure>
+<figure class="limit" hidden><div><span><span data-cn="订阅净回款" data-us="Net receipts">订阅净回款</span></span><span><span data-cn="安装量" data-us="Installs">安装量</span></span><span><span data-cn="经营成本" data-us="Costs">经营成本</span></span></div>
+<div><span data-cn="设定回本期限" data-us="Set a payback deadline">设定回本期限</span></div><figcaption><span data-cn="每次安装成本上限" data-us="Maximum CPI">每次安装成本上限</span></figcaption></figure>
 </section>
-<section class="frame directory" id="directory">
-<div class="pairing"><h2><span data-cn="回本、获客与定价工具" data-us="App economics tools">回本、获客与定价工具</span></h2><p><span data-cn="先用一个小工具回答具体问题，也可以在完整测算台比较多套投资方案。" data-us="Use a quick calculation for a single question or open the full model to compare investment scenarios.">先用一个小工具回答具体问题，也可以在完整测算台比较多套投资方案。</span></p></div>
-<div id="tools">
-<a href="?lang=zh" data-route="model"><strong><span data-cn="完整测算台" data-us="Full model">完整测算台</span></strong><span><span data-cn="比较经营预测、履约成本和资金需求。" data-us="Compare forecasts, service costs and funding needs.">比较经营预测、履约成本和资金需求。</span></span></a>
-<a href="payback/zh/" data-route="payback"><strong><span data-cn="现金回本" data-us="Payback">现金回本</span></strong><span><span data-cn="看清单月盈利和实际回款之间的时间差。" data-us="Separate monthly profit from cash in the bank.">看清单月盈利和实际回款之间的时间差。</span></span></a>
-<a href="cpi/zh/" data-route="cpi"><strong><span data-cn="获客成本" data-us="Acquisition">获客成本</span></strong><span><span data-cn="从回本期限倒推每次安装最多能花多少钱。" data-us="Set a cash deadline to find your maximum bid per install.">从回本期限倒推每次安装最多能花多少钱。</span></span></a>
-<a href="lab/zh/" data-route="lab"><strong><span data-cn="定价实验" data-us="Pricing lab">定价实验</span></strong><span><span data-cn="用 100 组方案对比价格、抽成和留存的影响。" data-us="Try 100 combinations of prices, fees and retention.">用 100 组方案对比价格、抽成和留存的影响。</span></span></a>
-<a href="study/zh/" data-route="study"><strong><span data-cn="回本研究" data-us="Payback study">回本研究</span></strong><span><span data-cn="按 10 种应用类型探索 1,000 组模拟情景。" data-us="Explore 1,000 simulated cases across ten app profiles.">按 10 种应用类型探索 1,000 组模拟情景。</span></span></a>
-<a href="tokens/?lang=zh" data-route="tokens"><strong><span data-cn="AI 成本" data-us="AI costs">AI 成本</span></strong><span><span data-cn="了解人均用量和充值包核销如何影响回收率。" data-us="Measure the impact of token usage and credit redemptions.">了解人均用量和充值包核销如何影响回收率。</span></span></a>
-<a href="app-monetization/"><strong><span data-cn="订阅漏斗" data-us="Subscription funnel">订阅漏斗</span></strong><span><span data-cn="从 1 万次安装推导试用和实际付费人数。" data-us="From 10,000 installs to paying subscribers (Chinese).">从 1 万次安装推导试用和实际付费人数。</span></span></a>
-<a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/TOOLS.md"><strong><span data-cn="开发者指南" data-us="Developer guide">开发者指南</span></strong><span><span data-cn="通过 JavaScript、CLI、MCP 或 Skill 复算。" data-us="Run simulations from JavaScript, CLI, MCP or a skill.">通过 JavaScript、CLI、MCP 或 Skill 复算。</span></span></a>
+<section id="tools" aria-labelledby="goal">
+<h2 id="goal"><span data-cn="哪些因素会影响回本？" data-us="Which part of your business needs a closer look?">哪些因素会影响回本？</span></h2>
+<a class="decision" data-route="cpi" data-tags="CPI acquisition RevenueCat CSV 投放 获客 买量 广告" href="cpi/zh/">
+<svg viewBox="0 0 72 48" aria-hidden="true"><path class="shade" d="M4 43V34H13V43ZM22 43V25H31V43ZM40 43V16H49V43Z"/><path d="M4 43V34H13V43M22 43V25H31V43M40 43V16H49V43M58 43V6H67V43"/><path class="rule" d="M1 6H71" stroke-dasharray="3 3"/></svg>
+<h3><span data-cn="每次安装最多能花多少钱？" data-us="What is a sustainable cost per install?">每次安装最多能花多少钱？</span></h3>
+<p><span data-cn="先定回本期限，再用付费转化率、续订率和实际到手的订阅收入，倒推广告出价上限。" data-us="Set a payback deadline. Work back from conversion, renewals and net proceeds to a maximum bid per install.">先定回本期限，再用付费转化率、续订率和实际到手的订阅收入，倒推广告出价上限。</span></p>
+<strong><span data-cn="计算获客上限" data-us="Find my CPI limit">计算获客上限</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></a>
+<a class="decision" data-route="lab" data-tags="pricing CVR 定价 价格 转化率" href="lab/zh/">
+<svg viewBox="0 0 72 48" aria-hidden="true"><path class="soft" d="M2 38Q34 34 69 5"/><path d="M2 5Q20 40 69 41"/><path class="rule" d="M28 30V46M2 30H28" stroke-dasharray="3 3"/><circle cx="28" cy="30" r="3"/></svg>
+<h3><span data-cn="涨价后，付费率最低要多少？" data-us="Can I afford to lose buyers at a higher price?">涨价后，付费率最低要多少？</span></h3>
+<p><span data-cn="比较不同月价下的回本门槛，看新价格能否弥补付费人数减少带来的损失。" data-us="Check how many installs must turn into paying customers at each price to recover your costs on time.">比较不同月价下的回本门槛，看新价格能否弥补付费人数减少带来的损失。</span></p>
+<strong><span data-cn="比较订阅定价" data-us="Compare prices">比较订阅定价</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></a>
+<a class="decision" data-route="tokens" data-tags="AI usage API tokens top-ups credits 用量 充值包 成本" href="tokens/?lang=zh">
+<svg viewBox="0 0 72 48" aria-hidden="true"><path class="shade" d="M3 28L35 42L68 28V34L35 48L3 34Z"/><path d="M3 15L35 1L68 15L35 29ZM3 23L35 37L68 23M3 31L35 45L68 31"/><path class="soft" d="M19 8L52 22M19 22L52 8"/></svg>
+<h3><span data-cn="AI 用量上涨，订阅还赚钱吗？" data-us="Will heavy AI use eat into my margin?">AI 用量上涨，订阅还赚钱吗？</span></h3>
+<p><span data-cn="把人均 Token 用量和充值包核销算进成本，看还能收回多少获客投入。" data-us="See how token use and credit redemptions change the cost per subscriber and the return on ad spend.">把人均 Token 用量和充值包核销算进成本，看还能收回多少获客投入。</span></p>
+<strong><span data-cn="分析 AI 成本" data-us="Check AI costs">分析 AI 成本</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></a>
+<a class="decision" data-route="study" data-tags="research study 留存 流失 研究" href="study/zh/">
+<svg viewBox="0 0 72 48" aria-hidden="true"><path class="rule" d="M2 4V44H70"/><path d="M3 7Q22 24 70 25"/><path class="soft" d="M3 7Q22 39 70 40"/></svg>
+<h3><span data-cn="续订率下降，回本会推迟多久？" data-us="How much does churn delay payback?">续订率下降，回本会推迟多久？</span></h3>
+<p><span data-cn="在同一月价下对比不同流失率，看看要达到怎样的付费率才能按期回本。" data-us="See how churn and paid conversion interact across different subscription businesses.">在同一月价下对比不同流失率，看看要达到怎样的付费率才能按期回本。</span></p>
+<strong><span data-cn="查看回本研究" data-us="Explore retention">查看回本研究</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></a>
+</section>
+<section class="frame work" id="workspace" aria-labelledby="ws-title">
+<div class="instructions">
+<h2 id="ws-title"><span data-cn="追加投放后，" data-us="How soon will a bigger ad budget pay off?">追加投放后，</span><br class="zh-break"><span data-cn="多久能回本？" data-us="">多久能回本？</span></h2>
+<p><span data-cn="先填入当前的投放、付费转化和续订数据，在「经营评估」里固定当前方案。再调整预算，对比同一周期内两套方案的结果。" data-us="Start with your current ad spend, conversion and renewals. Pin the plan in the decision report, then change the budget and compare both plans over the same period.">先填入当前的投放、付费转化和续订数据，在「经营评估」里固定当前方案。再调整预算，对比同一周期内两套方案的结果。</span></p>
+<p><span data-cn="重点看扣除后续服务成本的利润、资金峰值和回本时间。导出 Excel 月度明细，和团队一起评审。" data-us="Check profit after the cost of serving existing subscribers, peak funding and time to payback. Export the monthly breakdown to Excel for your team.">重点看扣除后续服务成本的利润、资金峰值和回本时间。导出 Excel 月度明细，和团队一起评审。</span></p>
+<a data-route="model" href="?lang=zh" class="textlink"><span data-cn="打开完整测算台" data-us="Open the full model">打开完整测算台</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</div>
+<a class="screen" data-route="model" href="?lang=zh"><img id="product" width="1980" height="1377" src="./workspace-zh.png" alt="完整测算台的参数设置、经营评估与月度趋势" loading="lazy"></a>
+</section>
+<section class="local" id="offline"><div class="frame">
+<div><h2><span data-cn="用自己的数据，在本机测算" data-us="Keep your financial data on your device">用自己的数据，在本机测算</span></h2>
+<p><span data-cn="无需注册，计算在浏览器里完成。下载单个 HTML 文件，断网也能使用完整测算台。" data-us="No account needed. Run the model in your browser or download a single HTML file for offline use.">无需注册，计算在浏览器里完成。下载单个 HTML 文件，断网也能使用完整测算台。</span></p></div>
+<a class="key" href="https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg><span data-cn="下载离线版" data-us="Download offline model">下载离线版</span></a>
 </div></section>
 </main>
-<footer class="frame tail"><div><h2><span data-cn="离线也能测算。" data-us="Take the model offline.">离线也能测算。</span></h2><p><span data-cn="下载一个 HTML 文件，用浏览器打开。测算参数保留在本机。" data-us="Open a single HTML file in your browser. Your assumptions stay on your device.">下载一个 HTML 文件，用浏览器打开。测算参数保留在本机。</span></p></div><div class="endactions"><a class="key" href="https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html"><span data-cn="下载离线版" data-us="Download HTML">下载离线版</span></a><a href="https://github.com/Dot1226/iap-break-even/blob/main/LICENSE"><span data-cn="MIT 许可证" data-us="MIT license">MIT 许可证</span></a></div></footer>
-<dialog id="find" class="bevel"><form method="dialog"><input id="query" type="search" autocomplete="off" aria-label="Search"><button type="button" class="square" aria-label="Close">×</button></form><nav id="matches"></nav><p hidden role="status" id="empty"><span data-cn="没有匹配的工具" data-us="No tools found">没有匹配的工具</span></p></dialog>
-<dialog id="film" aria-labelledby="film-title" class="bevel"><form method="dialog"><strong id="film-title"><span data-cn="模型演示" data-us="Model walkthrough">模型演示</span></strong><button class="square" aria-label="Close">×</button></form><video poster="./cover.png" playsinline controls preload="none" muted></video></dialog>
+<footer class="frame foot" id="resources">
+<div><a class="signature" href="./"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40" fill="none" aria-hidden="true"><path fill="#075dd6" d="M1 16h5v8H1zm0 11h5v8H1zm9-18h5v8h-5zm0 11h5v8h-5zm9-18h5v8h-5zm0 11h5v8h-5z"/><path fill="#075dd6" d="M10 31h5v4h-5zm9-7h5v11h-5z" opacity=".35"/></svg> IAP Break-Even</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/LICENSE"><span data-cn="MIT 开源许可" data-us="MIT license">MIT 开源许可</span></a></div>
+<div><h2><span data-cn="商业化分析" data-us="App economics">商业化分析</span></h2>
+<a data-route="study" href="study/zh/"><span data-cn="回本研究" data-us="Payback research">回本研究</span></a><a href="app-monetization/" data-tags="trial conversion funnel"><span data-cn="订阅转化漏斗" data-us="Subscription funnel (Chinese)">订阅转化漏斗</span></a>
+</div>
+<div><h2><span data-cn="使用与集成" data-us="Using the model">使用与集成</span></h2>
+<a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/ACQUISITION.md#import-revenuecat-transactions-locally" data-tags="csv"><span data-cn="导入 RevenueCat 数据" data-us="Import RevenueCat CSV">导入 RevenueCat 数据</span></a>
+<a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/TOOLS.md" data-tags="MCP JavaScript CLI skill"><span data-cn="开发者指南" data-us="Developer guide">开发者指南</span></a></div>
+<div><h2><span data-cn="开源项目" data-us="Project">开源项目</span></h2><a href="https://github.com/Dot1226/iap-break-even">GitHub</a><a href="https://github.com/Dot1226/iap-break-even/issues"><span data-cn="反馈问题" data-us="Report an issue">反馈问题</span></a></div>
+</footer>
+<dialog id="find"><form method="dialog"><input id="query" type="search" autocomplete="off" aria-label="Search"><button type="button" class="square" aria-label="Close">×</button></form><nav id="matches"></nav><p hidden role="status" id="empty"><span data-cn="没有匹配的工具" data-us="No tools found">没有匹配的工具</span></p></dialog>
+<dialog id="film" aria-labelledby="film-title"><form method="dialog"><strong id="film-title"><span data-cn="模型演示" data-us="Model walkthrough">模型演示</span></strong><button class="square" aria-label="Close">×</button></form><video poster="./cover.png" playsinline controls preload="none" muted></video></dialog>
 </div><script>
 (()=>{
-// Each subscription stream converges on a separate modeled result.
-function flowField(canvas, compact = false) {
-  const ctx = canvas.getContext('2d'),
-    reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const style = getComputedStyle(document.documentElement);
-  const palette = [1, 2, 3, 4].map((n) => style.getPropertyValue('--color-glyph-' + n).trim());
-  palette.push(style.getPropertyValue('--color-accent').trim());
-  let w,
-    h,
-    px = -2000,
-    py = -2000,
-    last = 0,
-    raf = 0,
-    paused = false,
-    onScreen = false;
-  function paint(time) {
-    const small = w < 760,
-      axis = Math.round((w * (small ? 0.25 : 0.604)) / 8) * 8;
-    const gap = compact ? 32 : small ? 44 : Math.min(80, Math.floor(h / 64) * 8);
-    const lanes = compact ? 3 : 5,
-      start = (h - (lanes - 1) * gap) / 2,
-      t = time / 1250;
-    ctx.clearRect(0, 0, w, h);
-    ctx.font = '13px "JetBrains Mono",monospace';
-    ctx.textBaseline = 'middle';
-    for (let x = 0; x < (compact ? w : axis); x += 8) {
-      const d = (x - axis) / axis;
-      const lens = Math.exp(-(((x - px) / 95) ** 2));
-      for (let row = 0; row < lanes; row++) {
-        const r = row - (lanes - 1) / 2,
-          theta = x / 157 + r * 1.6 - t * 0.65;
-        const y0 = start + row * gap;
-        const offset = compact
-          ? Math.sin(theta) * 16
-          : r * Math.sin(Math.min(1, -d) * 1.8) * h * 0.075 + Math.sin(theta) * 28;
-        const center = y0 + offset * Math.min(1, Math.abs(d) * 2.8);
-        const spread = (compact ? 13 : 15) + (1 + Math.sin(theta * 1.7)) * Math.abs(d) * 19;
-        const band = 0.38 + 0.62 * Math.pow(Math.cos(x / 131 - r * 1.2 - t), 2);
-        for (let j = -5; j <= 5; j++) {
-          const y = Math.round(center / 16) * 16 + j * 16;
-          if (y < 0 || y > h) continue;
-          const flow = Math.exp(-(((y - center) / spread) ** 2));
-          const amp =
-            flow *
-            (band * (0.77 + 0.23 * Math.cos(x * 0.033 + y * 0.2 - t * 1.6)) +
-              lens * Math.exp(-(((y - py) / 95) ** 2)) * 0.56);
-          if (amp < 0.06) continue;
-          ctx.fillStyle = palette[Math.min(4, Math.floor(amp * 5))];
-          ctx.fillText('  ..:-=+*#%@'[Math.min(11, 2 + Math.floor(amp * 11))], x, y);
-        }
-      }
-    }
-    if (compact) return;
-    ctx.fillStyle = palette[3];
-    ctx.fillRect(axis + 0.5, start - gap * 0.38, 1, (lanes - 0.24) * gap);
-    for (let row = 0; row < lanes; row++) {
-      const y = start + row * gap;
-      ctx.fillStyle = palette[4];
-      ctx.fillRect(axis - 3, y - 1, 7, 2);
-      for (let x = axis + 8; x < w; x += 8) {
-        const z = (x - axis + row * 32 - time * 0.04 + 20000) % 192;
-        ctx.fillStyle = palette[z < 24 ? 2 : z < 80 ? 1 : 0];
-        ctx.fillText(z < 20 ? '━' : z < 40 ? '─' : '┊', x, y);
-      }
-    }
-  }
-  const frame = (time) => {
-    if (time - last >= 33) {
-      paint(time);
-      last = time;
-    }
-    raf = requestAnimationFrame(frame);
-  };
-  const sync = () => {
-    cancelAnimationFrame(raf);
-    if (reduce.matches || paused || !onScreen || document.hidden) paint(last);
-    else raf = requestAnimationFrame(frame);
-  };
-  const size = () => {
-    const dpr = Math.min(devicePixelRatio, 2);
-    w = canvas.clientWidth;
-    h = canvas.clientHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paint(last);
-  };
-  new ResizeObserver(size).observe(canvas);
-  new IntersectionObserver(([e]) => {
-    onScreen = e.isIntersecting;
-    sync();
-  }).observe(canvas);
-  const box = canvas.parentElement;
-  box.addEventListener('pointermove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    px = e.clientX - rect.left;
-    py = e.clientY - rect.top;
-  });
-  box.addEventListener('pointerleave', () => {
-    px = -2000;
-  });
-  reduce.addEventListener('change', sync);
-  document.addEventListener('visibilitychange', sync);
-  size();
-  document.fonts.ready.then(() => paint(last));
-  return (stop) => {
-    paused = stop;
-    sync();
-  };
-}
-
-function project([installs, cpi, conversion, price, churn, fees, service, overhead, upfront, lag]) {
-  const rows = [];
-  let active = 0, profit = -upfront, cash = -upfront, funding = upfront;
-  for (let month = 1; month <= 24; month++) {
-    active = active * (1 - churn / 100) + installs * conversion / 100;
-    const earned = active * price * (1 - fees / 100);
-    const received = lag === 0 ? earned : (rows[month - 1 - lag]?.earned ?? 0);
-    const cost = installs * cpi + overhead + active * service;
-    const net = earned - cost;
-    profit += net;
-    cash += received - cost;
-    funding = Math.max(funding, -cash);
-    rows.push({ month, active, earned, received, cost, net, profit, cash });
-  }
-  // Treat sub-cent rounding noise as zero. Require recovery to hold through month 24.
-  const milestones = ['net', 'profit', 'cash'].map(key =>
-    rows.find((_, i) => rows.slice(i).every(row => row[key] >= -1e-8))?.month ?? null
-  );
-  return { rows, funding, milestones };
-}
 const root = document.getElementById('front');
 if (!root) return;
 if (!document.documentElement.classList.contains('is-home') && document.getElementById('root')) {
@@ -1499,54 +1840,17 @@ try {
   if (lang) en = lang === 'en';
 } catch {}
 const pick = (zh, us) => (en ? us : zh);
-const bid = el('bid'),
-  money = (n) => '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
-const render = () => {
-  const valid = bid.value !== '' && bid.validity.valid;
-  const args = [500, valid ? bid.valueAsNumber : 2, 6, 9.99, 10, 15, 1, 200, 2000, 1];
-  const { milestones, rows, funding } = project(args),
-    cash = rows[23].cash;
-  const results = [
-    ...milestones.map((m) => (m ? pick('第 ' + m + ' 个月', 'Month ' + m) : pick('未达到', '> 24 mo'))),
-    money(funding),
-    (cash < 0 ? '−' : '+') + money(cash),
-  ];
-  root.querySelectorAll('.readout dd').forEach((dd, i) => (dd.textContent = valid ? results[i] : '—'));
-  if (valid) el('details').href = './payback/' + pick('zh/', '') + '#v1=' + args.join(',');
-  else el('details').removeAttribute('href');
-  bid.setAttribute('aria-invalid', String(!valid));
-  el('details').setAttribute('aria-disabled', String(!valid));
-};
-el('details').onclick = (e) => {
-  if (!bid.reportValidity() || !bid.value) e.preventDefault();
-};
-bid.required = true;
-bid.oninput = render;
-for (const k of ['minus', 'plus'])
-  el(k).onclick = () => {
-    const cents = Math.round((bid.valueAsNumber || 0) * 100) + (k === 'minus' ? -10 : 10);
-    bid.value = (Math.min(99900, Math.max(0, cents)) / 100).toFixed(2);
-    render();
-  };
-const pause = flowField(el('stream'));
-el('still').onclick = () => {
-  const stop = el('still').getAttribute('aria-pressed') !== 'true';
-  el('still').setAttribute('aria-pressed', String(stop));
-  el('still')
-    .querySelector('path')
-    .setAttribute('d', stop ? 'M3 1L15 8 3 15Z' : 'M4 2h3v12H4zm5 0h3v12H9z');
-  pause(stop);
-  labels();
-};
 function labels() {
-  const stop = el('still').getAttribute('aria-pressed') === 'true';
-  el('still').ariaLabel = stop ? pick('继续动画', 'Resume animation') : pick('暂停动画', 'Pause animation');
-  el('minus').ariaLabel = pick('减少 0.10 美元', 'Decrease CPI by ten cents');
-  el('plus').ariaLabel = pick('增加 0.10 美元', 'Increase CPI by ten cents');
-  el('jump').ariaLabel = pick('查找工具', 'Jump to a tool');
+  el('jump').ariaLabel = el('jump').title = pick('查找工具', 'Find a tool');
+  el('jump').querySelector('kbd').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+  el('guide').href = 'https://github.com/Dot1226/iap-break-even#user-content-' + pick('zh', 'en');
   if (el('find')) {
-    el('find').ariaLabel = el('query').ariaLabel = pick('搜索工具', 'Search tools');
-    root.querySelector('.trials').ariaLabel = pick('订阅月价与付费转化率', 'Monthly price and conversion');
+    el('decisions').ariaLabel = pick('投入决策', 'Investment decisions');
+    root.querySelector('.choices').ariaLabel = pick('项目阶段', 'Project stage');
+    el('find').ariaLabel =
+      el('query').ariaLabel =
+      el('query').placeholder =
+        pick('搜索工具或需求', 'Search by tool or task');
     root.querySelectorAll('dialog button').forEach((b) => (b.ariaLabel = pick('关闭', 'Close')));
   }
 }
@@ -1567,8 +1871,14 @@ function localize() {
           ? './tokens/?lang=' + pick('zh', 'en')
           : './' + slug + '/' + pick('zh/', '');
   }
+  if (el('product')) {
+    el('product').src = './workspace-' + pick('zh', 'en') + '.png';
+    el('product').alt = pick(
+      '完整测算台的参数设置、经营评估与月度趋势',
+      'Full model with inputs, decision report and monthly trends',
+    );
+  }
   labels();
-  render();
 }
 el('locale').onclick = () => {
   en = !en;
@@ -1583,12 +1893,27 @@ const menu = el('find'),
   query = el('query'),
   film = el('film'),
   movie = film.querySelector('video');
-let plan = 0;
+
 const matches = () => {
-  const choices = Array.from(el('tools').querySelectorAll('a')).filter((a) =>
-    a.textContent.toLowerCase().includes(query.value.toLowerCase().trim()),
+  const choices = Array.from(root.querySelectorAll('a[data-tags]')).filter((a) =>
+    (
+      a.dataset.tags +
+      ' ' +
+      a.textContent +
+      ' ' +
+      Array.from(a.querySelectorAll('[data-us]'), (node) => node.dataset.us + ' ' + node.dataset.cn).join(' ')
+    )
+      .toLowerCase()
+      .includes(query.value.toLowerCase().trim()),
   );
-  el('matches').replaceChildren(...choices.map((a) => a.cloneNode(true)));
+  el('matches').replaceChildren(
+    ...choices.map((a) => {
+      const link = document.createElement('a');
+      link.href = a.href;
+      link.textContent = (a.querySelector('h3') || a).textContent;
+      return link;
+    }),
+  );
   el('empty').hidden = !!choices.length;
 };
 query.oninput = matches;
@@ -1617,6 +1942,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 el('watch').onclick = () => {
+  movie.poster = './workspace-' + pick('zh', 'en') + '.png';
   movie.src = './overview-' + pick('zh', 'en') + '.mp4';
   film.showModal();
   movie.play().catch(() => {});
@@ -1624,61 +1950,21 @@ el('watch').onclick = () => {
 film.onclose = () => movie.pause();
 for (const dlg of [film, menu])
   dlg.onclick = (e) => {
-    if (e.target === dlg && !dlg.matches(':hover')) dlg.close();
+    if (e.target !== dlg) return;
+    const box = dlg.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)
+      dlg.close();
   };
-function compare() {
-  const [rate, price, id] = [
-    [6, 9.99, 'S001'],
-    [5, 12.99, 'S002'],
-    [4, 12.99, 'S004'],
-  ][plan];
-  const { rows, milestones } = project([500, 2, rate, price, 10, 15, 1, 200, 2000, 1]);
-  const cash = rows[23].cash,
-    m = milestones[2];
-  el('balance').textContent = (cash < 0 ? '−' : '+') + money(cash);
-  el('status').textContent = m
-    ? pick('第 ' + m + ' 个月现金回本', 'Cash recovery in month ' + m)
-    : pick('24 个月内现金未回本', 'Cash still negative in month 24');
-  el('experiment').href = './lab/' + pick('zh/', '') + '#' + id;
-  const x = (i) => 90 + i * 22,
-    y = (n) => 115 - n / 80;
-  const levels = [8000, 0, -8000]
-    .map(
-      (v) =>
-        '<path d="M90 ' +
-        y(v) +
-        'H624" stroke="currentColor" opacity=".32" stroke-dasharray="4 5"/><text x="74" text-anchor="end" y="' +
-        (y(v) + 6) +
-        '">' +
-        (v === 0 ? '$0' : v > 0 ? '$8k' : '−$8k') +
-        '</text>',
-    )
-    .join('');
-  el('curve').innerHTML =
-    levels +
-    '<polyline stroke="currentColor" stroke-width="4" stroke-linejoin="round" fill="none" points="' +
-    [-2000, ...rows.map((r) => r.cash)].map((n, i) => x(i) + ',' + y(n)).join(' ') +
-    '"/><circle cx="618" cy="' +
-    y(cash) +
-    '" r="7" fill="currentColor"/>' +
-    [0, 6, 12, 18, 24]
-      .map((i) => '<text text-anchor="middle" x="' + x(i) + '" y="252">M' + i + '</text>')
-      .join('');
-  el('curve').ariaLabel = el('status').textContent + ', ' + el('balance').textContent;
-  root
-    .querySelectorAll('[data-plan]')
-    .forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.plan === plan)));
-  query.placeholder = pick('搜索工具', 'Search tools');
-}
-root.querySelectorAll('[data-plan]').forEach(
-  (b) =>
-    (b.onclick = () => {
-      plan = +b.dataset.plan;
-      compare();
-    }),
-);
-el('locale').addEventListener('click', compare);
-compare();
+const choices = root.querySelectorAll('[data-mode]');
+for (const option of choices)
+  option.onclick = () => {
+    choices.forEach((b, i) => {
+      const selected = b === option;
+      b.setAttribute('aria-pressed', String(selected));
+      root.querySelectorAll('.advice article')[i].hidden = !selected;
+      root.querySelectorAll('.desk figure')[i].hidden = !selected;
+    });
+  };
 
 })();
 </script>
