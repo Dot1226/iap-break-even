@@ -2,10 +2,10 @@
 
 <img src="docs/assets/cover.svg" width="100%" alt="IAP Break-Even · 订阅应用的三条投资回收曲线">
 
-<h1>IAP 商业模型与 App 商业化分析</h1>
+<h1>开源 IAP 商业模型</h1>
 
-**IAP Break-Even** 是一套开源的应用内购买（IAP）商业模型。<br>
-用订阅定价、付费转化和续订数据，评估 App 是否值得立项、何时追加投入、多久能回本。
+**评估 App 商业化潜力、资金缺口与回本周期。**<br>
+从订阅定价、付费转化和续订成本，判断何时立项、追加投入或调整方案。
 
 Open-source financial model for subscription apps, in-app purchases and AI token costs.
 
@@ -13,11 +13,9 @@ Open-source financial model for subscription apps, in-app purchases and AI token
 
 **[试算&nbsp;Demo](https://dot1226.github.io/iap-break-even/)** · [下载&nbsp;HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) | [中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
 
-[**获客成本上限**](https://dot1226.github.io/iap-break-even/cpi/zh/)　·　[**CPI calculator**](https://dot1226.github.io/iap-break-even/cpi/)　·　[▶ 中文演示](https://dot1226.github.io/iap-break-even/overview-zh.mp4)　·　[▶ Watch 20s](https://dot1226.github.io/iap-break-even/overview-en.mp4)
+[▶&nbsp;中文演示](https://dot1226.github.io/iap-break-even/overview-zh.mp4)　·　[▶&nbsp;Watch&nbsp;20s](https://dot1226.github.io/iap-break-even/overview-en.mp4)
 
-[1,000 组模拟 · Research](docs/STUDY.md)　·　[定价实验 · Pricing](docs/EXPERIMENTS.md)　·　[AI 成本 · Credits](docs/AI-CREDITS.md)　·　[Skill · CLI · MCP](docs/TOOLS.md)　·　[JS · Actions](docs/ACQUISITION.md#javascript)
-
-<sub>示例 · 第 8 个月单月盈利，第 22 个月现金回本。　In this simulation, cash recovery trails monthly break-even by 14 months.</sub>
+<sub>模拟示例　·　第 8 个月盈利，第 22 个月现金回本。<br>Sample scenario　·　Profit in M8, cash recovery in M22.</sub>
 
 </div>
 
@@ -33,6 +31,8 @@ Open-source financial model for subscription apps, in-app purchases and AI token
   <a href="#user-content-en-code">Code</a> ·
   <a href="#user-content-en-help">Help</a> · <a href="#user-content-zh">中文</a>
 </p>
+
+[**CPI calculator**](https://dot1226.github.io/iap-break-even/cpi/) · [1,000 cases](docs/STUDY.md) · [AI costs](docs/AI-CREDITS.md) · [JS & Actions](docs/ACQUISITION.md#javascript)
 
 **[Install the agent skill](docs/TOOLS.md#agent-skill)** · Node 24 · Local calculations
 
@@ -272,7 +272,7 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
   <a href="#user-content-zh-help">帮助</a> · <a href="#user-content-en">English</a>
 </p>
 
-## 如何用 IAP 商业模型评估一款 App
+## 如何判断 App 是否值得投入
 
 做 App 商业化决策时，团队往往同时关心两个问题。每次安装能带来多少净收入？把研发、投放和后续服务都算进去，项目什么时候能收回投入？
 
@@ -339,6 +339,8 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
 </details>
 
 <h2 id="zh-start">快速上手</h2>
+
+**按任务选择**　[获客试算](https://dot1226.github.io/iap-break-even/cpi/zh/) · [现金回本](https://dot1226.github.io/iap-break-even/payback/zh/) · [1,000 组模拟](docs/STUDY.md) · [AI 成本](docs/AI-CREDITS.md) · [JS 与 Actions](docs/ACQUISITION.md#javascript)
 
 **方案评估**　在「经营评估」固定最多三组快照，和当前方案对比。报告含当前参数，适合内部评审。PNG 省略项目名，仍含经营结果。分享链接只带公开模板及勾选的字段，其余设置恢复为模板默认值。快算页分享会单独确认全部十项输入。
 
