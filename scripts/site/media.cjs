@@ -23,17 +23,9 @@ async function main() {
   renderCover();
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
+    await require('./home/capture.cjs').captureHome(browser, root);
     const p = await browser.newPage({ viewport: { width: 1440, height: 1020 }, deviceScaleFactor: 1.5 });
-    await p.goto(local(''));
-    await p.evaluate(() => localStorage.setItem('iap-language', 'en'));
-    await p.reload();
     await p.emulateMedia({ reducedMotion: 'reduce' });
-    await p.evaluate(() => document.fonts.ready);
-    await p.waitForTimeout(420);
-    await p.screenshot({ path: 'docs/assets/home.png' });
-    await p.setViewportSize({ width: 1440, height: 810 });
-    await p.locator('.current').screenshot({ path: join(root, 'cover.png') });
-    await p.setViewportSize({ width: 1440, height: 1020 });
     await p.goto(local('') + '?lang=en');
     await p.waitForTimeout(1500);
     await p.screenshot({ path: 'docs/assets/dashboard.png' });

@@ -32,7 +32,7 @@ Open-source financial model for subscription apps, in-app purchases and AI token
   <a href="#user-content-en-help">Help</a> · <a href="#user-content-zh">中文</a>
 </p>
 
-[![Adjust cost per install to explore payback](docs/assets/home.png)](https://dot1226.github.io/iap-break-even/)
+[![From app development costs and subscriptions to cash payback](docs/assets/home.png)](https://dot1226.github.io/iap-break-even/)
 
 [**CPI calculator**](https://dot1226.github.io/iap-break-even/cpi/) · [1,000 cases](docs/STUDY.md) · [AI costs](docs/AI-CREDITS.md) · [JS & Actions](docs/ACQUISITION.md#javascript)
 

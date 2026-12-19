@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { mark, tokens, fontLicenses } from '../theme.mjs';
-import { project } from '../../payback/model.mjs';
+import { drawing } from './drawing.mjs';
 const read = (n) => readFileSync(new URL(n, import.meta.url), 'utf8');
 export function home(site, preview = false) {
   const shell = read('../../../index.html')
@@ -11,6 +11,11 @@ export function home(site, preview = false) {
   const panels = read('hero.html') + (preview === 'hero' ? '' : read('explore.html'));
   const body = panels
     .replaceAll('@@mark@@', mark)
+    .replace('@@drawing@@', drawing())
+    .replaceAll(
+      '@@go@@',
+      '<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>',
+    )
     .replace(
       /\[\[(.*?)\|(.*?)\]\]/g,
       (_, en, cn) => '<span data-cn="' + cn + '" data-us="' + en + '">' + cn + '</span>',
@@ -20,10 +25,6 @@ export function home(site, preview = false) {
     body +
     (preview === 'hero' ? '</main>' : '') +
     '</div><script>\n(()=>{\n' +
-    read('../field.js') +
-    '\n' +
-    project +
-    '\n' +
     read('live.js') +
     '\n})();\n</script>';
   const app = preview ? '' : readFileSync('dist/IAP.html', 'utf8');
@@ -32,6 +33,7 @@ export function home(site, preview = false) {
       shell +
       '<style>' +
       tokens +
+      '</style><style>' +
       read('style.css') +
       '</style></head><body style="margin:0">' +
       bodyMarkup +
