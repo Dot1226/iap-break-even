@@ -1,0 +1,1405 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App CPI Calculator · Subscription payback | IAP Break-Even</title><meta name="description" content="Calculate the maximum cost per install for a subscription app. Set a cash payback deadline or import monthly RevenueCat transactions locally.">
+<link rel="canonical" href="https://dot1226.github.io/iap-break-even/cpi/">
+<link rel="alternate" hreflang="en" href="https://dot1226.github.io/iap-break-even/cpi/"><link rel="alternate" hreflang="zh-Hans" href="https://dot1226.github.io/iap-break-even/cpi/zh/">
+<meta property="og:title" content="App CPI Calculator · Subscription payback"><meta property="og:description" content="Calculate the maximum cost per install for a subscription app. Set a cash payback deadline or import monthly RevenueCat transactions locally.">
+<meta property="og:image" content="https://dot1226.github.io/iap-break-even/cpi/card.png"><meta name="twitter:card" content="summary_large_image">
+<style>* {
+  box-sizing: border-box;
+}
+.cpi .pair {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 1fr 1.05fr;
+  margin-bottom: 22px;
+  align-items: start;
+}
+.cpi :is(.line, footer, .files) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cpi :is(form, .panel) {
+  padding: 28px 30px;
+  min-width: 0;
+}
+.cpi .panel {
+  background: var(--mast);
+  border-radius: var(--radius);
+  color: white;
+}
+.cpi .panel p {
+  color: #c6dae3;
+  font-size: 14px;
+  line-height: 1.52;
+  margin: 10px 0;
+}
+.cpi .chip {
+  color: var(--gold);
+  font: 600 13px var(--mono);
+  letter-spacing: 0.08em;
+}
+.cpi :is(button, .file) {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  font: 600 14px var(--display);
+  color: var(--primary);
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: white;
+  min-height: 40px;
+}
+.cpi form button:hover {
+  background: var(--selected);
+}
+.cpi #big {
+  display: block;
+  font-size: clamp(36px, 6vw, 74px);
+  color: var(--mint);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+}
+.cpi #plot {
+  border-block: 1px solid #355262;
+  padding: 12px 0;
+  margin: 18px 0;
+}
+.cpi #plot button {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) minmax(74px, auto);
+  gap: 12px;
+  align-items: center;
+  background: none;
+  color: white;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  text-align: left;
+  font-weight: 500;
+  font-size: 15px;
+}
+.cpi #plot b {
+  text-align: right;
+}
+.cpi #plot i {
+  height: 7px;
+  background: #2e4858;
+  border-radius: 4px;
+}
+.cpi #plot i span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #81aaba;
+}
+.cpi #plot button:hover,
+.cpi #plot [aria-pressed='true'] {
+  background: #224252;
+}
+.cpi #plot [aria-pressed='true'] {
+  color: var(--mint);
+  font-weight: 700;
+  box-shadow: inset 3px 0 var(--gold);
+}
+.cpi #plot [aria-pressed='true'] i span {
+  background: var(--mint);
+}
+.cpi #copy {
+  margin-top: 5px;
+  color: #d4eff3;
+  background: none;
+  border: 1px solid #547586;
+}
+.cpi #copy:hover {
+  background: #224252;
+}
+.cpi .panel :focus-visible {
+  outline-color: var(--gold);
+}
+.cpi #fallback {
+  width: 100%;
+  min-height: 90px;
+}
+.cpi form {
+  border-radius: var(--radius);
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.cpi .line b {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.cpi .fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 18px;
+  margin: 14px 0 18px;
+}
+.cpi label {
+  font-size: 14px;
+}
+.cpi :is(input[type='number'], select) {
+  display: block;
+  font: 550 16px var(--display);
+  font-variant-numeric: tabular-nums;
+  padding: 9px 12px;
+  width: 100%;
+  margin-top: 5px;
+}
+.cpi :is(form, details) p,
+.cpi #status {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
+.cpi details {
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  font-size: 14px;
+}
+.cpi summary {
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1.5;
+  font-weight: 600;
+  padding: 4px 0;
+}
+.cpi #csv {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.cpi .files {
+  margin: 14px 0;
+  justify-content: flex-start;
+}
+.cpi .files:focus-within .file {
+  outline: 2px solid var(--primary);
+}
+.cpi .file,
+.cpi #apply {
+  background: var(--primary);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+}
+.cpi #apply[hidden] {
+  display: none;
+}
+.cpi #status:not(:empty) {
+  background: #ecf4f6;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.cpi footer {
+  font-size: 14px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 820px) {
+  .cpi .pair {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .cpi :is(form, .panel) {
+    padding: 20px;
+  }
+  .cpi .fields {
+    gap: 12px;
+  }
+  .cpi label {
+    font-size: 13px;
+  }
+  .cpi #plot button {
+    grid-template-columns: 53px 1fr auto;
+    padding-inline: 10px;
+  }
+}
+
+.cpi .clip {
+  display: flex;
+  align-items: center;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.cpi #watch {
+  color: var(--mint);
+  font-size: 14px;
+  font-weight: 600;
+}
+.cpi #watch:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cpi #cliff {
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.cpi #big.long {
+  font-size: clamp(24px, 5vw, 45px);
+}
+.cpi #plot button {
+  white-space: nowrap;
+}
+.cpi #copy[hidden] {
+  display: none;
+}
+</style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iOSIgZmlsbD0iIzEyMmYzZCIvPjxwYXRoIGQ9Ik00IDE4SDMyIiBzdHJva2U9IiNiYWQxZGIiIHN0cm9rZS1kYXNoYXJyYXk9IjIgMiIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTUgMjFDMTEgMzAgMTcgMjYgMjEgMThTMjcgMTAgMzEgNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzRlMWNlIiBzdHJva2Utd2lkdGg9IjIuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMjEiIGN5PSIxOCIgcj0iMy42IiBmaWxsPSIjZjNkOGEwIiBzdHJva2U9IiMwYzE5MjgiLz48L3N2Zz4K"><style>/* Palette from docs/assets/cover.svg. Light surfaces use darker semantic inks. */
+:root {
+  --night: #0c1928;
+  --deep: #122f3d;
+  --mint: #74e1ce;
+  --gold: #f3d8a0;
+  --fog: #bad1db;
+  --paper: #f3f6f8;
+  --ink: #10283a;
+  --sub: #476073;
+  --line: #d8e2e8;
+  --primary: #00685f;
+  --selected: #dbf4ee;
+  --surface: #fff;
+  --warning: #935319;
+  --radius: 14px;
+  --shadow: 0 3px 10px #0c192805, 0 1px 2px #0c192806;
+  --display:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --mast: linear-gradient(112deg, var(--night), var(--deep));
+}
+:focus-visible {
+  outline: 3px solid #128782;
+  outline-offset: 3px;
+}
+:where(input, textarea, button, select) {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, a, input, select, summary) {
+    transition:
+      color 0.14s,
+      background-color 0.14s,
+      border-color 0.14s,
+      box-shadow 0.14s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+html {
+  background: var(--paper);
+  color-scheme: light;
+}
+body:not(.widget) {
+  width: 100%;
+  margin: auto;
+  padding: 0 max(4vw, calc((100% - 1140px) / 2)) 40px;
+  max-width: none;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 var(--display);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+body main,
+body footer {
+  width: 100%;
+  margin: auto;
+  padding-inline: 0;
+}
+body p,
+body small,
+body th {
+  color: var(--sub);
+}
+body a,
+body summary {
+  color: var(--primary);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+body h2 {
+  font-size: clamp(20px, 2vw, 24px);
+  letter-spacing: -0.025em;
+  line-height: 1.34;
+  color: var(--ink);
+}
+body h1,
+body h2 {
+  text-wrap: balance;
+}
+body :is(input[type='number'], select, textarea) {
+  border: 1px solid #bdcdd6;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  min-height: 42px;
+  min-width: 0;
+}
+body :is(input, select, textarea):hover {
+  border-color: var(--primary);
+}
+body input:invalid {
+  border-color: #af362f;
+  background: #fff5f3;
+}
+body :is(select, summary, button) {
+  cursor: pointer;
+}
+body button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+body label {
+  color: #304b5e;
+  font-weight: 550;
+}
+body :is(.scroll, .plot, #inputs, .box, section:not(#results), .panel) {
+  min-width: 0;
+}
+body :is(.plot, #inputs, .box, .report-surface),
+body.lab section,
+body.report section,
+body.tokens section.panel {
+  border-radius: var(--radius);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+header.mast {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 76px;
+  margin: 0;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 0;
+  flex-wrap: wrap;
+}
+.mast .wordmark {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font: 700 20px var(--display);
+  letter-spacing: -0.65px;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.mast svg {
+  width: 33px;
+  height: 33px;
+  flex: none;
+}
+.mast nav,
+.mast .tools {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font: 550 14px var(--display);
+  flex-wrap: wrap;
+}
+.mast .tools {
+  gap: 8px;
+}
+.mast :is(a, button) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: #355066;
+  text-decoration: none;
+  min-height: 40px;
+  border-radius: 8px;
+  font-weight: 580;
+  white-space: nowrap;
+}
+.mast nav a[aria-current] {
+  font-weight: 710;
+  color: var(--primary);
+  box-shadow: inset 0 -2px var(--primary);
+  border-radius: 0;
+}
+.mast .tools :is(a, button) {
+  border: 1px solid var(--line);
+  padding: 0 14px;
+  font: 600 14px var(--display);
+  background: white;
+}
+.mast .tools .git {
+  color: white;
+  background: var(--deep);
+  border-color: var(--deep);
+}
+.mast :is(a, button):hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.mast .tools .git:hover {
+  background: var(--primary);
+  color: white;
+}
+body .banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--mast);
+  border-radius: 16px;
+  margin: 0 0 22px;
+  padding: clamp(26px, 3.2vw, 42px);
+  color: white;
+  max-width: none;
+}
+.banner::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 59%;
+  z-index: -1;
+  background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1ODIiIGhlaWdodD0iMjY4IiB2aWV3Qm94PSI2MTggMCA1ODIgMjY4IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+SUFQIEJyZWFrLUV2ZW4gwrcgQXBwIEVjb25vbWljczwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkEgZmluYW5jaWFsIG1vZGVsIGZvciBpbi1hcHAgcHVyY2hhc2VzLiBJbGx1c3RyYXRpdmUgY3VtdWxhdGl2ZSBjYXNoIGZsb3dzIHVuZGVyIHRocmVlIG9wZXJhdGluZyBzY2VuYXJpb3MgY3Jvc3MgdGhlIHJlY292ZXJ5IHRocmVzaG9sZCBhdCBkaWZmZXJlbnQgdGltZXMuPC9kZXNjPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJwYXBlciIgeDI9IjEiIHkyPSIuNCI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiMwYzE5MjgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxMjJmM2QiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJhbmQiIHgyPSIxIiB5Mj0iMCI+CiAgICAgIDxzdG9wIHN0b3AtY29sb3I9IiM1N2MzYjkiIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU3YzNiOSIgc3RvcC1vcGFjaXR5PSIuMTciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8Y2xpcFBhdGggaWQ9ImVkZ2UiPjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjI2OCIgcng9IjE1Ii8+PC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2VkZ2UpIj4KICAgIAogICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzM5ZWFiIiBzdHJva2Utb3BhY2l0eT0iLjE3Ij4KICAgICAgPHBhdGggZD0iTTYxOCAzM0gxMjAwTTYxOCA3N0gxMjAwTTYxOCAxNjVIMTIwME02MTggMjA5SDEyMDBNNjE4IDI1M0gxMjAwIi8+CiAgICAgIDxwYXRoIGQ9Ik02MzQgMFYyNjhNNzE4IDBWMjY4TTgwMiAwVjI2OE04ODYgMFYyNjhNOTcwIDBWMjY4TTEwNTQgMFYyNjhNMTEzOCAwVjI2OCIvPgogICAgPC9nPgogICAgPHBhdGggZD0iTTYzNCAxNDNDNjg4IDIwMyA3NDcgMTk4IDgyNiAxNDNTOTY2IDY3IDEwMjAgNjFTMTEzOSAyOSAxMjEwIDNMMTIxMCAxMjhDMTEwMCAxNDAgMTAyOSAxNjggOTU0IDE3OVM3NDAgMjUyIDYzNCAxNDNaIiBmaWxsPSJ1cmwoI2JhbmQpIi8+CiAgICA8ZyBmaWxsPSJub25lIj4KICAgICAgPHBhdGggZD0iTTYxOCAxMjFIMTIwMCIgc3Ryb2tlPSIjZDJlNWVhIiBzdHJva2Utb3BhY2l0eT0iLjYiIHN0cm9rZS1kYXNoYXJyYXk9IjQgNiIvPgogICAgICA8cGF0aCBkPSJNNjM0IDE0M0M2ODggMjAzIDc0NyAxOTggODI2IDE0M1M5NjYgNjcgMTAyMCA2MVMxMTM5IDI5IDEyMTAgMyIgc3Ryb2tlPSIjNzJiNWJmIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPHBhdGggZD0iTTYzNCAxNDNDNzQwIDI1MiA4NzkgMTkwIDk1NCAxNzlTMTEwMCAxNDAgMTIxMCAxMjgiIHN0cm9rZT0iIzc4YTRiNCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI5IDYiLz4KICAgICAgPHBhdGggZD0iTTYzNCAxNDNDNzE4IDIyNCA3ODQgMjAzIDg3NiAxNjFTOTM2IDEzNSA5NzAgMTIxUzEwNzQgOTMgMTIxMCA0MiIgc3Ryb2tlPSIjNzRlMWNlIiBzdHJva2Utd2lkdGg9IjQuNSIvPgogICAgICA8cGF0aCBkPSJNOTcwIDEyMVYyNTMiIHN0cm9rZT0iI2U4Y2U5MyIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjMgNSIvPgogICAgPC9nPgogICAgPGNpcmNsZSBjeD0iOTcwIiBjeT0iMTIxIiByPSIxNyIgZmlsbD0iI2Y0ZDhhMCIgb3BhY2l0eT0iLjE2Ii8+CiAgICA8Y2lyY2xlIGN4PSI5NzAiIGN5PSIxMjEiIHI9IjcuNSIgZmlsbD0iI2YzZDhhMCIgc3Ryb2tlPSIjMTAyNjM4IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgIAogIDwvZz4KPC9zdmc+Cg==') no-repeat center;
+  background-size: cover;
+  mask-image: linear-gradient(to right, transparent, #000 22%);
+}
+.banner :is(aside, .tag, .k, .eyebrow, small) {
+  font: 650 12px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--gold);
+  margin: 0;
+  text-transform: uppercase;
+}
+.banner :is(aside, .tag, .k, .eyebrow, small):before {
+  content: '';
+  height: 2px;
+  width: 28px;
+  background: currentColor;
+  flex: none;
+}
+body .banner h1 {
+  font: 650 clamp(32px, 3.35vw, 48px) / 1.085 var(--display);
+  margin: 16px 0 14px;
+  max-width: 64%;
+  color: #f4f7f5;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+html:lang(zh) .banner h1 {
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+}
+body .banner p {
+  font-size: 16px;
+  line-height: 1.58;
+  letter-spacing: 0;
+  color: #c3d9e3;
+  margin: 0;
+  max-width: 61%;
+  text-wrap: pretty;
+}
+body .banner a {
+  display: inline-block;
+  margin: 14px 0 0;
+  color: var(--mint);
+  font-weight: 600;
+}
+body .banner .mobile-break {
+  display: none;
+}
+.report .metrics,
+.lab .delta {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  gap: 0;
+  padding: 20px 0;
+  margin: 20px 0;
+}
+.report .metrics div,
+.lab .delta div {
+  border: 0;
+  padding: 0 clamp(16px, 2vw, 32px);
+  min-width: 0;
+}
+.report .metrics div + div,
+.lab .delta div + div {
+  border-left: 1px solid var(--line);
+}
+.report .metrics b,
+.lab .delta strong {
+  font: 650 clamp(27px, 3.1vw, 40px) / 1.16 var(--display);
+  letter-spacing: -0.035em;
+  color: var(--primary);
+  overflow-wrap: anywhere;
+}
+.report .metrics div:last-child b {
+  color: var(--warning);
+}
+.report nav:not(.mast nav) {
+  justify-content: flex-start;
+  gap: 14px 24px;
+}
+.report .win,
+.report .selected,
+.lab .decision,
+.lab tr.chosen {
+  background: #e3f4f1;
+  color: #134e4a;
+}
+.report .early,
+.lab #test {
+  background: var(--primary);
+  color: white;
+}
+.report .loss {
+  background: #fbefde;
+  color: #77461d;
+}
+.report td button[aria-pressed='true'] {
+  outline: 3px solid var(--night);
+  box-shadow: inset 0 0 0 2px white;
+}
+.report td button:hover {
+  box-shadow: inset 0 0 0 2px #168e83;
+}
+body.payback #results div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+body.payback #results div:nth-child(3) {
+  background: var(--deep);
+  color: var(--mint);
+}
+body.payback #results div:nth-child(3) span {
+  color: var(--fog);
+}
+body.lab .decision,
+body.lab .decision p {
+  color: var(--ink);
+}
+body.widget {
+  background: white;
+}
+.widget .mast {
+  padding: 6px 0;
+  min-height: 54px;
+  border-bottom: 1px solid var(--line);
+  gap: 6px;
+}
+.widget .wordmark {
+  font-size: 16px;
+  gap: 6px;
+}
+.widget .mast .tools {
+  gap: 5px;
+}
+.widget .mast svg {
+  width: 26px;
+  height: 26px;
+}
+.widget .tools :is(a, button) {
+  padding: 0 8px;
+  font-size: 12px;
+  min-height: 34px;
+}
+.widget .metrics div {
+  border-color: var(--primary);
+}
+.widget .metrics div:last-child {
+  border-color: #bd8646;
+}
+body.widget button:not(.mast button) {
+  min-height: 38px;
+}
+body.widget #badge {
+  background: var(--deep);
+  color: white;
+  border-color: var(--deep);
+}
+@media (max-width: 990px) {
+  .mast nav {
+    order: 3;
+    width: 100%;
+    gap: 22px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: thin;
+  }
+  header.mast {
+    gap: 4px;
+    min-height: 62px;
+  }
+  .mast nav a {
+    font-size: 14px;
+    min-height: 36px;
+  }
+  .banner::after {
+    left: 64%;
+  }
+  body .banner h1,
+  body .banner p {
+    max-width: 69%;
+  }
+}
+@media (max-width: 700px) {
+  body:not(.widget) {
+    padding: 0 16px 24px;
+  }
+  .mast .tools :is(button, a) {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .mast .wordmark {
+    font-size: 17px;
+    gap: 7px;
+  }
+  .mast svg {
+    width: 29px;
+    height: 29px;
+  }
+  body .banner {
+    padding: 23px 20px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .banner::after {
+    opacity: 0.19;
+    left: 30%;
+  }
+  body .banner h1,
+  body .banner p {
+    max-width: none;
+  }
+  body .banner h1 {
+    font-size: clamp(26px, 6.6vw, 33px);
+    margin: 13px 0 10px;
+  }
+  body .banner p {
+    font-size: 14px;
+  }
+  .banner :is(aside, .tag, .k, .eyebrow, small) {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    gap: 8px;
+  }
+  .report .metrics {
+    padding: 14px 0;
+  }
+  .report .metrics div {
+    padding: 0 9px;
+  }
+  .report .metrics b {
+    font-size: 26px;
+    margin-bottom: 5px;
+  }
+  .lab .delta {
+    padding: 4px 0;
+  }
+  .lab .delta div {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .lab .delta div + div {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .lab .delta strong {
+    font-size: 23px;
+  }
+}
+@media (max-width: 360px) {
+  .mast .tools {
+    gap: 4px;
+  }
+  .mast .tools :is(button, a) {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .mast .wordmark {
+    font-size: 15px;
+  }
+}
+/* Interactive regions have their own foreground and surface pairs. */
+body.app-monetization .box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.app-monetization .box :is(p, span) {
+  color: var(--sub);
+}
+.app-monetization .box :is(strong, a) {
+  color: var(--primary);
+}
+.app-monetization .box .grid {
+  border-color: var(--line);
+}
+.app-monetization .box #result {
+  color: var(--ink);
+}
+.app-monetization .buttons button {
+  background: #edf3f6;
+  color: var(--ink);
+  min-width: 60px;
+}
+.app-monetization .buttons [aria-pressed='true'] {
+  background: var(--deep);
+  color: var(--mint);
+  box-shadow: inset 0 -3px var(--primary);
+}
+.tokens .chart {
+  background: var(--mast);
+}
+.tokens .chart h2 {
+  color: white;
+}
+.lab .decision #test {
+  padding: 10px 15px;
+  border-radius: 8px;
+  line-height: 1.45;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.lab .decision #test:hover {
+  background: var(--deep);
+}
+.mast .tools .git {
+  color: white;
+}
+.banner small {
+  max-width: 64%;
+}
+body.cpi .pair {
+  align-items: stretch;
+}
+.cpi .pair form {
+  display: flex;
+  flex-direction: column;
+}
+.cpi .pair form > p:last-child {
+  margin-block: auto 0;
+  padding-top: 13px;
+}
+.cpi .pair .panel {
+  align-self: start;
+}
+.cpi .pair #plot button:focus-visible {
+  outline-offset: -2px;
+}
+.cpi .pair #plot [aria-pressed='true'] b:before {
+  content: '✓ ';
+  font-size: 0.85em;
+}
+body.cpi .pair .line b {
+  font-weight: 630;
+}
+.cpi .pair #cliff {
+  padding-block: 4px;
+  font-weight: 600;
+}
+.cpi .pair #note {
+  color: var(--fog);
+  font-size: 13px;
+}
+header.mast .tools #lang {
+  color: #23465b;
+  background: white;
+}
+@media (max-width: 700px) {
+  .banner small {
+    max-width: none;
+  }
+  .mast nav {
+    gap: 0;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .mast nav a {
+    font-size: 13px;
+    line-height: 1.25;
+    min-height: 38px;
+    box-sizing: border-box;
+  }
+  html:lang(en) .mast nav a {
+    font-size: 12px;
+  }
+  html:lang(en) .mast nav a:nth-child(3) {
+    font-size: 0;
+  }
+  html:lang(en) .mast nav a:nth-child(3):after {
+    content: 'CPI';
+    font-size: 12px;
+  }
+  body .banner:after {
+    background-size: auto 100%;
+    opacity: 0.13;
+  }
+  body .banner h1 {
+    font-size: clamp(26px, 7.2vw, 34px);
+    text-wrap: balance;
+  }
+  body .banner p {
+    color: #deebef;
+  }
+  body.lab .decision {
+    display: grid;
+    gap: 10px;
+  }
+  .lab .decision #test {
+    justify-self: start;
+  }
+  .app-monetization .buttons button {
+    padding: 7px 12px;
+  }
+  .cpi .pair form {
+    display: block;
+  }
+}
+@media (max-width: 352px) {
+  html:lang(en) .mast nav a {
+    font-size: 11px;
+  }
+}
+.report .cutoffs {
+  margin-block: 24px;
+}
+.report .cutoffs h2 {
+  margin-top: 0;
+}
+.report .cutoffs div {
+  display: grid;
+  grid-template-columns: 48px 1fr 50px;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.report .cutoffs strong {
+  text-align: right;
+}
+.report .cutoffs i,
+.report .cutoffs b {
+  display: block;
+  background: #e4edf0;
+  border-radius: 8px;
+  height: 10px;
+}
+.report .cutoffs b {
+  background: var(--primary);
+  min-width: 2px;
+}
+.report .cutoffs a {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+</style></head><body class="cpi"><header class="mast">
+ <a class="wordmark" href="https://dot1226.github.io/iap-break-even/?lang=en" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#122f3d"/><path d="M4 18H32" stroke="#bad1db" stroke-dasharray="2 2" opacity=".65"/><path d="M5 21C11 30 17 26 21 18S27 10 31 7" fill="none" stroke="#74e1ce" stroke-width="2.7" stroke-linecap="round"/><circle cx="21" cy="18" r="3.6" fill="#f3d8a0" stroke="#0c1928"/></svg>
+IAP Break-Even</a>
+<nav aria-label="Calculators"><a data-zh="测算台" data-en="Model" href="https://dot1226.github.io/iap-break-even/?lang=en" >Model</a><a data-zh="回本" data-en="Payback" href="https://dot1226.github.io/iap-break-even/payback/" >Payback</a><a data-zh="获客" data-en="Acquisition" href="https://dot1226.github.io/iap-break-even/cpi/" aria-current="page">Acquisition</a><a data-zh="定价" data-en="Pricing" href="https://dot1226.github.io/iap-break-even/lab/" >Pricing</a><a data-zh="研究" data-en="Research" href="https://dot1226.github.io/iap-break-even/study/" >Research</a><a data-zh="AI 成本" data-en="AI costs" href="https://dot1226.github.io/iap-break-even/tokens/?lang=en" >AI costs</a></nav>
+ <div class="tools"><button id="lang">English</button><a class="git" target="_blank" rel="noopener" href="https://github.com/Dot1226/iap-break-even">GitHub ↗</a></div></header>
+<main>
+<div class="banner"><small data-en="Subscription economics   /   Acquisition" data-zh="订阅商业模型　/　获客成本">Subscription economics   /   Acquisition</small>
+<h1 data-zh="每次安装，最多能花多少钱？" data-en="What can you afford to pay per install?">What can you afford to pay per install?</h1>
+<p data-zh="选定现金回本期限，倒推每次付费安装的成本上限。切换期限，看看预算怎样变化。" data-en="Choose when you need your cash back. Compare the cost per install you can sustain at each deadline.">Choose when you need your cash back. Compare the cost per install you can sustain at each deadline.</p></div>
+<div class="pair"><section class="panel">
+<div class="line"><b id="target"></b><span class="chip">USD · CPI</span></div>
+<div aria-live="polite"><strong id="big"></strong><p id="budget"></p></div>
+<div id="plot"></div><p id="cliff" style="margin:0 0 9px;color:#ffda96;font-weight:650"></p><p id="note"></p>
+<div class="clip"><button id="copy"></button><a id="watch" target="_blank" rel="noopener" data-en="▶  Watch demo · 20s" data-zh="▶  观看演示 · 20 秒">▶  Watch demo · 20s</a></div><textarea aria-label="Summary" hidden id="fallback" readonly></textarea>
+</section>
+<form id="f"><div class="line"><b data-zh="调整假设" data-en="Model assumptions">Model assumptions</b><button type="reset" data-zh="重置" data-en="Reset">Reset</button></div>
+<div class="fields" id="base"></div>
+<details id="rc">
+<summary data-zh="从 RevenueCat 导入月订阅收入" data-en="Import monthly revenue from RevenueCat">Import monthly revenue from RevenueCat</summary>
+<p data-zh="使用 Scheduled Data Exports 交易 CSV，UTF-8，最大 5 MB。仅读取真实环境中非试用的付费月续订交易，按最新记录去重。文件仅在此页面处理，不上传。" data-en="Use a Scheduled Data Exports transaction CSV in UTF-8, up to 5 MB. Only billed monthly auto-renewing transactions in production count. Trials and older revisions are excluded. Processing stays on this page.">Use a Scheduled Data Exports transaction CSV in UTF-8, up to 5 MB. Only billed monthly auto-renewing transactions in production count. Trials and older revisions are excluded. Processing stays on this page.</p>
+<div class="files"><label class="file" for="csv" data-zh="选择 CSV" data-en="Choose CSV">Choose CSV</label><input id="csv" type="file" accept=".csv,text/csv"><button type="button" id="demo" data-zh="试用示例" data-en="Use sample">Use sample</button><a id="sample" download="revenuecat-sample.csv" data-zh="示例文件" data-en="Sample CSV">Sample CSV</a></div>
+<div role="status" id="status"></div>
+<button type="button" id="apply" hidden data-zh="应用每笔净额" data-en="Use proceeds per payment">Use proceeds per payment</button>
+<p data-zh="先预览再应用。以扣除退款、税费和佣金后的平均每笔净额替代月价，向下取到美分，佣金设为零。安装量、转化率、流失率、成本和账期仍需自行填写。建议先按同类产品和稳定价格期筛选。" data-en="Review before applying. Use mean proceeds after refunds, tax and fees as monthly price, rounded down to cents. The fee becomes zero. Supply installs, conversion, churn, costs and lag yourself. Filter for a comparable product and pricing period first.">Review before applying. Use mean proceeds after refunds, tax and fees as monthly price, rounded down to cents. The fee becomes zero. Supply installs, conversion, churn, costs and lag yourself. Filter for a comparable product and pricing period first.</p>
+<a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/ACQUISITION.md" target="_blank" rel="noopener" data-zh="字段与限制 ↗" data-en="Fields and limits ↗">Fields and limits ↗</a>
+</details>
+
+<details id="more"><summary data-zh="调整成本与回款周期" data-en="Costs and payout timing">Costs and payout timing</summary><div class="fields" id="extra"></div></details>
+<p style="margin-top:14px" data-zh="初始参数为虚构示例。复制按钮仅分享结果摘要。" data-en="Synthetic defaults. Copy shares only the result summary.">Synthetic defaults. Copy shares only the result summary.</p></form></div>
+<details><summary data-zh="如何计算上限？" data-en="How is the ceiling calculated?">How is the ceiling calculated?</summary>
+<p data-zh="每月付费安装量保持不变，不计自然新增。用户当月付费，老订阅者按月流失。扣除商店抽成后，按回款延迟入账。先按零投放费计算各月累计现金余额，包含初始投入、固定及服务成本。从目标月到第 24 个月，逐月用累计现金余额除以累计安装数，取最小值，再向下取整到美分。若结果小于零，即使免费获客也无法按期持续回本。" data-en="Paid installs are constant each month. New subscribers pay immediately. Existing subscribers churn monthly. Store proceeds arrive after the payout lag. Start with cumulative cash at zero ad spend, including build, fixed and service costs. Divide each month’s balance by cumulative installs from the deadline through month 24. Use the lowest ratio, rounded down to cents. A negative minimum means even free installs miss the target.">Paid installs are constant each month. New subscribers pay immediately. Existing subscribers churn monthly. Store proceeds arrive after the payout lag. Start with cumulative cash at zero ad spend, including build, fixed and service costs. Divide each month’s balance by cumulative installs from the deadline through month 24. Use the lowest ratio, rounded down to cents. A negative minimum means even free installs miss the target.</p>
+<p data-zh="这是 24 个月月订阅简化模型，不含试用、退款、税费、自然量与年订阅。更高预算可能改变安装量和付费质量，本模型固定这些条件。" data-en="This 24-month monthly-plan model excludes trials, refunds, taxes, organic installs and annual plans. It holds install volume and conversion fixed even if actual bids would change both.">This 24-month monthly-plan model excludes trials, refunds, taxes, organic installs and annual plans. It holds install volume and conversion fixed even if actual bids would change both.</p></details>
+<footer><a id="full" href="https://dot1226.github.io/iap-break-even/" data-zh="打开完整 IAP 模型 ↗" data-en="Explore the full model ↗">Explore the full model ↗</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/scripts/payback/model.mjs" data-zh="查看基础算法 ↗" data-en="Inspect the cash model ↗">Inspect the cash model ↗</a><a href="https://github.com/Dot1226/iap-break-even" data-zh="在 GitHub 收藏项目 ↗" data-en="Star on GitHub ↗">Star on GitHub ↗</a></footer></main>
+
+<script>
+function project([installs, cpi, conversion, price, churn, fees, service, overhead, upfront, lag]) {
+  const rows = [];
+  let active = 0, profit = -upfront, cash = -upfront, funding = upfront;
+  for (let month = 1; month <= 24; month++) {
+    active = active * (1 - churn / 100) + installs * conversion / 100;
+    const earned = active * price * (1 - fees / 100);
+    const received = lag === 0 ? earned : (rows[month - 1 - lag]?.earned ?? 0);
+    const cost = installs * cpi + overhead + active * service;
+    const net = earned - cost;
+    profit += net;
+    cash += received - cost;
+    funding = Math.max(funding, -cash);
+    rows.push({ month, active, earned, received, cost, net, profit, cash });
+  }
+  // Treat sub-cent rounding noise as zero. Require recovery to hold through month 24.
+  const milestones = ['net', 'profit', 'cash'].map(key =>
+    rows.find((_, i) => rows.slice(i).every(row => row[key] >= -1e-8))?.month ?? null
+  );
+  return { rows, funding, milestones };
+}
+function calculate(n, vol, price, conv, churn, lag, fee, unit, fixed, build) {
+  const a = [vol, 0, conv, price, churn, fee, unit, fixed, build, lag];
+  const p = project(a);
+  const raw = Math.min(...p.rows.slice(n - 1).map((r) => r.cash / (r.month * vol)));
+  const passes = (c) =>
+    project([vol, c / 100, ...a.slice(2)])
+      .rows.slice(n - 1)
+      .every((r) => r.cash >= -1e-8);
+  let cents = Math.floor(raw * 100);
+  if (passes(cents + 1)) cents++;
+  if (cents >= 0 && !passes(cents)) cents--;
+  return cents < 0 ? null : cents;
+}
+function summarizeCSV(text) {
+  if (text.length > 5 * 1024 * 1024) throw Error('size');
+  const names = [
+    'store',
+    'store_transaction_id',
+    'renewal_number',
+    'updated_at',
+    'product_duration',
+    'is_auto_renewable',
+    'is_trial_period',
+    'is_sandbox',
+    'purchase_price_in_usd',
+    'price_in_usd',
+    'tax_percentage',
+    'commission_percentage',
+  ];
+  let columns,
+    indices,
+    skipped = 0,
+    duplicates = 0;
+  const latest = new Map();
+  const flag = (s) => {
+    if (!/^(true|false|0|1)$/i.test(s)) throw Error('data');
+    return /^(true|1)$/i.test(s);
+  };
+  function ingest(row) {
+    if (row.length === 1 && !row[0].trim()) return;
+    if (!columns) {
+      columns = row.map((s) => s.trim().toLowerCase());
+      indices = names.map((k) => columns.indexOf(k));
+      if (indices.includes(-1) || columns.length !== new Set(columns).size) throw Error('columns');
+      return;
+    }
+    if (columns.length !== row.length) throw Error('format');
+    const fields = indices.map((i) => row[i].trim());
+    const [store, id, renewal, updated, , , , sandbox] = fields;
+    if (flag(sandbox)) {
+      skipped++;
+      return;
+    }
+    if (!id || !store || !/^\d+$/.test(renewal)) throw Error('data');
+    const iso = updated.replace(' ', 'T');
+    const time = Date.parse(iso + (/(Z|[+-]\d\d:?\d\d)$/i.test(iso) ? '' : 'Z'));
+    const date = iso.slice(0, 10);
+    const day = new Date(date + 'T00:00:00Z');
+    if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date) throw Error('data');
+    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d/.test(iso) || !Number.isFinite(time)) throw Error('data');
+    const key = JSON.stringify([store, id, renewal]);
+    const prev = latest.get(key);
+    if (prev) {
+      duplicates++;
+      if (prev.time === time && JSON.stringify(prev.values) !== JSON.stringify(fields.slice(4)))
+        throw Error('conflict');
+      if (prev.time >= time) return;
+    }
+    latest.set(key, { time, values: fields.slice(4) });
+  }
+  // CSV with quoted commas, escaped quotes and newlines (including CRLF).
+  text = text.replace(/^\uFEFF/, '');
+  let quoted = false,
+    closed = false,
+    cell = '',
+    row = [];
+  for (let i = 0; i <= text.length; i++) {
+    const c = text[i] ?? '\n';
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else {
+        quoted = false;
+        closed = true;
+      }
+    } else if (c === ',' || c === '\n' || c === '\r') {
+      row.push(cell);
+      cell = '';
+      closed = false;
+      if (c !== ',') {
+        ingest(row);
+        row = [];
+        if (c === '\r' && text[i + 1] === '\n') i++;
+      }
+    } else if (closed) throw Error('format');
+    else if (c === '"') {
+      if (cell) throw Error('format');
+      quoted = true;
+    } else cell += c;
+  }
+  if (quoted) throw Error('format');
+  if (!columns) throw Error('columns');
+  let count = 0,
+    gross = 0,
+    net = 0;
+  for (const {
+    values: [duration, auto, trial, , ...money],
+  } of latest.values()) {
+    if (duration !== 'P1M' || !flag(auto) || flag(trial)) {
+      skipped++;
+      continue;
+    }
+    if (!money.every((x) => /^\d+(\.\d+)?$/.test(x) && Number.isFinite(+x))) throw Error('data');
+    const [billed, adjusted, tax, fee] = money.map(Number);
+    if (adjusted > billed || tax + fee > 1 || billed > 10000) throw Error('data');
+    if (!billed) {
+      skipped++;
+      continue;
+    }
+    gross += billed;
+    net += adjusted * (1 - tax - fee);
+    count++;
+  }
+  if (!count) throw Error('empty');
+  // Round down to whole cents to avoid overestimating available budget.
+  return { count, skipped, duplicates, gross, net, cents: Math.floor((net / count) * 100 + 1e-8) };
+}
+const sampleCSV="store,store_transaction_id,renewal_number,updated_at,product_duration,is_auto_renewable,is_trial_period,is_sandbox,purchase_price_in_usd,price_in_usd,tax_percentage,commission_percentage\napp_store,demo-a,1,2026-01-05 01:30:00,P1M,true,false,false,10,10,0,0.15\napp_store,demo-b,1,2026-01-06 01:30:00,P1M,true,false,false,10,10,0,0.15\napp_store,demo-b,1,2026-01-07 01:30:00,P1M,true,false,false,10,5,0,0.15\nplay_store,demo-c,1,2026-01-07 01:30:00,P1Y,true,false,false,79,79,0,0.15\napp_store,demo-d,1,2026-01-07 01:30:00,P1M,true,true,false,0,0,0,0.15\napp_store,demo-e,1,2026-01-07 01:30:00,P1M,true,false,true,10,10,0,0.15\n";
+const $ = (id) => document.getElementById(id),
+  pick = (zh, en) => (english ? en : zh);
+let english = document.documentElement.lang === 'en',
+  summary = '';
+const items = [
+  ['期望回本期限', 'Cash deadline', 12],
+  ['每月付费安装量', 'Paid installs / month', 500, 1, 1000000, 1],
+  ['月订阅费 ($)', 'Price / month ($)', 9.99, 0, 10000, 0.01],
+  ['安装转付费 (%)', 'Install to paid (%)', 6, 0, 100, 0.01],
+  ['月流失率 (%)', 'Monthly churn (%)', 10, 0, 100, 0.01],
+  ['回款延迟 (月)', 'Payout lag (mo)', 1, 0, 24, 1],
+  ['商店抽成 (%)', 'Store fee (%)', 15, 0, 100, 0.01],
+  ['月服务费 / 订户 ($)', 'Service / payer ($)', 1, 0, 10000, 0.01],
+  ['月固定成本 ($)', 'Fixed / month ($)', 200, 0, 10000000, 0.01],
+  ['初始投入 ($)', 'Build cost ($)', 2000, 0, 10000000, 0.01],
+];
+const terms = [6, 12, 18, 24];
+items.forEach(([zh, en, v, min, max, step], k) => {
+  const e = document.createElement('label');
+  e.innerHTML =
+    '<span data-zh="' +
+    zh +
+    '" data-en="' +
+    en +
+    '"></span>' +
+    (k
+      ? '<input required id="x' +
+        k +
+        '" type="number" min="' +
+        min +
+        '" max="' +
+        max +
+        '" step="' +
+        step +
+        '" value="' +
+        v +
+        '">'
+      : '<select id="x0">' +
+        terms
+          .map(
+            (n) =>
+              '<option value="' +
+              n +
+              '" ' +
+              (n === 12 ? 'selected' : '') +
+              ' data-zh="' +
+              n +
+              ' 个月" data-en="' +
+              n +
+              ' months"></option>',
+          )
+          .join('') +
+        '</select>');
+  $(k < 6 ? 'base' : 'extra').append(e);
+});
+const usd = (c) =>
+  '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function draw() {
+  $('cliff').textContent = '';
+  $('fallback').hidden = true;
+  $('plot').replaceChildren();
+  summary = '';
+  const args = items.map((_, k) => Number($('x' + k).value)),
+    [n, vol] = args;
+  $('target').textContent = pick(n + ' 个月内回本', 'Cash back by month ' + n);
+  $('copy').textContent = pick('复制试算摘要', 'Copy result');
+  const ok = $('f').checkValidity();
+  $('copy').hidden = !ok;
+  if (!ok) {
+    $('big').textContent = '—';
+    $('budget').textContent = pick(
+      '请检查标记的数字，包括成本选项。',
+      'Check the highlighted values, including costs.',
+    );
+    $('note').textContent = '';
+    return;
+  }
+  const caps = terms.map((t) => calculate(t, ...args.slice(1))),
+    max = Math.max(...caps, 1),
+    cap = caps[terms.indexOf(n)];
+  $('big').textContent = cap === null ? '—' : usd(cap);
+  $('big').classList.toggle('long', cap >= 100000);
+  $('budget').textContent =
+    cap === null
+      ? pick('即使获客免费，也无法按期回本。', 'Even free installs miss this deadline.')
+      : pick('对应月投放上限 ', 'Monthly ad budget up to ') + usd(cap * vol);
+  terms.forEach((t, i) => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.setAttribute('aria-pressed', String(t === n));
+    el.innerHTML =
+      '<span>' +
+      t +
+      pick(' 个月', ' mo') +
+      '</span><i><span style="width:' +
+      (caps[i] / max) * 100 +
+      '%"></span></i><b>' +
+      (caps[i] === null ? '—' : usd(caps[i])) +
+      '</b>';
+    el.onclick = () => {
+      $('x0').value = t;
+      draw();
+      $('plot').children[i].focus({ preventScroll: true });
+    };
+    $('plot').append(el);
+  });
+  $('note').textContent = pick(
+    '上限按美分向下取整，要求从目标月到第 24 个月现金余额均不为负。横线表示无法达标。',
+    'Rounded down to cents. Cash must stay nonnegative through month 24 after the deadline. A dash means the target is out of reach.',
+  );
+  const [, , price, conv, churn, lag, fee, unit, fixed, build] = args;
+  if (cap !== null) {
+    const balance = (c) =>
+      project([vol, c / 100, conv, price, churn, fee, unit, fixed, build, lag]).rows[n - 1].cash;
+    const delta = balance(cap + 1);
+    const signed = (x) => (x < -0.005 ? '−' : '+') + usd(Math.abs(Math.round(x * 100)));
+    $('cliff').textContent =
+      delta < -0.005
+        ? pick(
+            '每次安装多花 $0.01，第 ' +
+              n +
+              ' 月末现金从 ' +
+              signed(balance(cap)) +
+              ' 变成 ' +
+              signed(delta) +
+              '。',
+            'Add $0.01 per install and month ' +
+              n +
+              ' cash falls from ' +
+              signed(balance(cap)) +
+              ' to\u00a0' +
+              signed(delta) +
+              '.',
+          )
+        : pick(
+            '每次安装再多花 $0.01，便无法持续达标。',
+            'One cent more per install breaks the sustained payback target.',
+          );
+  }
+  summary =
+    pick(
+      '月订阅模拟 · ' + n + ' 个月内现金回本 · ',
+      'Monthly plan simulation · cash back by month ' + n + ' · ',
+    ) +
+    (cap === null
+      ? $('budget').textContent
+      : pick('每次安装成本上限 ', 'Maximum cost per install ') + usd(cap)) +
+    '\n' +
+    $('cliff').textContent +
+    '\nhttps://github.com/Dot1226/iap-break-even';
+}
+function localize() {
+  document.documentElement.lang = english ? 'en' : 'zh';
+  $('lang').textContent = pick('English', '中文');
+  document.querySelectorAll('[data-zh]').forEach((e) => (e.textContent = pick(e.dataset.zh, e.dataset.en)));
+  for (const a of document.querySelectorAll('.mast nav a,.mast .wordmark')) {
+    const u = new URL(a.href);
+    if (u.searchParams.has('lang')) u.searchParams.set('lang', english ? 'en' : 'zh');
+    else u.pathname = u.pathname.replace(/(zh\/)?$/, english ? '' : 'zh/');
+    a.href = u.href;
+  }
+  $('watch').href = 'https://dot1226.github.io/iap-break-even/cpi/' + (english ? '' : 'zh/') + 'demo.mp4';
+  reportImport();
+  document.title = document.querySelector('h1').textContent + ' · IAP Break-Even';
+  $('full').href = 'https://dot1226.github.io/iap-break-even/?lang=' + document.documentElement.lang;
+  draw();
+}
+$('lang').onclick = () => {
+  english = !english;
+  localize();
+};
+$('f').oninput = draw;
+$('f').onreset = () => setTimeout(draw, 0);
+$('f').onsubmit = (e) => e.preventDefault();
+$('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(summary);
+    $('copy').textContent = pick('已复制', 'Copied');
+  } catch {
+    $('fallback').value = summary;
+    $('fallback').hidden = false;
+    $('fallback').select();
+  }
+};
+
+let preview = null,
+  error = '',
+  revision = 0,
+  example = false,
+  applied = false;
+const messages = {
+  size: ['文件超过 5 MB。', 'File exceeds 5 MB.'],
+  columns: [
+    '缺少必要列或表头重复，请对照示例文件。',
+    'Missing or duplicate columns. Compare the sample header.',
+  ],
+  format: ['CSV 结构无效，请使用 UTF-8 逗号分隔文件。', 'Invalid CSV. Use comma-separated UTF-8.'],
+  empty: ['没有符合条件的付费月订阅交易。', 'No eligible monthly payments.'],
+  data: ['交易金额、时间或标记缺失或无效。', 'Missing or invalid amounts, timestamps or flags.'],
+  conflict: ['同笔交易在相同更新时间存在矛盾记录。', 'Conflicting versions share a timestamp.'],
+  loading: ['正在本地读取…', 'Reading locally…'],
+};
+function reportImport() {
+  const price = $('x2').previousElementSibling;
+  price.textContent = applied ? pick('每笔净额 ($)', 'Net / payment ($)') : pick(...items[2]);
+  $('apply').hidden = !preview || applied;
+  const status = $('status');
+  status.textContent = '';
+  if (error) status.textContent = pick(...messages[error]);
+  if (!preview) return;
+  const { count, skipped, duplicates, net, cents } = preview;
+  status.textContent =
+    (example ? pick('模拟示例 · ', 'Synthetic sample · ') : '') +
+    pick(
+      '计入 ' + count + ' 笔，排除 ' + skipped + ' 笔，去重 ' + duplicates + ' 笔。预计净额合计 ',
+      'Included ' +
+        count +
+        ', excluded ' +
+        skipped +
+        ', deduplicated ' +
+        duplicates +
+        '. Estimated proceeds ',
+    ) +
+    usd(Math.round(net * 100)) +
+    pick('，每笔取 ', '. Per payment ') +
+    usd(cents) +
+    (applied ? pick(' · 已应用', ' · Applied') : '');
+}
+async function loadCSV(file) {
+  const run = ++revision;
+  preview = null;
+  applied = false;
+  example = !file;
+  error = 'loading';
+  reportImport();
+  try {
+    if (file && file.size > 5 * 1024 * 1024) throw Error('size');
+    const text = file
+      ? new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer())
+      : sampleCSV;
+    if (run !== revision) return;
+    preview = summarizeCSV(text);
+    error = '';
+  } catch (e) {
+    if (run !== revision) return;
+    error = Object.hasOwn(messages, e.message) ? e.message : 'format';
+  }
+  reportImport();
+}
+$('sample').href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(sampleCSV);
+$('csv').onchange = (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (file) loadCSV(file);
+};
+$('demo').onclick = () => loadCSV(null);
+$('apply').onclick = () => {
+  if (!preview) return;
+  $('x2').value = (preview.cents / 100).toFixed(2);
+  $('x6').value = '0';
+  applied = true;
+  $('more').open = true;
+  reportImport();
+  draw();
+};
+$('f').addEventListener('input', (e) => {
+  if (e.target.id === 'x2' || e.target.id === 'x6') {
+    applied = false;
+    reportImport();
+  }
+});
+$('f').addEventListener('reset', () => {
+  revision++;
+  preview = null;
+  error = '';
+  applied = false;
+  reportImport();
+});
+
+localize();
+</script></body></html>
+<!--
+MIT License
+
+Copyright (c) 2026 IAP Break-Even contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
