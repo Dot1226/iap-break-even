@@ -1,12 +1,12 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 订阅 App 的 Token 成本与获客回收率 | IAP Break-Even</title>
+<title>AI 订阅 Token 成本 | IAP Break-Even</title>
 <meta name="description" content="用 36 组案例比较每位订阅用户的 Token 用量、加购包核销率与获客成本，查看 180 天回收率和资金缺口。">
 <link rel="canonical" href="https://dot1226.github.io/iap-break-even/tokens/">
 <link rel="alternate" hreflang="zh-Hans" href="https://dot1226.github.io/iap-break-even/tokens/">
 <link rel="alternate" hreflang="en" href="https://dot1226.github.io/iap-break-even/tokens/en/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dot1226.github.io/iap-break-even/tokens/">
-<meta property="og:title" content="AI 订阅 App 的 Token 成本与获客回收率"><meta property="og:description" content="用 36 组案例比较每位订阅用户的 Token 用量、加购包核销率与获客成本，查看 180 天回收率和资金缺口。">
+<meta property="og:title" content="AI 订阅 Token 成本"><meta property="og:description" content="用 36 组案例比较每位订阅用户的 Token 用量、加购包核销率与获客成本，查看 180 天回收率和资金缺口。">
 <meta property="og:image" content="https://dot1226.github.io/iap-break-even/tokens/chart.png"><meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f7f5;color:#142e33;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
@@ -32,7 +32,9 @@ label,.heading{font-weight:650;font-size:15px}.hint{font-size:13px;color:#556b70
 @media(max-width:600px){header{height:64px}.brand{font-size:17px;gap:6px}.brand svg{width:25px}nav{font-size:13px;gap:12px}.intro{padding:26px 0 6px}.intro p{font-size:15px}.chart{padding:23px 17px}.chart h2{font-size:19px}.bar{height:44px}.fill{padding-left:7px;font-size:13px}.bar b{font-size:16px;right:6px}.zero{font-size:12px}.caption{font-size:13px}.labels{font-size:12px}aside{display:flex;padding:16px 18px;gap:13px}.metric{padding:0 4px 0 10px}.metric span{font-size:13px}.results{gap:14px 4px}.k{font-size:11px}.row{gap:5px}.row button{font-size:13px}footer{justify-content:start;gap:16px}.button{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
 @media(max-width:420px){.bar b{font-size:15px}.brand{font-size:16px}.fill{font-size:12px}.chart{padding-inline:15px}.bar b{right:7px}.labels{font-size:13px}.metric strong{font-size:19px}}
-</style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDMyIDQwIiBmaWxsPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZmlsbD0iIzA3NWRkNiIgZD0iTTEgMTZoNXY4SDF6bTAgMTFoNXY4SDF6bTktMThoNXY4aC01em0wIDExaDV2OGgtNXptOS0xOGg1djhoLTV6bTAgMTFoNXY4aC01eiIvPjxwYXRoIGZpbGw9IiMwNzVkZDYiIGQ9Ik0xMCAzMWg1djRoLTV6bTktN2g1djExaC01eiIgb3BhY2l0eT0iLjM1Ii8+PC9zdmc+"><style>/* Hallmark · shape: Map / Diagram · genre: modern-minimal · theme: Cobalt (by request) · job: try · draw: d180f2
+</style><meta name="dateUpdate" content="2026-12-19">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI 订阅 Token 成本 | IAP Break-Even","url":"https://dot1226.github.io/iap-break-even/tokens/","description":"用 36 组案例比较每位订阅用户的 Token 用量、加购包核销率与获客成本，查看 180 天回收率和资金缺口。","inLanguage":"zh-CN","dateModified":"2026-12-19","isAccessibleForFree":true,"applicationCategory":"BusinessApplication","operatingSystem":"Web"}</script>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDMyIDQwIiBmaWxsPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZmlsbD0iIzA3NWRkNiIgZD0iTTEgMTZoNXY4SDF6bTAgMTFoNXY4SDF6bTktMThoNXY4aC01em0wIDExaDV2OGgtNXptOS0xOGg1djhoLTV6bTAgMTFoNXY4aC01eiIvPjxwYXRoIGZpbGw9IiMwNzVkZDYiIGQ9Ik0xMCAzMWg1djRoLTV6bTktN2g1djExaC01eiIgb3BhY2l0eT0iLjM1Ii8+PC9zdmc+"><style>/* Hallmark · shape: Map / Diagram · genre: modern-minimal · theme: Cobalt (by request) · job: try · draw: d180f2
  * hero: Stage · nav: slab · footer: statement · imagery: the product · signature: CPI controls a live recovery timeline
  * mode: redesign · depth: full · scope: site · built: IAP Break-Even */
 /* Critique · P4 H5 E4 S5 R4 V4 · use the working bid control in place of an installation snippet */
@@ -1148,7 +1150,7 @@ document.querySelectorAll('.mast nav a').forEach((a,i)=>{
  a.textContent=en?a.dataset.en:a.dataset.zh;
 });
 
-document.title=by('title').textContent+' · IAP Break-Even';
+document.title=en ? by('title').textContent+' · IAP Break-Even' : 'AI 订阅 Token 成本 | IAP Break-Even';
 const items=data.filter(a=>a.cpi===c&&a.pack===r),sel=items.find(a=>a.usage===u);
 set('lede','每位订阅用户月均用量从 160 万增至 240 万，180 天获客成本回收率从 '+pct(items[0].roi)+' 降到 '+pct(items[1].roi)+'。','At 1.6M tokens per subscriber per month, you recover '+pct(items[0].roi)+' of acquisition spend by day 180. At 2.4M, that falls to '+pct(items[1].roi)+'.');
 

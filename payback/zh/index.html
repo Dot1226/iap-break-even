@@ -1,14 +1,14 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>订阅 App 回本周期与资金缺口计算器 | IAP Break-Even</title><meta name="description" content="免费开源的订阅应用回本计算器。调整获客成本、付费转化、流失率和商店回款账期，试算 24 个月的利润、现金流和最大资金缺口。">
+<title>订阅 App 回本计算器 | IAP Break-Even</title><meta name="description" content="免费开源的订阅应用回本计算器。调整获客成本、付费转化、流失率和商店回款账期，试算 24 个月的利润、现金流和最大资金缺口。">
 <link rel="canonical" href="https://dot1226.github.io/iap-break-even/payback/zh/">
 <link rel="alternate" hreflang="en" href="https://dot1226.github.io/iap-break-even/payback/">
 <link rel="alternate" hreflang="zh-CN" href="https://dot1226.github.io/iap-break-even/payback/zh/">
 <link rel="alternate" hreflang="x-default" href="https://dot1226.github.io/iap-break-even/payback/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dot1226.github.io/iap-break-even/payback/zh/">
-<meta property="og:title" content="订阅 App 回本周期与资金缺口计算器 | IAP Break-Even"><meta property="og:description" content="免费开源的订阅应用回本计算器。调整获客成本、付费转化、流失率和商店回款账期，试算 24 个月的利润、现金流和最大资金缺口。">
+<meta property="og:title" content="订阅 App 回本计算器 | IAP Break-Even"><meta property="og:description" content="免费开源的订阅应用回本计算器。调整获客成本、付费转化、流失率和商店回款账期，试算 24 个月的利润、现金流和最大资金缺口。">
 <meta property="og:image" content="https://dot1226.github.io/iap-break-even/payback/card.png"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"订阅 App 回本周期与资金缺口计算器 | IAP Break-Even","url":"https://dot1226.github.io/iap-break-even/payback/zh/","description":"免费开源的订阅应用回本计算器。调整获客成本、付费转化、流失率和商店回款账期，试算 24 个月的利润、现金流和最大资金缺口。","inLanguage":"zh-CN","operatingSystem":"Web","applicationCategory":"BusinessApplication","isAccessibleForFree":true,"license":"https://github.com/Dot1226/iap-break-even/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"订阅 App 回本计算器 | IAP Break-Even","url":"https://dot1226.github.io/iap-break-even/payback/zh/","description":"免费开源的订阅应用回本计算器。调整获客成本、付费转化、流失率和商店回款账期，试算 24 个月的利润、现金流和最大资金缺口。","inLanguage":"zh-CN","operatingSystem":"Web","applicationCategory":"BusinessApplication","isAccessibleForFree":true,"license":"https://github.com/Dot1226/iap-break-even/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>*{box-sizing:border-box}
 body{background:#f6f6f1;color:#112f32;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
 main,header,footer{max-width:1140px;width:92%;margin:auto}
@@ -47,7 +47,8 @@ article{margin:34px auto;max-width:830px}footer{padding:26px 0;flex-wrap:wrap;bo
 section div,form,.plot{padding:14px}section div{font-size:12px}section{gap:9px}.eyebrow{font-size:10px;letter-spacing:1px;margin-top:22px}
 p{font-size:16px}.fields label{font-size:12px}svg{margin:22px 0}i{display:none}strong{font-size:22px}footer{font-size:14px}}
 :lang(zh-CN) h1{font-size:clamp(25px,7.5vw,49px);letter-spacing:-.025em}
-</style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDMyIDQwIiBmaWxsPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZmlsbD0iIzA3NWRkNiIgZD0iTTEgMTZoNXY4SDF6bTAgMTFoNXY4SDF6bTktMThoNXY4aC01em0wIDExaDV2OGgtNXptOS0xOGg1djhoLTV6bTAgMTFoNXY4aC01eiIvPjxwYXRoIGZpbGw9IiMwNzVkZDYiIGQ9Ik0xMCAzMWg1djRoLTV6bTktN2g1djExaC01eiIgb3BhY2l0eT0iLjM1Ii8+PC9zdmc+"><style>/* Hallmark · shape: Map / Diagram · genre: modern-minimal · theme: Cobalt (by request) · job: try · draw: d180f2
+</style><meta name="dateUpdate" content="2026-12-19">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDMyIDQwIiBmaWxsPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZmlsbD0iIzA3NWRkNiIgZD0iTTEgMTZoNXY4SDF6bTAgMTFoNXY4SDF6bTktMThoNXY4aC01em0wIDExaDV2OGgtNXptOS0xOGg1djhoLTV6bTAgMTFoNXY4aC01eiIvPjxwYXRoIGZpbGw9IiMwNzVkZDYiIGQ9Ik0xMCAzMWg1djRoLTV6bTktN2g1djExaC01eiIgb3BhY2l0eT0iLjM1Ii8+PC9zdmc+"><style>/* Hallmark · shape: Map / Diagram · genre: modern-minimal · theme: Cobalt (by request) · job: try · draw: d180f2
  * hero: Stage · nav: slab · footer: statement · imagery: the product · signature: CPI controls a live recovery timeline
  * mode: redesign · depth: full · scope: site · built: IAP Break-Even */
 /* Critique · P4 H5 E4 S5 R4 V4 · use the working bid control in place of an installation snippet */

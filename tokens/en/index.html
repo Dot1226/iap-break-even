@@ -1148,7 +1148,7 @@ document.querySelectorAll('.mast nav a').forEach((a,i)=>{
  a.textContent=en?a.dataset.en:a.dataset.zh;
 });
 
-document.title=by('title').textContent+' · IAP Break-Even';
+document.title=en ? by('title').textContent+' · IAP Break-Even' : 'AI 订阅 Token 成本 | IAP Break-Even';
 const items=data.filter(a=>a.cpi===c&&a.pack===r),sel=items.find(a=>a.usage===u);
 set('lede','每位订阅用户月均用量从 160 万增至 240 万，180 天获客成本回收率从 '+pct(items[0].roi)+' 降到 '+pct(items[1].roi)+'。','At 1.6M tokens per subscriber per month, you recover '+pct(items[0].roi)+' of acquisition spend by day 180. At 2.4M, that falls to '+pct(items[1].roi)+'.');
 
