@@ -3,7 +3,7 @@ import { origin, theme } from './identity.mjs';
 export function tokenPage(source, zh) {
   const base = origin + 'tokens/';
   const url = base + (zh ? '' : 'en/');
-  const title = zh ? 'AI 订阅 App 的 Token 成本与获客回收率' : 'AI subscription app token costs and acquisition payback';
+  const title = zh ? 'AI 订阅 Token 成本' : 'AI subscription app token costs and acquisition payback';
   const description = zh
     ? '用 36 组案例比较每位订阅用户的 Token 用量、加购包核销率与获客成本，查看 180 天回收率和资金缺口。'
     : 'Compare 36 combinations of token usage per subscriber, cost per install and top-up redemption. Check day 180 acquisition recovery and peak funding.';

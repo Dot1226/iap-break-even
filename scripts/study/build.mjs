@@ -19,7 +19,7 @@ writeFileSync(join(dir,'grid.csv'),[columns,...csv].join('\r\n')+'\r\n');
 for(const zh of [false,true]){
   for(const widget of [false,true]){
     const path=widget?'embed/':'study/';
-    const title=widget?'[[Subscription payback calculator|订阅回本计算器]]':'[[Subscription app economics · 1,000 pricing scenarios|App 商业化模型 · 1,000 组订阅定价与现金回本模拟]]';
+    const title=widget?'[[Subscription payback calculator|订阅回本计算器]]':'[[Subscription app economics · 1,000 pricing scenarios|1,000 组订阅回本研究]]';
     const intro=widget?'[[Edit any input to recalculate 24 months in USD.|修改参数即刻试算 24 个月，单位为美元。]]':'[[Explore how price, conversion and churn affect app cash flow. All 1,000 scenarios are synthetic.|比较价格、转化率和流失率如何影响现金回本时间。1,000 组情景均为虚构模拟。]]';
     const root=base+path;
     const lang=zh?'zh-CN':'en';

@@ -13,7 +13,7 @@ for (const zh of [false, true]) {
   const t = (en, cn) => zh ? cn : en;
   const lang = t('en','zh-CN');
   const url = origin + t('payback/','payback/zh/');
-  const title = t('Subscription App Break-Even Calculator | IAP Break-Even','订阅 App 回本周期与资金缺口计算器 | IAP Break-Even');
+  const title = t('Subscription App Break-Even Calculator | IAP Break-Even','订阅 App 回本计算器 | IAP Break-Even');
   const desc = t('Forecast monthly profit, peak funding needs and cash payback for a subscription app. Change conversion, churn and payout delays in a free, open-source 24-month model.','免费开源的订阅应用回本计算器。调整获客成本、付费转化、流失率和商店回款账期，试算 24 个月的利润、现金流和最大资金缺口。');
   const fields = t(
     ['Installs / month','Cost per install ($)','Install to paid (%)','Monthly price ($)','Monthly churn (%)','Store fee (%)','Cost / payer ($/mo)','Fixed costs ($/mo)','Upfront cost ($)','Payout lag (months)'],

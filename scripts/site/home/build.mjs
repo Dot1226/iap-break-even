@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { mark, tokens, fontLicenses } from '../theme.mjs';
+import { chineseMetadata } from '../metadata.mjs';
 import { origin } from '../identity.mjs';
 import { drawing } from './drawing.mjs';
 const read = (n) => readFileSync(new URL(n, import.meta.url), 'utf8');
@@ -92,7 +93,7 @@ export function home(site, preview = false) {
     join(site, 'index.html'),
     app
       .replace('payback/card.png', 'cover.png')
-      .replace(meta, () => meta + alternates + ui + '<style>' + read('style.css') + '</style>')
+      .replace(meta, () => meta + chineseMetadata('home', app) + alternates + ui + '<style>' + read('style.css') + '</style>')
       .replace(mount, () => mount + bodyMarkup),
   );
 }

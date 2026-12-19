@@ -57,7 +57,7 @@ export function App() {
   }
   useEffect(() => {
     if (en) document.title='IAP Break-Even · App monetization and cash payback';
-    else document.title='IAP 商业模型与 App 商业化测算工具 | IAP Break-Even';
+    else document.title='IAP 商业模型与 App 商业化｜IAP Break-Even';
   }, [en]);
   const [shared] = useState(() => readShared(location.hash));
   const [example] = useState(() => loadCase(location.search));

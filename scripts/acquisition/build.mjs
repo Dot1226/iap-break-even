@@ -15,7 +15,7 @@ for (const zh of [false, true]) {
     );
   const base = origin + 'cpi/';
   const url = base + (zh ? 'zh/' : '');
-  const title = zh ? 'App 获客成本上限计算器 · IAP 商业模型' : 'Subscription app CPI calculator with RevenueCat CSV import';
+  const title = zh ? 'App 获客成本上限计算器' : 'Subscription app CPI calculator with RevenueCat CSV import';
   const desc = zh
     ? '反推 6、12、18、24 个月现金回本需要的获客成本上限，支持 RevenueCat 月订阅交易 CSV 本地试算。'
     : 'Calculate the maximum cost per install for a subscription app. Set a cash payback deadline or import monthly RevenueCat transactions locally.';

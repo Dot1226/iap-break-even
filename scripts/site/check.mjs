@@ -7,11 +7,28 @@ import { origin } from './identity.mjs';
 export function checkPages(site, paths) {
   const expected = new Set(paths.map(path => origin + path));
   const languages = new Map();
+  const titles = new Set();
   assert.equal(expected.size, paths.length, 'Duplicate sitemap URL');
   for (const path of paths) {
     const html = readFileSync(join(site, path, 'index.html'), 'utf8');
     const page = html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
     const url = origin + path;
+    const head = html.slice(0, html.indexOf('</head>'));
+    const title = head.match(/<title>([^<]+)<\/title>/)?.[1].trim();
+    assert.ok(title && !titles.has(title), 'Empty or duplicate title on ' + url);
+    titles.add(title);
+    if (/<html lang="zh(?:-CN)?"/.test(head)) {
+      assert.ok([...title].length <= 32 && title.includes('IAP Break-Even'), 'Chinese title on ' + url);
+      const dates = [...head.matchAll(/<meta name="dateUpdate" content="(\d{4}-\d{2}-\d{2})"/g)];
+      assert.equal(dates.length, 1, 'Missing or duplicate update date on ' + url);
+      const records = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+      assert.ok(records.length, 'Missing structured data on ' + url);
+      for (const [, data] of records) {
+        const record = JSON.parse(data);
+        assert.equal(record.url ?? record.mainEntityOfPage, url, 'Schema URL on ' + url);
+        if (record.dateModified) assert.equal(record.dateModified, dates[0][1], url);
+      }
+    }
     const heading = page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]+>/g, '').trim();
     assert.ok(heading, 'Empty heading on ' + url);
     assert.ok(page.includes('<link rel="canonical" href="' + url + '"'), 'Canonical for ' + url);
