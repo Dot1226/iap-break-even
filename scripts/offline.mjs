@@ -1,3 +1,4 @@
+import {fontLicenses} from './site/theme.mjs';
 // Inline only Vite's generated assets so the calculator also works over file://.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -23,7 +24,7 @@ if (!page.includes('<style>') || !page.includes('<script type="module">') || pag
 // Include notices in the file that is actually redistributed.
 const root = resolve(dist, '..');
 const lock = JSON.parse(await readFile(resolve(root, 'package-lock.json'), 'utf8'));
-const notices = [await readFile(resolve(root, 'LICENSE'), 'utf8')];
+const notices = [fontLicenses, await readFile(resolve(root, 'LICENSE'), 'utf8')];
 for (const [dir, pkg] of Object.entries(lock.packages)) {
   if (!dir || pkg.dev || dir.startsWith('node_modules/@types/')) continue;
   const name = dir.split('node_modules/').at(-1);

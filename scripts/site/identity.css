@@ -11,7 +11,7 @@ body:not(.widget) {
 body {
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.55 var(--display);
+  font: 16px/1.55 var(--body);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
@@ -158,71 +158,43 @@ header.mast {
   color: white;
 }
 body .banner {
-  position: relative;
   isolation: isolate;
-  overflow: hidden;
-  background: var(--mast);
-  border-radius: 16px;
-  margin: 0 0 22px;
-  padding: clamp(26px, 3.2vw, 42px);
-  color: white;
+  position: relative;
+  margin: 0 0 32px;
+  padding: 52px 0 48px;
+  border-bottom: 1px solid var(--line);
   max-width: none;
+  border-radius: 0;
 }
-.banner::after {
-  content: '';
+body .banner .flow {
   position: absolute;
-  inset: 0 0 0 59%;
   z-index: -1;
-  background: url('COVER_DATA') no-repeat center;
-  background-size: cover;
-  mask-image: linear-gradient(to right, transparent, #000 22%);
+  inset: 0 0 0 auto;
+  width: 46%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent, var(--ink) 60%);
 }
-.banner :is(aside, .tag, .k, .eyebrow, small) {
-  font: 650 12px/1.4 var(--mono);
-  letter-spacing: 0.1em;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  color: var(--gold);
-  margin: 0;
-  text-transform: uppercase;
-}
-.banner :is(aside, .tag, .k, .eyebrow, small):before {
-  content: '';
-  height: 2px;
-  width: 28px;
-  background: currentColor;
-  flex: none;
+body .banner :is(aside, .tag, .k, .eyebrow, small, .mobile-break) {
+  display: none;
 }
 body .banner h1 {
-  font: 650 clamp(32px, 3.35vw, 48px) / 1.085 var(--display);
-  margin: 16px 0 14px;
-  max-width: 64%;
-  color: #f4f7f5;
-  letter-spacing: -0.042em;
+  font: 600 clamp(40px, 4.2vw, 62px) / 1.04 var(--display);
+  margin: 0;
+  max-width: 62%;
+  color: var(--ink);
+  letter-spacing: -0.038em;
   text-wrap: balance;
 }
 html:lang(zh) .banner h1 {
-  letter-spacing: -0.025em;
-  line-height: 1.22;
+  line-height: 1.21;
+  letter-spacing: -0.023em;
 }
 body .banner p {
-  font-size: 16px;
-  line-height: 1.58;
-  letter-spacing: 0;
-  color: #c3d9e3;
-  margin: 0;
-  max-width: 61%;
+  font: 400 18px/1.5 var(--body);
+  color: var(--color-ink-2);
+  max-width: 60%;
+  margin: 20px 0 0;
   text-wrap: pretty;
-}
-body .banner a {
-  display: inline-block;
-  margin: 14px 0 0;
-  color: var(--mint);
-  font-weight: 600;
-}
-body .banner .mobile-break {
-  display: none;
 }
 .report .metrics,
 .lab .delta {
@@ -261,8 +233,8 @@ body .banner .mobile-break {
 .report .selected,
 .lab .decision,
 .lab tr.chosen {
-  background: #e3f4f1;
-  color: #134e4a;
+  background: #e6f0ff;
+  color: #183569;
 }
 .report .early,
 .lab #test {
@@ -278,7 +250,7 @@ body .banner .mobile-break {
   box-shadow: inset 0 0 0 2px white;
 }
 .report td button:hover {
-  box-shadow: inset 0 0 0 2px #168e83;
+  box-shadow: inset 0 0 0 2px #075dd6;
 }
 body.payback #results div {
   border: 1px solid var(--line);
@@ -467,7 +439,7 @@ body.app-monetization .box {
   box-shadow: inset 0 -3px var(--primary);
 }
 .tokens .chart {
-  background: var(--mast);
+  background: var(--night);
 }
 .tokens .chart h2 {
   color: white;
@@ -559,7 +531,7 @@ header.mast .tools #lang {
     text-wrap: balance;
   }
   body .banner p {
-    color: #deebef;
+    color: var(--color-ink-2);
   }
   body.lab .decision {
     display: grid;
@@ -611,4 +583,318 @@ header.mast .tools #lang {
   display: inline-block;
   margin-top: 12px;
   font-weight: 600;
+}
+body {
+  font-family: var(--body);
+  color: var(--ink);
+}
+body header.mast {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0;
+}
+.mast .wordmark {
+  font: 600 23px var(--display);
+  letter-spacing: -0.04em;
+  gap: 6px;
+}
+.mast .wordmark svg {
+  width: 26px;
+  height: 34px;
+}
+body:not(.widget) .mast nav a {
+  font-family: var(--display);
+  font-weight: 500;
+  color: var(--sub);
+}
+body:not(.widget) .mast nav [aria-current='page'] {
+  color: var(--primary);
+}
+body .mast .tools .git,
+body .mast .tools :is(#lang, #language),
+body :is(button[type='reset'], #share, #copy, #badge, #card, .cta, #apply, #demo, .file, #embed):not(.panel *) {
+  background: var(--surface);
+  border: 1px solid var(--rim);
+  border-radius: var(--radius-input);
+  box-shadow: var(--shadow-key);
+  font: 500 15px var(--display);
+  color: var(--ink);
+  transition:
+    transform var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-micro) var(--ease-out);
+}
+body .mast .tools .git:hover,
+body .mast .tools :is(#lang, #language):hover,
+body button[type='reset']:hover {
+  background: var(--selected);
+  color: var(--primary);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+body .mast .tools a:active,
+body :is(button[type='reset'], #share, #copy, #badge, #card, .cta, #apply, #demo, .file, #embed):active {
+  transform: translateY(2px);
+  box-shadow: var(--shadow-key-press);
+}
+body .mast .tools .git,
+body.lab #test,
+body .cta,
+body.cpi .file,
+body.cpi #apply,
+body.widget #badge {
+  background: var(--primary);
+  border: 1px solid var(--press);
+  box-shadow: var(--shadow-key-accent);
+  color: var(--white);
+}
+body
+  :is(
+    h2,
+    .metrics b,
+    .delta strong,
+    #results strong,
+    .line b,
+    .line label,
+    summary,
+    button,
+    th,
+    #big,
+    .metric strong
+  ) {
+  font-family: var(--display);
+  font-weight: 600;
+}
+body table {
+  font-variant-numeric: tabular-nums;
+}
+body h2 {
+  margin-block: 32px 12px;
+  letter-spacing: -0.03em;
+}
+body :is(.line, .box, .chart, .cutoffs) h2 {
+  margin: 0;
+}
+body :is(.panel, .box, section) {
+  border-color: var(--line);
+}
+body :is(input[type='number'], select, textarea) {
+  background: var(--surface);
+  border: 1px solid var(--rim);
+  font-family: var(--body);
+  color: var(--ink);
+  border-radius: var(--radius-input);
+}
+body :is(input[type='number'], select):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+body .plot,
+body.cpi #f,
+body .cutoffs,
+body #inputs,
+body.lab section,
+body.report section {
+  box-shadow: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+body.payback #results div,
+body .metrics,
+body .delta {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  border-color: var(--line);
+}
+body.payback #results div:nth-child(3) {
+  background: var(--selected);
+  color: var(--primary);
+  border-color: var(--color-glyph-2);
+}
+body.payback #results div:nth-child(3) span {
+  color: var(--primary);
+}
+body .delta strong,
+body .metric strong,
+body .metrics b {
+  color: var(--ink);
+  font-weight: 600;
+}
+body.lab .delta div:nth-child(2) strong,
+body.report .metrics div:nth-child(2) b {
+  color: var(--primary);
+}
+body.report .metrics div:last-child b {
+  color: var(--warning);
+}
+body.report td button {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+body .decision,
+body .selected,
+body .win,
+body tr.chosen,
+body .metrics div:last-child {
+  border-color: var(--line);
+}
+body.report .decision,
+body.report .win,
+body.report .selected,
+body.lab .decision,
+body.lab tr.chosen {
+  background: var(--selected);
+  color: var(--ink);
+}
+body.report .early {
+  background: var(--primary);
+  color: var(--white);
+}
+body.report td button[aria-pressed='true'] {
+  outline-color: var(--ink);
+}
+body.app-monetization .buttons [aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--white);
+}
+body .chart {
+  background: var(--night);
+}
+body .chart :is(.labels, .caption) {
+  color: var(--color-graphite-ink);
+}
+body .panel #note {
+  color: var(--sub);
+}
+body .panel #big {
+  font-weight: 600;
+}
+body.cpi .panel .clip button {
+  margin: 0;
+}
+body .panel #plot button {
+  border-radius: 4px;
+}
+body .panel #plot [aria-pressed='true'] {
+  box-shadow: none;
+}
+body.cpi .panel #plot i,
+body.cpi .panel #plot i span {
+  border-radius: 1px;
+}
+body .panel #plot i {
+  background: var(--deep);
+}
+body.cpi #plot b {
+  font: 500 14px var(--mono);
+}
+body .mast a {
+  text-transform: none;
+}
+body .panel .chip {
+  font-size: 14px;
+  font-weight: 500;
+}
+@supports (corner-shape: bevel) {
+  body :is(.panel, .plot, .box, .delta, .metrics, section:not(#results), #f, #inputs),
+  body.payback #results div {
+    border-radius: var(--notch);
+    corner-shape: bevel round bevel round;
+  }
+  body :is(input[type='number'], select, textarea) {
+    border-radius: var(--small-notch);
+    corner-shape: bevel round bevel round;
+  }
+}
+@media (max-width: 990px) {
+  body header.mast {
+    padding: 12px 0 0;
+  }
+  body .mast .wordmark {
+    font-size: 20px;
+  }
+}
+@media (max-width: 700px) {
+  body .mast .wordmark {
+    font-size: 18px;
+    gap: 4px;
+  }
+  body .mast .wordmark svg {
+    width: 22px;
+  }
+  body .mast .tools :is(#lang, #language, .git) {
+    min-height: 36px;
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  body .banner {
+    padding: 32px 0 28px;
+    margin-bottom: 20px;
+  }
+  body .banner .flow {
+    opacity: 0.14;
+    width: 65%;
+  }
+  body .banner h1 {
+    font-size: clamp(30px, 7vw, 40px);
+    margin: 0;
+    max-width: none;
+    line-height: 1.08;
+  }
+  body .banner p {
+    font-size: 16px;
+    margin-top: 16px;
+    max-width: none;
+    color: var(--color-ink-2);
+  }
+  body .panel #big {
+    font-size: 54px;
+  }
+  body .panel #big.long {
+    font-size: 30px;
+  }
+}
+body .banner {
+  border-radius: 0;
+}
+body.payback .line button,
+body.payback .line a,
+body .mast nav a:hover {
+  color: var(--primary);
+}
+body.report .metrics div:first-child b,
+body.lab .delta div:first-child strong,
+body.lab .delta div:last-child strong {
+  color: var(--ink);
+}
+body.report .metrics div:nth-child(2) b,
+body.lab .delta div:nth-child(2) strong {
+  color: var(--primary);
+}
+body .banner .flow {
+  pointer-events: none;
+}
+body.widget .mast {
+  padding-block: 8px;
+}
+body.widget .mast .wordmark {
+  font-size: 17px;
+}
+body.widget .mast .tools > * {
+  min-height: 34px;
+  font-size: 13px;
+}
+body.widget .mast .tools :is(#lang, .git) {
+  font-size: 13px;
+  padding-inline: 8px;
+}
+body.widget h1 {
+  font-family: var(--display);
+  letter-spacing: -0.025em;
+}
+body.app-monetization .box,
+body.app-monetization .buttons {
+  border-radius: var(--radius-card);
+}
+body .panel .chart .fill {
+  transition: none;
 }

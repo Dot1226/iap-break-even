@@ -5,7 +5,7 @@
 <link rel="alternate" hreflang="en" href="https://dot1226.github.io/iap-break-even/lab/"><link rel="alternate" hreflang="zh-Hans" href="https://dot1226.github.io/iap-break-even/lab/zh/">
 <meta property="og:image" content="https://dot1226.github.io/iap-break-even/lab/pricing.png"><meta name="twitter:card" content="summary_large_image">
 <style>
-*{box-sizing:border-box}body{margin:auto;background:#f6f7f3;color:#183c36;font:16px/1.6 system-ui,sans-serif;max-width:1120px;padding:0 4% 70px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+*{box-sizing:border-box}body{margin:auto;background:#101827;color:#183c36;font:16px/1.6 system-ui,sans-serif;max-width:1120px;padding:0 4% 70px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
 header{padding:22px 0;border-bottom:1px solid #bccec4;font-weight:650}a{color:#076855;text-underline-offset:4px}h1{text-wrap:balance;font:500 clamp(36px,4.5vw,60px)/1.14 Georgia,serif;letter-spacing:-.03em;margin:8px 0 20px}h2{font-size:21px;margin-top:36px}p{max-width:800px;color:#43625a}small{font-size:13px}aside{font:600 13px monospace;color:#076855;letter-spacing:.09em;margin:42px 0 14px}section{padding:24px 26px;background:white;border:1px solid #d6dfda;border-radius:16px;margin-top:20px}label{display:grid;gap:5px;font-size:13px;flex:1;min-width:0}select,button,.cta{background:white;font:inherit;font-size:15px;color:#164338;padding:10px 12px;border:1px solid #9db7ad;border-radius:8px;max-width:100%;cursor:pointer}.cta{background:#075d4f;color:white;text-decoration:none;border-color:#075d4f}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}td,th{padding:11px 9px;border-bottom:1px solid #dce5df}th{font-size:13px;color:#45675f}td:first-child,th:first-child{text-align:left}tr.chosen{background:#e5f3e9}td button{font:inherit;border:0;text-align:left;padding:0;background:none;color:#026c5b;text-decoration:underline;text-underline-offset:3px}
 .scroll{overflow:auto}strong{font:600 clamp(28px,3.4vw,44px) system-ui;letter-spacing:-.04em;display:block}.delta{display:grid;grid-template-columns:repeat(3,1fr);margin:26px 0;gap:12px}.delta div{border-top:2px solid #097668;padding-top:10px}.delta div:last-child{border-color:#b65332}summary{cursor:pointer}code{word-break:break-word}footer{margin-top:32px;padding-top:18px;border-top:1px solid #ccdcd3}
@@ -66,14 +66,14 @@ function saveCard(r,threshold){
  const canvas=document.createElement('canvas');
  canvas.width=1440;canvas.height=810;
  const ctx=canvas.getContext('2d');
- const ink='#f6f7f3',mint='#74e1ce',dim='#bad1db';
+ const ink='#101827',mint='#075dd6',dim='#516077';
  const text=(str,x,y,size,color=ink,weight=500,max=1280)=>{
    ctx.fillStyle=color;
-   ctx.font=weight+' '+size+'px system-ui,sans-serif';
+   ctx.font=weight+' '+size+'px "Familjen Grotesk",system-ui,sans-serif';
    ctx.fillText(str,x,y,max);
  };
- ctx.fillStyle='#0c1928';ctx.fillRect(0,0,1440,810);
- text('IAP BREAK-EVEN     /     '+r.id+'     /     '+(zh?r.cn:r.profile),76,86,28,mint,650);
+ ctx.fillStyle='#f8fafd';ctx.fillRect(0,0,1440,810);
+ text('IAP Break-Even     /     '+r.id+'     /     '+(zh?r.cn:r.profile),76,86,28,mint,650);
  text(zh?'24 个月内现金回本，付费率要达到多少？':'What conversion pays back in 24 months?',76,187,54,ink,620);
  text(threshold,70,343,125,mint,650);
  text((zh?'最低付费率   ·   月价 $':'Required conversion   ·   $')+r.args[3].toFixed(2)+(zh?'':' per month'),80,399,33);
@@ -84,9 +84,9 @@ function saveCard(r,threshold){
  ];
  values.forEach(([name,value],i)=>{
    const x=80+435*i;
-   ctx.fillStyle='#426073';ctx.fillRect(x,465,392,2);
+   ctx.fillStyle='#c3cedb';ctx.fillRect(x,465,392,2);
    text(name,x,520,29,dim);
-   text(value,x,598,56,value.startsWith('−')?'#ffb08d':ink,600,390);
+   text(value,x,598,56,value.startsWith('−')?'#ac392d':ink,600,390);
  });
  text(zh?'虚构模拟  ·  仅改变付费率，按 0.01 个百分点向上取整  ·  美元':'Synthetic example  ·  Change only conversion, rounded up to 0.01 pp  ·  USD',80,695,27,dim);
  text('github.com/Dot1226/iap-break-even',80,757,32,mint,600);

@@ -20,7 +20,7 @@
   min-width: 0;
 }
 .cpi .panel {
-  background: var(--mast);
+  background: var(--night);
   border-radius: var(--radius);
   color: white;
 }
@@ -31,9 +31,9 @@
   margin: 10px 0;
 }
 .cpi .chip {
-  color: var(--gold);
-  font: 600 13px var(--mono);
-  letter-spacing: 0.08em;
+  color: var(--mint);
+  font: 600 13px var(--display);
+  letter-spacing: 0;
 }
 .cpi :is(button, .file) {
   cursor: pointer;
@@ -58,7 +58,7 @@
   margin-top: 12px;
 }
 .cpi #plot {
-  border-block: 1px solid #355262;
+  border-block: 1px solid #364561;
   padding: 12px 0;
   margin: 18px 0;
 }
@@ -80,24 +80,24 @@
   text-align: right;
 }
 .cpi #plot i {
-  height: 7px;
-  background: #2e4858;
+  height: 8px;
+  background: #334055;
   border-radius: 4px;
 }
 .cpi #plot i span {
   display: block;
   height: 100%;
   border-radius: 4px;
-  background: #81aaba;
+  background: #86a2cd;
 }
 .cpi #plot button:hover,
 .cpi #plot [aria-pressed='true'] {
-  background: #224252;
+  background: #243653;
 }
 .cpi #plot [aria-pressed='true'] {
   color: var(--mint);
   font-weight: 700;
-  box-shadow: inset 3px 0 var(--gold);
+  box-shadow: inset 3px 0 var(--mint);
 }
 .cpi #plot [aria-pressed='true'] i span {
   background: var(--mint);
@@ -109,10 +109,10 @@
   border: 1px solid #547586;
 }
 .cpi #copy:hover {
-  background: #224252;
+  background: #243653;
 }
 .cpi .panel :focus-visible {
-  outline-color: var(--gold);
+  outline-color: var(--mint);
 }
 .cpi #fallback {
   width: 100%;

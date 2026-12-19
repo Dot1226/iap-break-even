@@ -1,0 +1,30 @@
+<header class="topline"><div class="frame">
+<a class="signature" href="./">@@mark@@ IAP Break-Even</a>
+<button class="finder facet" id="jump"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>[[Jump to a tool|查找工具]]</span><kbd>⌘</kbd><kbd>K</kbd></button>
+<div class="headlinks"><button id="locale">中文</button><a class="key" href="https://github.com/Dot1226/iap-break-even">GitHub</a></div>
+</div></header>
+<main>
+<section class="current" aria-labelledby="question">
+<canvas id="stream" aria-hidden="true"></canvas>
+<div class="frame">
+<div class="copy">
+<h1 id="question">[[When will your app|这款 App，]]<br>[[pay for itself?|多久能回本？]]</h1>
+<p>[[Model subscriptions, acquisition costs and AI usage before you invest in an app.|用订阅定价、获客成本和 AI 用量，评估一款应用的投入与回报。]]</p>
+<div class="heroActions"><a class="key mainkey" data-route="model" href="?lang=en">[[Open the model|打开测算台]]</a><button class="key" id="watch"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2.5 13 8 4 13.5Z"/></svg>[[Watch demo|观看演示]]</button></div>
+<div class="adjust facet">
+<label for="bid">[[Cost per install|每次安装成本]]</label>
+<button id="minus" aria-label="Decrease CPI">−</button>
+<div class="bid-price"><span>$</span><input type="number" id="bid" min="0" step=".01" max="999" value="2.00"></div>
+<button id="plus" aria-label="Increase CPI">+</button>
+</div>
+<small>[[Example with 500 installs a month and a $9.99 plan.|模拟示例，每月安装 500 次，订阅月价 $9.99。]]</small>
+</div>
+<dl class="readout" aria-live="polite">
+<div><dt>[[Monthly profit|单月盈利]]</dt><dd>[[Month 8|第 8 个月]]</dd></div>
+<div><dt>[[Cumulative profit|累计利润回正]]</dt><dd>[[Month 19|第 19 个月]]</dd></div>
+<div><dt>[[Cash payback|现金回本]]</dt><dd>[[Month 22|第 22 个月]]</dd></div>
+<div><dt>[[Peak funding|峰值资金需求]]</dt><dd>$6,591</dd></div>
+<div><dt>[[Cash at month 24|第 24 月末现金]]</dt><dd>+$2,181</dd></div>
+</dl>
+<div class="under"><button id="still" class="square" aria-label="Pause animation" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg></button><a id="details" href="payback/">[[See the 24-month forecast|查看 24 个月现金流]]</a></div>
+</div></section>

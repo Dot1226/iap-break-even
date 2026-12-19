@@ -1,0 +1,26 @@
+<section class="frame compare" id="compare">
+<div class="pairing"><h2>[[What if you raise the price?|涨价后，回本更快吗？]]</h2><p>[[Compare three pricing scenarios at a fixed cost of $2 per install.|本组实验固定每次安装成本为 2 美元，对比三组月价与付费转化率。]]</p></div>
+<div class="trials" role="group" aria-label="Pricing">
+<button aria-pressed="true" data-plan="0">$9.99 / 6%</button><button aria-pressed="false" data-plan="1">$12.99 / 5%</button><button aria-pressed="false" data-plan="2">$12.99 / 4%</button>
+</div>
+<div class="plotbox bevel">
+<div class="caption"><h3>[[Cumulative cash|累计现金余额]]</h3><strong id="balance">+$2,181</strong><p id="status" aria-live="polite">[[Cash recovery in month 22|第 22 个月现金回本]]</p><a href="lab/zh/#S001" id="experiment">[[Inspect assumptions|查看实验假设]]</a></div>
+<figure><svg id="curve" viewBox="0 0 640 260" role="img" aria-label="24 months"></svg></figure>
+</div>
+</section>
+<section class="frame directory" id="directory">
+<div class="pairing"><h2>[[App economics tools|回本、获客与定价工具]]</h2><p>[[Use a quick calculation for a single question or open the full model to compare investment scenarios.|先用一个小工具回答具体问题，也可以在完整测算台比较多套投资方案。]]</p></div>
+<div id="tools">
+<a href="?lang=zh" data-route="model"><strong>[[Full model|完整测算台]]</strong><span>[[Compare forecasts, service costs and funding needs.|比较经营预测、履约成本和资金需求。]]</span></a>
+<a href="payback/zh/" data-route="payback"><strong>[[Payback|现金回本]]</strong><span>[[Separate monthly profit from cash in the bank.|看清单月盈利和实际回款之间的时间差。]]</span></a>
+<a href="cpi/zh/" data-route="cpi"><strong>[[Acquisition|获客成本]]</strong><span>[[Set a cash deadline to find your maximum bid per install.|从回本期限倒推每次安装最多能花多少钱。]]</span></a>
+<a href="lab/zh/" data-route="lab"><strong>[[Pricing lab|定价实验]]</strong><span>[[Try 100 combinations of prices, fees and retention.|用 100 组方案对比价格、抽成和留存的影响。]]</span></a>
+<a href="study/zh/" data-route="study"><strong>[[Payback study|回本研究]]</strong><span>[[Explore 1,000 simulated cases across ten app profiles.|按 10 种应用类型探索 1,000 组模拟情景。]]</span></a>
+<a href="tokens/?lang=zh" data-route="tokens"><strong>[[AI costs|AI 成本]]</strong><span>[[Measure the impact of token usage and credit redemptions.|了解人均用量和充值包核销如何影响回收率。]]</span></a>
+<a href="app-monetization/"><strong>[[Subscription funnel|订阅漏斗]]</strong><span>[[From 10,000 installs to paying subscribers (Chinese).|从 1 万次安装推导试用和实际付费人数。]]</span></a>
+<a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/TOOLS.md"><strong>[[Developer guide|开发者指南]]</strong><span>[[Run simulations from JavaScript, CLI, MCP or a skill.|通过 JavaScript、CLI、MCP 或 Skill 复算。]]</span></a>
+</div></section>
+</main>
+<footer class="frame tail"><div><h2>[[Take the model offline.|离线也能测算。]]</h2><p>[[Open a single HTML file in your browser. Your assumptions stay on your device.|下载一个 HTML 文件，用浏览器打开。测算参数保留在本机。]]</p></div><div class="endactions"><a class="key" href="https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html">[[Download HTML|下载离线版]]</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/LICENSE">[[MIT license|MIT 许可证]]</a></div></footer>
+<dialog id="find" class="bevel"><form method="dialog"><input id="query" type="search" autocomplete="off" aria-label="Search"><button type="button" class="square" aria-label="Close">×</button></form><nav id="matches"></nav><p hidden role="status" id="empty">[[No tools found|没有匹配的工具]]</p></dialog>
+<dialog id="film" aria-labelledby="film-title" class="bevel"><form method="dialog"><strong id="film-title">[[Model walkthrough|模型演示]]</strong><button class="square" aria-label="Close">×</button></form><video poster="./cover.png" playsinline controls preload="none" muted></video></dialog>

@@ -153,7 +153,7 @@ function localize() {
   document.documentElement.lang = english ? 'en' : 'zh';
   $('lang').textContent = pick('English', '中文');
   document.querySelectorAll('[data-zh]').forEach((e) => (e.textContent = pick(e.dataset.zh, e.dataset.en)));
-  for (const a of document.querySelectorAll('.mast nav a,.mast .wordmark')) {
+  for (const a of document.querySelectorAll('.mast nav a')) {
     const u = new URL(a.href);
     if (u.searchParams.has('lang')) u.searchParams.set('lang', english ? 'en' : 'zh');
     else u.pathname = u.pathname.replace(/(zh\/)?$/, english ? '' : 'zh/');

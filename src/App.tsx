@@ -169,17 +169,17 @@ export function App() {
   return (
     <div className="studio">
       <header className="appbar">
-        <div className="brand">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#122f3d"/><path d="M4 18H32" stroke="#bad1db" strokeDasharray="2 2" opacity=".65"/><path d="M5 21C11 30 17 26 21 18S27 10 31 7" fill="none" stroke="#74e1ce" strokeWidth="2.7" strokeLinecap="round"/><circle cx="21" cy="18" r="3.6" fill="#f3d8a0" stroke="#0c1928"/></svg>
+        <a className="brand" href="https://dot1226.github.io/iap-break-even/">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40" fill="none" aria-hidden="true"><path fill="#075dd6" d="M1 16h5v8H1zm0 11h5v8H1zm9-18h5v8h-5zm0 11h5v8h-5zm9-18h5v8h-5zm0 11h5v8h-5z"/><path fill="#075dd6" d="M10 31h5v4h-5zm9-7h5v11h-5z" opacity=".35"/></svg>
           IAP Break-Even
-        </div>
+        </a>
         <label className="project">
           <input value={inputs.projectName} aria-label="项目名称" placeholder="未命名方案"
             onChange={e => setInputs({...inputs, projectName:e.target.value})} />
           <PencilLine size={15}/>
         </label>
         <div className="actions">
-          <a className="lab-link" href={'https://dot1226.github.io/iap-break-even/cpi/' + (en ? '' : 'zh/')} target="_blank" rel="noopener">{en ? 'CPI calculator ↗' : '获客快算 ↗'}</a>
+          <a className="lab-link" href={'https://dot1226.github.io/iap-break-even/cpi/' + (en ? '' : 'zh/')} target="_blank" rel="noopener">{en ? 'CPI calculator' : '获客快算'}</a>
           <button className="language" onClick={switchLanguage}>{en ? "中文" : "EN"}</button>
           <div className="segment" role="group" aria-label="显示币种">
             {(['USD','CNY'] as const).map(c => <button key={c} aria-pressed={inputs.displayCurrency===c}
@@ -211,7 +211,7 @@ export function App() {
                 {cases.map(c => <option key={c.id} value={'case:'+c.id}>{c.name}</option>)}
               </optgroup>
             </select>}
-            <a className="mobile-cpi" href={'https://dot1226.github.io/iap-break-even/cpi/' + (en ? '' : 'zh/')} target="_blank" rel="noopener">{en ? 'CPI tool ↗' : '获客快算 ↗'}</a>
+            <a className="mobile-cpi" href={'https://dot1226.github.io/iap-break-even/cpi/' + (en ? '' : 'zh/')} target="_blank" rel="noopener">{en ? 'CPI tool' : '获客快算'}</a>
             {!example && <a className="case-entry" href={`?lang=${lang}&case=cpi`}>看案例</a>}
             {example && <span className="text-sm">经营案例</span>}
             <label className="period">

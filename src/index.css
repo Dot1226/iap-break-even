@@ -3,7 +3,7 @@
 
 @layer base {
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", system-ui, sans-serif;
+    font-family:var(--body);
   }
 }
 
@@ -34,9 +34,9 @@ input[type="range"] {
 /* Local console theme */
 :root {
   --canvas:var(--paper);
-  --series-blue:#316991; --series-red:#aa493d; --series-green:#007568; --series-orange:#995919;
-  --color-indigo-50:#f0faf7; --color-indigo-100:#d9f2ed; --color-indigo-200:#a9dcd4;
-  --color-indigo-500:#008073; --color-indigo-600:var(--primary); --color-indigo-700:#005c54;
+  --series-blue:#1557c4; --series-red:#af422f; --series-green:#14705d; --series-orange:#8152a0;
+  --color-indigo-50:#f0f5ff; --color-indigo-100:#e3eeff; --color-indigo-200:#a9c5f0;
+  --color-indigo-500:#075dd6; --color-indigo-600:var(--primary); --color-indigo-700:#123f99;
   --color-slate-400:#626d7b; --color-slate-500:var(--sub); --color-slate-800:#30343b;
   --color-slate-900:var(--ink); --bar:64px;
 }
@@ -51,7 +51,7 @@ button:active:not(:disabled) {filter:brightness(.93)}
 .brand {gap:10px;font-size:20px;font-weight:600;letter-spacing:-.4px;white-space:nowrap}
 .project {border-left:1px solid var(--line);padding-left:20px;gap:6px;min-width:0;color:var(--sub)}
 .project input {width:24em;max-width:28vw;min-width:0;text-overflow:ellipsis;padding:6px 4px;border-radius:4px}
-.project input:hover,.actions button:not(.primary):hover,.views button:hover,.toolbar select:hover {background:#edf4f6}
+.project input:hover,.actions button:not(.primary):hover,.views button:hover,.toolbar select:hover {background:#edf2fa}
 .actions {gap:6px;margin-left:auto;flex-shrink:0}
 .actions>button,.toggle,.drawerhead button {padding:0 12px;gap:7px;font-weight:500;font-size:13px;min-height:38px;border-radius:20px;color:var(--sub);justify-content:center}
 .actions svg {width:17px;height:17px}
@@ -79,7 +79,7 @@ aside>div:first-child button:hover {background:#eef7f6}
 .fields input[type=range] {height:20px;display:block;accent-color:var(--primary);background:linear-gradient(to right,var(--primary) var(--progress),#d6e5e9 var(--progress)) center/100% 4px no-repeat}
 .fields input[type=range]::-webkit-slider-thumb {appearance:none;height:14px;width:14px;background:var(--primary);border-radius:50%}
 .fields input[type=range]:hover::-webkit-slider-thumb {box-shadow:0 0 0 6px var(--selected)}
-.drawer {height:100dvh;max-height:100dvh;width:min(100vw,440px);max-width:100vw;margin:0;background:white;color:var(--ink)}
+.drawer {height:100dvh;max-height:100dvh;width:min(100%,440px);max-width:100%;margin:0;background:white;color:var(--ink)}
 .drawer::backdrop {background:#16264166}
 .drawer aside {width:100%;height:calc(100dvh - 56px)}
 .drawerhead {justify-content:space-between;font-size:17px;padding:0 16px;height:56px;border-bottom:1px solid var(--line)}
@@ -248,21 +248,32 @@ html[lang=en] .toolbar .template {min-width:0}
 html[lang=en] .views {scroll-padding-inline:8px}
 @media(max-width:620px){html[lang=en] .views button{font-size:11px;padding-inline:3px}}
 
-/* The studio keeps its dense working layout and uses the same mast and plot roles as the public tools. */
-.studio{font-family:var(--display)}
-.appbar{background:var(--mast);color:white;border:0}
-.brand{letter-spacing:-.65px;font-weight:680}.brand svg{border:1px solid #365365;border-radius:10px}
-.appbar .project{color:var(--fog);border-color:#395365}
-.appbar .project input{color:white}
-.appbar :is(.project input:hover,.project input:focus,.actions button:not(.primary):hover){background:#264556}
-.appbar .actions>button:not(.primary),.appbar .lab-link{color:#e3eff3}
-.appbar .segment{background:#0d2332;border-color:#456071}
-.appbar .segment button{color:var(--fog)}
-.appbar .segment button+button{border-color:#456071}
-.appbar .segment [aria-pressed=true],.appbar .segment [aria-pressed=true]:hover{color:var(--mint);background:#244659}
-.appbar .actions .primary{background:var(--mint);color:var(--night);font-weight:660;border-radius:9px}
-.appbar .actions .primary:hover{background:#a9f0e4}
-.appbar :focus-visible{outline-color:var(--gold)}
+.studio{font-family:var(--body)}
+.studio .appbar{background:var(--paper);border-bottom:1px solid var(--line)}
+.studio .brand{font:600 21px var(--display);letter-spacing:-.04em;gap:6px}
+.studio .brand svg{width:26px}
+.appbar .actions>button:not(.primary),.appbar .lab-link{color:var(--color-ink-2)}
+.studio .segment{border-radius:6px;background:var(--faint);border-color:var(--rim);padding:3px;gap:2px}
+.studio .segment button{border:0;border-radius:4px}
+.studio .segment [aria-pressed=true]{background:var(--surface);color:var(--primary);box-shadow:0 2px 0 var(--rim)}
+.studio .appbar button,.studio .drawerhead button{border-radius:6px}
+.studio .appbar .primary{background:var(--primary);color:var(--white);box-shadow:var(--shadow-key-accent);border:1px solid var(--press)}
+.studio .appbar .primary:hover{background:var(--color-accent-deep)}
+.studio :is(.toggle,.brief-actions button,.brief-actions a){box-shadow:var(--shadow-key);background:var(--surface);color:var(--ink);border:1px solid var(--rim);border-radius:6px}
+.studio :is(.toggle,.brief-actions button,.appbar .primary):active{box-shadow:var(--shadow-key-press);transform:translateY(2px)}
+.studio .toggle[aria-pressed=true]{color:var(--primary);background:var(--selected)}
+.studio :is(.stages,.metrics,.views,h2,.toolbar,.brief,.fields .tracking-wider){font-family:var(--display)}
+.studio .fields .tracking-wider{text-transform:none;font-size:15px;letter-spacing:-.015em;font-weight:600}
+.studio .fields input[type=number]{font:500 12px var(--mono)}
+.studio .brief{background:var(--tray);border:1px solid var(--line);color:var(--ink)}
+.studio .brief summary{font-size:15px}
+.studio .workspace main{padding-top:4px}
+.studio .views button{font-size:15px}
+.studio .stages strong{font-weight:600;letter-spacing:-.02em}
+.studio .stages small{font-family:var(--body)}
+.studio .trend-head h2{font-size:20px}
+@supports(corner-shape:bevel){.studio :is(.brief,.trend,.overview>section,.rounded-xl,.template,.period){border-radius:var(--notch);corner-shape:bevel round bevel round}}
+@media(max-width:720px){.studio .brand{font-size:17px}.studio .views button{font-size:12px}.studio .brief summary{font-size:14px}}
 .appbar .lab-link{font:550 13px var(--display);padding:10px 8px;white-space:nowrap}
 .appbar .lab-link:hover{text-decoration:underline;text-underline-offset:4px}
 .studio .metrics{padding:0 16px;gap:10px}
@@ -281,7 +292,7 @@ html[lang=en] .views {scroll-padding-inline:8px}
   .studio .toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:12px 0}
   .studio .toolbar .period{grid-column:3;grid-row:1;padding:0 6px;gap:4px}
   .studio .toolbar .case-entry{grid-column:1/3;line-height:28px;white-space:nowrap}
-  .studio .toolbar .case-entry::after{content:" ↗"}
+
   .studio .toolbar .period svg{display:none}
   .studio .toolbar .template{font-size:13px;padding-inline:6px;width:100%}
   .appbar .actions button{min-height:38px}

@@ -1,6 +1,6 @@
 # IAP Break-Even · Local tools
 
-[Dashboard](https://dot1226.github.io/iap-break-even/?lang=en) · [100 experiments](https://dot1226.github.io/iap-break-even/lab/) · [ZIP](https://github.com/Dot1226/iap-break-even/releases/download/v2.1.0/iap-break-even.zip) · [中文用法](#中文用法)
+[Dashboard](https://dot1226.github.io/iap-break-even/?lang=en) · [100 experiments](https://dot1226.github.io/iap-break-even/lab/) · [ZIP](https://github.com/Dot1226/iap-break-even/releases/download/v2.1.1/iap-break-even.zip) · [中文用法](#中文用法)
 
 [Monthly model for JavaScript and GitHub Actions](ACQUISITION.md#javascript) · [Starter project integrations](STARTERS.md)
 

@@ -19,9 +19,21 @@ async function main() {
   const balances = [1.03, 1.04].map((cpi) =>
     project([500, cpi, 6, 9.99, 10, 15, 1, 200, 2000, 1]).rows[11].cash.toFixed(2),
   );
+  const { renderCover } = await import('./cover.mjs');
+  renderCover();
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     const p = await browser.newPage({ viewport: { width: 1440, height: 1020 }, deviceScaleFactor: 1.5 });
+    await p.goto(local(''));
+    await p.evaluate(() => localStorage.setItem('iap-language', 'en'));
+    await p.reload();
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    await p.evaluate(() => document.fonts.ready);
+    await p.waitForTimeout(420);
+    await p.screenshot({ path: 'docs/assets/home.png' });
+    await p.setViewportSize({ width: 1440, height: 810 });
+    await p.locator('.current').screenshot({ path: join(root, 'cover.png') });
+    await p.setViewportSize({ width: 1440, height: 1020 });
     await p.goto(local('') + '?lang=en');
     await p.waitForTimeout(1500);
     await p.screenshot({ path: 'docs/assets/dashboard.png' });
@@ -57,10 +69,7 @@ async function main() {
           await p.evaluate(() => {
             const a = document.querySelector('.panel').getBoundingClientRect(),
               b = document.querySelector('[aria-pressed=true]').getBoundingClientRect();
-            return [
-              (b.left + b.width * 0.62 - a.left) / a.height,
-              (b.top + b.height * 0.5 - a.top) / a.height,
-            ];
+            return [(b.left + b.width * 0.62 - a.left) / a.height, (b.top + b.height * 0.5 - a.top) / a.height];
           }),
         );
         panels.push(b64(await p.locator('.panel').screenshot({ animations: 'disabled' })));
@@ -80,11 +89,16 @@ async function main() {
             x = c.getContext('2d');
           const theme = getComputedStyle(document.documentElement),
             v = (k) => theme.getPropertyValue('--' + k).trim();
-          const mint = v('mint'),
-            gold = v('gold'),
-            fog = v('fog'),
-            ink = v('night'),
-            white = '#f5fafb';
+          const mint = v('primary'),
+            gold = v('press'),
+            fog = v('sub'),
+            ink = v('paper'),
+            white = v('ink');
+          await Promise.all(
+            ['600 48px "Familjen Grotesk"', '500 16px "IBM Plex Sans"', '500 15px "JetBrains Mono"'].map((f) =>
+              document.fonts.load(f),
+            ),
+          );
           const t = (en, cn) => (zh ? cn : en);
           function text(s, l, y, size, col = white, w = 600, max = 1300, mono = false) {
             x.font = w + ' ' + size + 'px ' + v(mono ? 'mono' : 'display');
@@ -108,25 +122,31 @@ async function main() {
           function frame(h, title) {
             c.width = 1440;
             c.height = h;
-            const bg = x.createLinearGradient(0, 0, 1440, h * 0.5);
-            bg.addColorStop(0, ink);
-            bg.addColorStop(1, v('deep'));
-            rect(0, 0, 1440, h, 0, bg);
-            const grid = x.createLinearGradient(580, 0, 1440, 0);
-            grid.addColorStop(0, '#739eab00');
-            grid.addColorStop(1, '#739eab24');
-            for (let i = 0; i < 15; i++) rect(520, i * 68, 920, 1, 0, grid);
-            for (let i = 0; i < 12; i++) rect(608 + i * 82, 0, 1, h, 0, grid);
-            x.drawImage(logo, 74, 54, 52, 52);
-            text('IAP Break-Even', 142, 91, 32);
-            text(title, 800, 89, 19, gold, 600, 570, true);
-            rect(76, h - 108, 1288, 1, 0, '#38616f');
+            rect(0, 0, 1440, h, 0, ink);
+            x.save();
+            x.font = '13px "JetBrains Mono"';
+            for (let col = 0; col < 180; col++) {
+              const l = col * 8,
+                y = 137 + Math.sin(col / 17) * 14 + Math.cos(col / 8) * 5;
+              const amp = (0.5 + 0.5 * Math.cos(col / 8)) * (0.65 + 0.35 * Math.cos(col / 30));
+              for (let k = -2; k <= 2; k++) {
+                const n = Math.floor(amp * 8) - Math.abs(k) * 2;
+                if (n < 0) continue;
+                x.fillStyle = v('color-glyph-' + (1 + Math.floor(n / 3)));
+                x.fillText('.:-=+*#%@'[n], l, Math.round(y / 16) * 16 + 16 * k);
+              }
+            }
+            x.restore();
+            x.drawImage(logo, 74, 43, 40, 50);
+            text('IAP Break-Even', 124, 79, 34);
+            text(title, 800, 76, 22, gold, 500, 570);
+            rect(76, h - 108, 1288, 1, 0, v('rim'));
             text('github.com/Dot1226/iap-break-even', 76, h - 53, 23, fog, 500);
-            text(t('SYNTHETIC EXAMPLE', '模拟示例'), 1100, h - 53, 19, fog, 600, 260, true);
+            text(t('Synthetic example', '模拟示例'), 1110, h - 53, 23, fog, 500, 250);
           }
           const data = {
             cpi: [
-              t('ACQUISITION  /  COST PER INSTALL', '获客成本  /  每次安装成本上限'),
+              t('Acquisition costs', '获客成本  /  每次安装成本上限'),
               t('How much can', '每次安装，'),
               t('you bid?', '最多能花多少钱？'),
               t('500 installs a month  ·  $9.99 plan', '月安装 500 次  ·  月订阅 $9.99'),
@@ -136,7 +156,7 @@ async function main() {
               '$',
             ],
             study: [
-              'RESEARCH  /  1,000 CASES',
+              'Research   /   1,000 cases',
               'How long until',
               'cash recovery?',
               '1,000 synthetic subscription scenarios',
@@ -146,7 +166,7 @@ async function main() {
               '',
             ],
             pricing: [
-              'PRICING LAB  /  100 CASES',
+              'Pricing lab   /   100 cases',
               'A higher price.',
               'More cash?',
               '$12.99 plan  ·  Three conversion rates',
@@ -156,7 +176,7 @@ async function main() {
               '$',
             ],
             payback: [
-              'MONTHLY PLAN  /  PAYBACK',
+              'Monthly plan   /   Payback',
               'Profit in month 8.',
               'Cash in month 22.',
               '500 installs a month  ·  $2.00 CPI',
@@ -166,7 +186,7 @@ async function main() {
               'M',
             ],
             tokens: [
-              'AI ECONOMICS  /  36 CASES',
+              'AI costs   /   36 cases',
               'What does more',
               'AI usage cost?',
               'Monthly tokens per paying user',
@@ -203,8 +223,8 @@ async function main() {
                 n = values[i],
                 end = zero + n * span;
               text(label, 800, y + 8, 22, fog, 550, 116);
-              rect(Math.min(end, zero), y - 8, Math.abs(n * span), 16, 5, n < 0 ? '#f0aa91' : mint);
-              dot(end, y, 13, '#173443');
+              rect(Math.min(end, zero), y - 8, Math.abs(n * span), 16, 5, n < 0 ? v('warning') : mint);
+              dot(end, y, 13, v('selected'));
               dot(end, y, 8, gold);
               const amount = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0 });
               text(
@@ -276,10 +296,10 @@ async function main() {
               fade = 1 - (1 - Math.min(1, u * 6)) ** 3;
             if (overview) {
               const tags = [
-                t('CASH RECOVERY', '现金回本'),
-                t('PRICING', '订阅定价'),
-                t('SENSITIVITY', '敏感性分析'),
-                t('AI COSTS', 'AI 成本'),
+                t('Cash recovery', '现金回本'),
+                t('Pricing', '订阅定价'),
+                t('Sensitivity', '敏感性分析'),
+                t('AI costs', 'AI 成本'),
               ];
               frame(810, tags[step] + '    /    0' + (step + 1) + '   —   04');
               const img = slides[step],
@@ -291,8 +311,8 @@ async function main() {
               x.save();
               x.globalAlpha = 0.45 + fade * 0.55;
               x.translate(0, 16 * (1 - fade));
-              const pad=step===2?18:1;
-              rect(l - pad, top - pad, w + pad * 2, h + pad * 2, 16, step === 3 ? '#477283' : '#fff');
+              const pad = step === 2 ? 18 : 1;
+              rect(l - pad, top - pad, w + pad * 2, h + pad * 2, 16, step === 3 ? v('rim') : '#fff');
               x.save();
               x.beginPath();
               x.roundRect(l, top, w, h, 15);
@@ -305,10 +325,7 @@ async function main() {
               text(desc, 77, 458, 25, fog, 450, 593);
               text(sub, 77, 499, 25, fog, 450, 593);
             } else {
-              frame(
-                810,
-                t('COST PER INSTALL    /    0', '获客成本上限    /    0') + (step + 1) + '   —   04',
-              );
+              frame(810, t('Cost per install    /    0', '获客成本上限    /    0') + (step + 1) + '   —   04');
               const img = images[[0, 0, 1, 2][step]],
                 height = 528,
                 width = (height * img.width) / img.height,
@@ -316,7 +333,7 @@ async function main() {
               x.save();
               x.globalAlpha = 0.35 + fade * 0.65;
               x.translate(0, 16 * (1 - fade));
-              rect(left - 1, 143, width + 2, height + 2, 15, '#476e7b');
+              rect(left - 1, 143, width + 2, height + 2, 15, v('rim'));
               x.save();
               x.beginPath();
               x.roundRect(left, 144, width, height, 14);
@@ -328,7 +345,7 @@ async function main() {
                 const phase = Math.min(1, u * 2.5);
                 x.save();
                 x.globalAlpha = 1 - phase;
-                dot(left + tx * height, 144 + ty * height, 10 + phase * 32, '#f3d8a055');
+                dot(left + tx * height, 144 + ty * height, 10 + phase * 32, v('key-halo'));
                 dot(left + tx * height, 144 + ty * height, 8, gold);
                 x.restore();
               }
@@ -340,14 +357,20 @@ async function main() {
                 for (let j = 0; j < 2; j++) {
                   const l = 78 + j * 305;
                   text('$1.0' + (j + 3) + ' CPI', l, 527, 20, fog, 600, 280, true);
-                  text((j ? '−' : '+') + '$' + Math.abs(balances[j]).toFixed(2), l, 593, 48, j ? gold : mint);
+                  text(
+                    (j ? '−' : '+') + '$' + Math.abs(balances[j]).toFixed(2),
+                    l,
+                    593,
+                    48,
+                    j ? v('warning') : mint,
+                  );
                 }
               } else text(sub, 78, 509, 28, fog, 450, 675);
             }
             x.restore();
             const end = 76 + (1288 * (idx + 1)) / 480;
             rect(76, 701, end - 76, 3, 1, mint);
-            dot(end, 702, 10, '#f3d8a029');
+            dot(end, 702, 10, v('key-halo'));
             dot(end, 702, 5, gold);
             return c.toDataURL('image/jpeg', 0.963).split(',')[1];
           };

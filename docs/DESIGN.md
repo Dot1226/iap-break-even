@@ -10,26 +10,25 @@ Begin with a decision. Show the time horizon, currency and a comparable number. 
 
 | Role | Color | Use |
 | --- | --- | --- |
-| Night / deep | `#0C1928` → `#122F3D` | Cover, navigation in the full model, presentation backgrounds |
-| Mint | `#74E1CE` | Highlighted values and lines on dark surfaces |
-| Gold | `#F3D8A0` | Recovery point, selected deadline or chapter mark |
-| Fog | `#BAD1DB` | Supporting text on dark surfaces |
-| Paper / surface | `#F3F6F8` / `#FFFFFF` | Workspace and editable controls |
-| Ink / secondary | `#10283A` / `#476073` | Headings, labels, units and notes on light surfaces |
-| Primary | `#00685F` | Links and actions on light surfaces |
+| Paper | `--color-paper` | Cool near-white workspace and page background |
+| Ink | `--color-ink` | Headings, figures and navigation |
+| Cobalt | `--color-accent` | Primary action, focus and cash recovery |
+| Graphite | `--color-graphite` | Scenario plots and acquisition results |
+| Hairline | `--color-rule` | Table rows and panel edges |
+| Signal | `--color-glyph-1` through `--color-glyph-4` | The 8 by 16 character field |
 
-The icon pairs a recovery curve with a single gold point. Keep its square aspect ratio. The three cover curves illustrate the idea. For results, plot the calculated values and identify synthetic inputs explicitly.
+The three columns of the mark refer to monthly profit, cumulative profit and cash recovery. The cover uses the model’s synthetic monthly baseline. It reports the first month each milestone holds through month 24.
 
 ## Interfaces
 
-- Use system sans-serif fonts, tabular figures and a monospace face for small chapter labels. Align currency by the right edge of table cells.
-- Use a maximum 1,140 px content width on public calculators, 16 px mobile gutters and 12–16 px corner radii. Keep data density higher in the full dashboard.
-- Preserve focus outlines and keyboard access. Use a label, check mark or outline alongside color for selected states. Test narrow screens and reduced motion. Keep both language options accessible.
-- When sharing, use examples with fictional values. Inspect filenames, headers, metadata and visible account information before publication.
+- Use Familjen Grotesk for headings and figures, IBM Plex Sans for reading and JetBrains Mono for machine values and the character field. Local system fonts cover Chinese. Keep font notices in offline builds.
+- Set the landing page in a centered 1,440 px frame. Calculators use a 1,140 px content width with 16 px mobile gutters. Cut opposing corners on panels. Reserve the raised bottom edge for pressable controls.
+- Pair selection color with an outline, label or pressed state. Keep keyboard focus visible. The field pauses outside the viewport and stays still for reduced motion.
+- Publish synthetic examples. Inspect filenames, account information and visible assumptions before sharing.
 
 ## Video and social cards
 
-The two tours use 1,440 × 810 H.264, 24 fps, four five-second chapters and no audio. Each chapter has a short decision, a number and a view from the working calculator. A gold marker tracks elapsed time. Social cards use a 1,440 × 756 canvas. Keep the source, simulation label and units visible.
+The two bilingual tours use 1,440 × 810 H.264, 24 fps, four five-second chapters and no audio. Each chapter has a short decision, a number and a view from the working calculator. A blue marker tracks elapsed time. Social cards use a 1,440 × 756 canvas. Keep the source, simulation label and units visible.
 
 [English overview](https://dot1226.github.io/iap-break-even/overview-en.mp4) · [中文总览](https://dot1226.github.io/iap-break-even/overview-zh.mp4) · [CPI demo](https://dot1226.github.io/iap-break-even/cpi/demo.mp4) · [获客试算](https://dot1226.github.io/iap-break-even/cpi/zh/demo.mp4)
 

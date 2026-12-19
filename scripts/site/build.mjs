@@ -1,11 +1,12 @@
 import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import {home} from './home/build.mjs';
 import { origin, theme } from './identity.mjs';
 const site = process.argv[2];
 if (!site) throw Error('Specify a site output folder');
 mkdirSync(site, { recursive: true });
-copyFileSync('dist/IAP.html', join(site, 'index.html'));
+home(site);
 const paths = [''];
 for (const page of ['tokens', 'app-monetization']) {
   const dir = join(site, page);

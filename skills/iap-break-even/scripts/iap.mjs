@@ -10258,7 +10258,7 @@ var ai_subscription_default = {
 };
 
 // package.json
-var version = "2.1.0";
+var version = "2.1.1";
 
 // scripts/launch/cli.mjs
 var fields = ["installs", "cpi", "conversionPct", "price", "churnPct", "feePct", "service", "overhead", "upfront", "lagMonths"];

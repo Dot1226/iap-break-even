@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/cover.svg" width="100%" alt="IAP Break-Even · 订阅应用的三条投资回收曲线">
+<img src="docs/assets/cover.svg" width="100%" alt="IAP Break-Even 月订阅示例，单月盈利、累计利润回正和现金回本的三个时间点">
 
 <h1>开源 IAP 商业模型</h1>
 
@@ -9,7 +9,7 @@
 
 Open-source financial model for subscription apps, in-app purchases and AI token costs.
 
-[![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=122f3d)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-00685f)](LICENSE)
+[![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=075dd6)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-253349)](LICENSE)
 
 **[试算&nbsp;Demo](https://dot1226.github.io/iap-break-even/)** · [下载&nbsp;HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) | [中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
 
@@ -31,6 +31,8 @@ Open-source financial model for subscription apps, in-app purchases and AI token
   <a href="#user-content-en-code">Code</a> ·
   <a href="#user-content-en-help">Help</a> · <a href="#user-content-zh">中文</a>
 </p>
+
+[![Adjust cost per install to explore payback](docs/assets/home.png)](https://dot1226.github.io/iap-break-even/)
 
 [**CPI calculator**](https://dot1226.github.io/iap-break-even/cpi/) · [1,000 cases](docs/STUDY.md) · [AI costs](docs/AI-CREDITS.md) · [JS & Actions](docs/ACQUISITION.md#javascript)
 
