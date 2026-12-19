@@ -453,6 +453,22 @@ body {
     scroll-behavior: auto !important;
   }
 }
+:root {
+  --input-line: #bdcdd6;
+  --invalid-line: #af362f;
+  --invalid-bg: #fff5f3;
+  --label-ink: #304b5e;
+  --nav-ink: #355066;
+  --win-bg: #e6f0ff;
+  --win-ink: #183569;
+  --loss-bg: #fbefde;
+  --loss-ink: #77461d;
+  --focus-ring: #075dd6;
+  --warning-line: #bd8646;
+  --choice-bg: #edf3f6;
+  --language-ink: #23465b;
+  --table-rule: #e4edf0;
+}
 html {
   background: var(--paper);
   color-scheme: light;
@@ -460,7 +476,7 @@ html {
 body:not(.widget) {
   width: 100%;
   margin: auto;
-  padding: 0 max(4vw, calc((100% - 1140px) / 2)) 40px;
+  padding: 0 max(4vw, calc((100% - 1140px) / 2)) var(--space-xl);
   max-width: none;
 }
 body {
@@ -498,9 +514,9 @@ body h2 {
   text-wrap: balance;
 }
 body :is(input[type='number'], select, textarea) {
-  border: 1px solid #bdcdd6;
+  border: 1px solid var(--input-line);
   border-radius: 8px;
-  background: white;
+  background: var(--white);
   color: var(--ink);
   min-height: 42px;
   min-width: 0;
@@ -509,8 +525,8 @@ body :is(input, select, textarea):hover {
   border-color: var(--primary);
 }
 body input:invalid {
-  border-color: #af362f;
-  background: #fff5f3;
+  border-color: var(--invalid-line);
+  background: var(--invalid-bg);
 }
 body :is(select, summary, button) {
   cursor: pointer;
@@ -520,7 +536,7 @@ body button:disabled {
   cursor: not-allowed;
 }
 body label {
-  color: #304b5e;
+  color: var(--label-ink);
   font-weight: 550;
 }
 body :is(.scroll, .plot, #inputs, .box, section:not(#results), .panel) {
@@ -541,7 +557,7 @@ header.mast {
   height: auto;
   min-height: 76px;
   margin: 0;
-  padding: 12px 0;
+  padding: var(--space-sm) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -573,13 +589,13 @@ header.mast {
   flex-wrap: wrap;
 }
 .mast .tools {
-  gap: 8px;
+  gap: var(--space-xs);
 }
 .mast :is(a, button) {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  color: #355066;
+  color: var(--nav-ink);
   text-decoration: none;
   min-height: 40px;
   border-radius: 8px;
@@ -596,10 +612,10 @@ header.mast {
   border: 1px solid var(--line);
   padding: 0 14px;
   font: 600 14px var(--display);
-  background: white;
+  background: var(--white);
 }
 .mast .tools .git {
-  color: white;
+  color: var(--white);
   background: var(--deep);
   border-color: var(--deep);
 }
@@ -610,7 +626,7 @@ header.mast {
 }
 .mast .tools .git:hover {
   background: var(--primary);
-  color: white;
+  color: var(--white);
 }
 body .banner {
   isolation: isolate;
@@ -653,7 +669,7 @@ body .banner p {
 }
 .report .metrics,
 .lab .delta {
-  background: white;
+  background: var(--white);
   border: 1px solid var(--line);
   border-radius: 12px;
   gap: 0;
@@ -663,7 +679,7 @@ body .banner p {
 .report .metrics div,
 .lab .delta div {
   border: 0;
-  padding: 0 clamp(16px, 2vw, 32px);
+  padding: 0 clamp(var(--space-md), 2vw, 32px);
   min-width: 0;
 }
 .report .metrics div + div,
@@ -682,30 +698,30 @@ body .banner p {
 }
 .report nav:not(.mast nav) {
   justify-content: flex-start;
-  gap: 14px 24px;
+  gap: 14px var(--space-lg);
 }
 .report .win,
 .report .selected,
 .lab .decision,
 .lab tr.chosen {
-  background: #e6f0ff;
-  color: #183569;
+  background: var(--win-bg);
+  color: var(--win-ink);
 }
 .report .early,
 .lab #test {
   background: var(--primary);
-  color: white;
+  color: var(--white);
 }
 .report .loss {
-  background: #fbefde;
-  color: #77461d;
+  background: var(--loss-bg);
+  color: var(--loss-ink);
 }
 .report td button[aria-pressed='true'] {
   outline: 3px solid var(--night);
-  box-shadow: inset 0 0 0 2px white;
+  box-shadow: inset 0 0 0 2px var(--white);
 }
 .report td button:hover {
-  box-shadow: inset 0 0 0 2px #075dd6;
+  box-shadow: inset 0 0 0 2px var(--focus-ring);
 }
 body.payback #results div {
   border: 1px solid var(--line);
@@ -724,7 +740,7 @@ body.lab .decision p {
   color: var(--ink);
 }
 body.widget {
-  background: white;
+  background: var(--white);
 }
 .widget .mast {
   padding: 6px 0;
@@ -744,7 +760,7 @@ body.widget {
   height: 26px;
 }
 .widget .tools :is(a, button) {
-  padding: 0 8px;
+  padding: 0 var(--space-xs);
   font-size: 12px;
   min-height: 34px;
 }
@@ -752,14 +768,14 @@ body.widget {
   border-color: var(--primary);
 }
 .widget .metrics div:last-child {
-  border-color: #bd8646;
+  border-color: var(--warning-line);
 }
 body.widget button:not(.mast button) {
   min-height: 38px;
 }
 body.widget #badge {
   background: var(--deep);
-  color: white;
+  color: var(--white);
   border-color: var(--deep);
 }
 @media (max-width: 990px) {
@@ -772,7 +788,7 @@ body.widget #badge {
     scrollbar-width: thin;
   }
   header.mast {
-    gap: 4px;
+    gap: var(--space-2xs);
     min-height: 62px;
   }
   .mast nav a {
@@ -789,7 +805,7 @@ body.widget #badge {
 }
 @media (max-width: 700px) {
   body:not(.widget) {
-    padding: 0 16px 24px;
+    padding: 0 var(--space-md) var(--space-lg);
   }
   .mast .tools :is(button, a) {
     padding: 0 10px;
@@ -806,7 +822,7 @@ body.widget #badge {
   body .banner {
     padding: 23px 20px;
     border-radius: 12px;
-    margin-bottom: 16px;
+    margin-bottom: var(--space-md);
   }
   .banner::after {
     opacity: 0.19;
@@ -825,8 +841,8 @@ body.widget #badge {
   }
   .banner :is(aside, .tag, .k, .eyebrow, small) {
     font-size: 10px;
-    letter-spacing: 0.06em;
-    gap: 8px;
+    letter-spacing: normal;
+    gap: var(--space-xs);
   }
   .report .metrics {
     padding: 14px 0;
@@ -839,10 +855,10 @@ body.widget #badge {
     margin-bottom: 5px;
   }
   .lab .delta {
-    padding: 4px 0;
+    padding: var(--space-2xs) 0;
   }
   .lab .delta div {
-    padding: 10px 12px;
+    padding: 10px var(--space-sm);
     gap: 6px;
   }
   .lab .delta div + div {
@@ -855,11 +871,11 @@ body.widget #badge {
 }
 @media (max-width: 360px) {
   .mast .tools {
-    gap: 4px;
+    gap: var(--space-2xs);
   }
   .mast .tools :is(button, a) {
     font-size: 12px;
-    padding: 0 8px;
+    padding: 0 var(--space-xs);
   }
   .mast .wordmark {
     font-size: 15px;
@@ -884,7 +900,7 @@ body.app-monetization .box {
   color: var(--ink);
 }
 .app-monetization .buttons button {
-  background: #edf3f6;
+  background: var(--choice-bg);
   color: var(--ink);
   min-width: 60px;
 }
@@ -897,7 +913,7 @@ body.app-monetization .box {
   background: var(--night);
 }
 .tokens .chart h2 {
-  color: white;
+  color: var(--white);
 }
 .lab .decision #test {
   padding: 10px 15px;
@@ -911,7 +927,7 @@ body.app-monetization .box {
   background: var(--deep);
 }
 .mast .tools .git {
-  color: white;
+  color: var(--white);
 }
 .banner small {
   max-width: 64%;
@@ -941,7 +957,7 @@ body.cpi .pair .line b {
   font-weight: 630;
 }
 .cpi .pair #cliff {
-  padding-block: 4px;
+  padding-block: var(--space-2xs);
   font-weight: 600;
 }
 .cpi .pair #note {
@@ -949,8 +965,8 @@ body.cpi .pair .line b {
   font-size: 13px;
 }
 header.mast .tools #lang {
-  color: #23465b;
-  background: white;
+  color: var(--language-ink);
+  background: var(--white);
 }
 @media (max-width: 700px) {
   .banner small {
@@ -996,7 +1012,7 @@ header.mast .tools #lang {
     justify-self: start;
   }
   .app-monetization .buttons button {
-    padding: 7px 12px;
+    padding: 7px var(--space-sm);
   }
   .cpi .pair form {
     display: block;
@@ -1008,7 +1024,7 @@ header.mast .tools #lang {
   }
 }
 .report .cutoffs {
-  margin-block: 24px;
+  margin-block: var(--space-lg);
 }
 .report .cutoffs h2 {
   margin-top: 0;
@@ -1017,8 +1033,8 @@ header.mast .tools #lang {
   display: grid;
   grid-template-columns: 48px 1fr 50px;
   align-items: center;
-  gap: 12px;
-  margin: 12px 0;
+  gap: var(--space-sm);
+  margin: var(--space-sm) 0;
 }
 .report .cutoffs strong {
   text-align: right;
@@ -1026,7 +1042,7 @@ header.mast .tools #lang {
 .report .cutoffs i,
 .report .cutoffs b {
   display: block;
-  background: #e4edf0;
+  background: var(--table-rule);
   border-radius: 8px;
   height: 10px;
 }
@@ -1036,7 +1052,7 @@ header.mast .tools #lang {
 }
 .report .cutoffs a {
   display: inline-block;
-  margin-top: 12px;
+  margin-top: var(--space-sm);
   font-weight: 600;
 }
 body {
@@ -1122,7 +1138,7 @@ body table {
   font-variant-numeric: tabular-nums;
 }
 body h2 {
-  margin-block: 32px 12px;
+  margin-block: 32px var(--space-sm);
   letter-spacing: -0.03em;
 }
 body :is(.line, .box, .chart, .cutoffs) h2 {
@@ -1262,7 +1278,7 @@ body .panel .chip {
 }
 @media (max-width: 990px) {
   body header.mast {
-    padding: 12px 0 0;
+    padding: var(--space-sm) 0 0;
   }
   body .mast .wordmark {
     font-size: 20px;
@@ -1271,7 +1287,7 @@ body .panel .chip {
 @media (max-width: 700px) {
   body .mast .wordmark {
     font-size: 18px;
-    gap: 4px;
+    gap: var(--space-2xs);
   }
   body .mast .wordmark svg {
     width: 22px;
@@ -1297,7 +1313,7 @@ body .panel .chip {
   }
   body .banner p {
     font-size: 16px;
-    margin-top: 16px;
+    margin-top: var(--space-md);
     max-width: none;
     color: var(--color-ink-2);
   }
@@ -1329,7 +1345,7 @@ body .banner .flow {
   pointer-events: none;
 }
 body.widget .mast {
-  padding-block: 8px;
+  padding-block: var(--space-xs);
 }
 body.widget .mast .wordmark {
   font-size: 17px;
@@ -1340,7 +1356,7 @@ body.widget .mast .tools > * {
 }
 body.widget .mast .tools :is(#lang, .git) {
   font-size: 13px;
-  padding-inline: 8px;
+  padding-inline: var(--space-xs);
 }
 body.widget h1 {
   font-family: var(--display);
@@ -1355,7 +1371,7 @@ body .panel .chart .fill {
 }
 </style></head><body class="cpi"><header class="mast">
  <a class="wordmark" href="https://dot1226.github.io/iap-break-even/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40" fill="none" aria-hidden="true"><path fill="#075dd6" d="M1 16h5v8H1zm0 11h5v8H1zm9-18h5v8h-5zm0 11h5v8h-5zm9-18h5v8h-5zm0 11h5v8h-5z"/><path fill="#075dd6" d="M10 31h5v4h-5zm9-7h5v11h-5z" opacity=".35"/></svg>IAP Break-Even</a>
-<nav aria-label="分析工具"><a data-zh="测算台" data-en="Model" href="https://dot1226.github.io/iap-break-even/?lang=zh" >测算台</a><a data-zh="回本" data-en="Payback" href="https://dot1226.github.io/iap-break-even/payback/zh/" >回本</a><a data-zh="获客" data-en="Acquisition" href="https://dot1226.github.io/iap-break-even/cpi/zh/" aria-current="page">获客</a><a data-zh="定价" data-en="Pricing" href="https://dot1226.github.io/iap-break-even/lab/zh/" >定价</a><a data-zh="研究" data-en="Research" href="https://dot1226.github.io/iap-break-even/study/zh/" >研究</a><a data-zh="AI 成本" data-en="AI costs" href="https://dot1226.github.io/iap-break-even/tokens/?lang=zh" >AI 成本</a></nav>
+<nav aria-label="分析工具"><a data-zh="测算台" data-en="Model" href="https://dot1226.github.io/iap-break-even/?lang=zh" >测算台</a><a data-zh="回本" data-en="Payback" href="https://dot1226.github.io/iap-break-even/payback/zh/" >回本</a><a data-zh="获客" data-en="Acquisition" href="https://dot1226.github.io/iap-break-even/cpi/zh/" aria-current="page">获客</a><a data-zh="定价" data-en="Pricing" href="https://dot1226.github.io/iap-break-even/lab/zh/" >定价</a><a data-zh="研究" data-en="Research" href="https://dot1226.github.io/iap-break-even/study/zh/" >研究</a><a data-zh="AI 成本" data-en="AI costs" href="https://dot1226.github.io/iap-break-even/tokens/" >AI 成本</a></nav>
  <div class="tools"><button id="lang">English</button><a class="git" target="_blank" rel="noopener" href="https://github.com/Dot1226/iap-break-even">GitHub</a></div></header>
 <main>
 <div class="banner"><canvas class="flow" aria-hidden="true"></canvas><small data-en="Subscription economics   /   Acquisition" data-zh="订阅商业模型　/　获客成本">订阅商业模型　/　获客成本</small>
