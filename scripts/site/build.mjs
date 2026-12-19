@@ -27,6 +27,8 @@ for (const page of ['payback', 'lab', 'study', 'acquisition']) {
   const path = page === 'acquisition' ? 'cpi' : page;
   paths.push(path + '/', path + '/zh/');
 }
+execFileSync(process.execPath, ['scripts/economics/build.mjs', site], { stdio: 'inherit' });
+paths.push('report/', 'report/zh/', 'economics/', 'economics/zh/');
 checkPages(site, paths);
 writeFileSync(
   join(site, 'sitemap.xml'),

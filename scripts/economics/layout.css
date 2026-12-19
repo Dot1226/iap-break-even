@@ -1,0 +1,197 @@
+* {
+  box-sizing: border-box;
+}
+#plot {
+  margin: 0;
+  padding: clamp(var(--space-md), 4vw, 48px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#plot h2 {
+  font: 600 clamp(23px, 3vw, 38px) / 1.2 var(--display);
+  margin: var(--space-sm) 0 32px;
+}
+#plot figcaption {
+  font-weight: 600;
+  color: var(--primary);
+}
+#plot p {
+  margin: 28px 0 0;
+  font-size: 14px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr;
+  gap: 3%;
+  padding: var(--space-sm) 0;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.pair span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 600;
+}
+.pair i {
+  height: 18px;
+  background: var(--primary);
+  border-radius: 0 3px 3px 0;
+}
+.pair span:last-child i {
+  background: var(--nav-ink);
+}
+.legend {
+  color: var(--sub);
+  font-size: 14px;
+}
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin: 26px 0;
+  font-weight: 500;
+}
+main .next:last-child {
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+article {
+  max-width: 740px;
+  margin: 48px auto;
+  font-size: 18px;
+}
+article h2 {
+  margin: 36px 0 var(--space-sm);
+}
+.sheet,
+.sheet form,
+.canvas {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.sheet {
+  gap: 6%;
+}
+.sheet h2 {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.sheet label,
+.canvas label {
+  font-weight: 500;
+  font-size: 14px;
+}
+.sheet input[type='number'],
+.canvas textarea {
+  display: block;
+  font: inherit;
+  font-size: 16px;
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+}
+.sheet input:invalid {
+  outline: 2px solid var(--invalid-line);
+}
+.result {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(var(--space-md), 3vw, 36px);
+}
+.result output {
+  display: block;
+  color: var(--primary);
+  font: 600 clamp(28px, 3.6vw, 48px) / 1.4 var(--display);
+  overflow-wrap: anywhere;
+  margin-top: var(--space-sm);
+}
+.result dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: var(--space-sm) 0;
+}
+.result dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.sheet button,
+details button {
+  padding: 11px 15px;
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 7px;
+  background: var(--primary);
+  color: var(--white);
+  align-self: end;
+}
+.sheet button:disabled {
+  background: var(--choice-bg);
+  color: var(--sub);
+  cursor: default;
+}
+.result button,
+details button {
+  margin-top: 15px;
+  display: block;
+}
+main details {
+  margin: 28px 0;
+}
+main summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.canvas {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 810px) {
+  .sheet,
+  .canvas {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  .sheet form {
+    gap: var(--space-sm);
+  }
+  .pair {
+    font-size: 13px;
+    gap: var(--space-xs);
+    grid-template-columns: 1.2fr 2fr 2fr;
+  }
+  .pair span {
+    gap: var(--space-2xs);
+  }
+  .pair i {
+    max-width: calc(100% - 28px);
+  }
+}
+@media print {
+  body .mast,
+  main .banner,
+  .result label,
+  main button,
+  main .next {
+    display: none !important;
+  }
+  .sheet,
+  .canvas {
+    gap: var(--space-xs);
+  }
+  .canvas textarea {
+    height: 10em;
+  }
+  main details[open] {
+    break-before: page;
+  }
+}
+.sheet,.canvas { --input-line:var(--nav-ink); --rim:var(--nav-ink); }
