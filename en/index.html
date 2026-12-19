@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDMyIDQwIiBmaWxsPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZmlsbD0iIzA3NWRkNiIgZD0iTTEgMTZoNXY4SDF6bTAgMTFoNXY4SDF6bTktMThoNXY4aC01em0wIDExaDV2OGgtNXptOS0xOGg1djhoLTV6bTAgMTFoNXY4aC01eiIvPjxwYXRoIGZpbGw9IiMwNzVkZDYiIGQ9Ik0xMCAzMWg1djRoLTV6bTktN2g1djExaC01eiIgb3BhY2l0eT0iLjM1Ii8+PC9zdmc+" />
-    <meta name="description" content="Estimate how much cash a subscription app needs, when it breaks even and what you can spend per install. Compare prices, churn and AI token costs. Open source on GitHub.">
-<title>Subscription app payback calculator and IAP financial model | IAP Break-Even</title>
+    <meta name="description" content="Compare in-app purchase (IAP) revenue from one-time sales and subscriptions against ads. Calculate launch funding, cash payback and how much you can spend per install.">
+<title>IAP Calculator for In-App Purchases and Payback | IAP Break-Even</title>
 <link rel="canonical" href="https://dot1226.github.io/iap-break-even/en/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://dot1226.github.io/iap-break-even/en/">
-<meta property="og:title" content="Subscription app payback calculator and IAP financial model | IAP Break-Even"><meta property="og:description" content="Estimate how much cash a subscription app needs, when it breaks even and what you can spend per install. Compare prices, churn and AI token costs. Open source on GitHub.">
+<meta property="og:title" content="IAP Calculator for In-App Purchases and Payback | IAP Break-Even"><meta property="og:description" content="Compare in-app purchase (IAP) revenue from one-time sales and subscriptions against ads. Calculate launch funding, cash payback and how much you can spend per install.">
 <meta property="og:image" content="https://dot1226.github.io/iap-break-even/cover.png"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"IAP Break-Even","description":"Estimate how much cash a subscription app needs, when it breaks even and what you can spend per install. Compare prices, churn and AI token costs. Open source on GitHub.","url":"https://dot1226.github.io/iap-break-even/en/","codeRepository":"https://github.com/Dot1226/iap-break-even","programmingLanguage":"TypeScript","license":"https://github.com/Dot1226/iap-break-even/blob/main/LICENSE","author":{"@type":"Person","name":"Dot1226","url":"https://github.com/Dot1226"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","inLanguage":"en","name":"IAP Break-Even","description":"Compare in-app purchase (IAP) revenue from one-time sales and subscriptions against ads. Calculate launch funding, cash payback and how much you can spend per install.","url":"https://dot1226.github.io/iap-break-even/en/","codeRepository":"https://github.com/Dot1226/iap-break-even","programmingLanguage":"TypeScript","license":"https://github.com/Dot1226/iap-break-even/blob/main/LICENSE","author":{"@type":"Person","name":"Dot1226","url":"https://github.com/Dot1226"}}</script>
 
   <link rel="alternate" hreflang="zh-Hans" href="https://dot1226.github.io/iap-break-even/">
 <link rel="alternate" hreflang="en" href="https://dot1226.github.io/iap-break-even/en/">
@@ -733,7 +733,7 @@ body {
   border-radius: var(--round);
 }
 .front #tools h2 {
-  grid-row: span 2;
+  grid-row: auto;
   padding: 36px;
   line-height: 1.19;
   font-size: clamp(30px, 3.24vw, 46px);
@@ -964,6 +964,9 @@ body {
   }
   .front #tools {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .front #tools .decision:last-child {
+    grid-column: 1 / -1;
   }
   .front #tools h2 {
     grid-row: auto;
@@ -1446,7 +1449,7 @@ body {
 <div class="frame">
 <div class="lead">
 <h1 id="question"><span data-cn="这款 App 值得做吗？" data-us="Is your app worth ">Is your app worth </span><br><span data-cn="多久能回本？" data-us="the investment?">the investment?</span></h1>
-<p><span data-cn="面向开发者和产品团队的开源 IAP 商业模型。" data-us="An open-source financial model for subscription apps. ">An open-source financial model for subscription apps. </span><br><span data-cn="算清订阅 App 的启动资金和追加投入回报。" data-us="See when you’ll break even and whether to invest more.">See when you’ll break even and whether to invest more.</span></p>
+<p><span data-cn="用开源 IAP 商业模型评估应用内购买收入。" data-us="Model in-app purchase (IAP) revenue and costs. ">Model in-app purchase (IAP) revenue and costs. </span><br><span data-cn="算清 App 需要投入多少钱，何时能收回。" data-us="See how much cash you need and when you’ll earn it back.">See how much cash you need and when you’ll earn it back.</span></p>
 <div class="heroActions">
 <a class="key" data-route="model" href="../?lang=en"><span data-cn="开始测算" data-us="Open the model">Open the model</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <button id="watch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5 15 12 10 15.5Z" fill="currentColor"/></svg><span data-cn="观看演示" data-us="Watch demo">Watch demo</span></button>
@@ -1529,6 +1532,11 @@ body {
 </section>
 <section id="tools" aria-labelledby="goal">
 <h2 id="goal"><span data-cn="哪些因素会影响回本？" data-us="Which part of your business needs a closer look?">Which part of your business needs a closer look?</span></h2>
+<a class="decision" data-route="iap-calculator" data-tags="iap calculator in-app purchase revenue profit monetization ads lifetime purchase IAP 收入 利润 广告 买断 应用内购买" href="../iap-calculator/">
+<svg viewBox="0 0 72 48" aria-hidden="true"><path class="shade" d="M6 8H44V15H6ZM6 22H65V29H6ZM6 36H31V43H6Z"/><path d="M6 8H44V15H6ZM6 22H65V29H6ZM6 36H31V43H6Z"/><path class="rule" d="M36 2V46" stroke-dasharray="2 3"/></svg>
+<h3><span data-cn="买断、订阅还是广告，哪种收入更高？" data-us="Should I use ads, subscriptions or a one-time price?">Should I use ads, subscriptions or a one-time price?</span></h3>
+<p><span data-cn="用同一批新增用户，在扣除平台抽成和获客成本后比较首年收益。" data-us="Compare first-year proceeds from the same installs after store fees and acquisition costs.">Compare first-year proceeds from the same installs after store fees and acquisition costs.</span></p>
+<strong><span data-cn="打开 IAP 收入计算器" data-us="Open the IAP calculator">Open the IAP calculator</span><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></strong></a>
 <a class="decision" data-route="cpi" data-tags="CPI acquisition RevenueCat CSV 投放 获客 买量 广告" href="../cpi/">
 <svg viewBox="0 0 72 48" aria-hidden="true"><path class="shade" d="M4 43V34H13V43ZM22 43V25H31V43ZM40 43V16H49V43Z"/><path d="M4 43V34H13V43M22 43V25H31V43M40 43V16H49V43M58 43V6H67V43"/><path class="rule" d="M1 6H71" stroke-dasharray="3 3"/></svg>
 <h3><span data-cn="每次安装最多能花多少钱？" data-us="What is a sustainable cost per install?">What is a sustainable cost per install?</span></h3>
@@ -1614,8 +1622,8 @@ function labels() {
 function localize() {
   document.documentElement.lang = en ? 'en' : 'zh-CN';
   document.title = pick(
-    'IAP 商业模型与 App 商业化｜IAP Break-Even',
-    'Subscription app payback calculator and IAP financial model | IAP Break-Even',
+    'IAP 商业模型与回本计算器｜IAP Break-Even',
+    'IAP Calculator for In-App Purchases and Payback | IAP Break-Even',
   );
   root.querySelectorAll('[data-us]').forEach((n) => (n.textContent = pick(n.dataset.cn, n.dataset.us)));
   el('locale').href = base + pick('en/', '');

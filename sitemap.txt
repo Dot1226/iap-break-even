@@ -16,3 +16,5 @@ https://dot1226.github.io/iap-break-even/report/
 https://dot1226.github.io/iap-break-even/report/zh/
 https://dot1226.github.io/iap-break-even/economics/
 https://dot1226.github.io/iap-break-even/economics/zh/
+https://dot1226.github.io/iap-break-even/iap-calculator/
+https://dot1226.github.io/iap-break-even/iap-calculator/zh/
