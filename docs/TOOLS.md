@@ -22,6 +22,8 @@ For an app builder without MCP, use this implementation brief.
 
 ## Reproduce the 2026 report
 
+[Methods, example and data dictionary](RESEARCH.md) · [Summary for agents](https://dot1226.github.io/iap-break-even/report/summary.json)
+
 [Read the report](https://dot1226.github.io/iap-break-even/report/) · [中文报告](https://dot1226.github.io/iap-break-even/report/zh/) · [Download CSV](https://dot1226.github.io/iap-break-even/report/plans.csv)
 
 Run these commands from the repository root with Node 24. The first prints the ten comparison cells. The second regenerates the CSV. No package installation is needed for this check.

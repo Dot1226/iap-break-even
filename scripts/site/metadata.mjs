@@ -15,12 +15,12 @@ export function chineseMetadata(page, html) {
   const date = updated[page];
   if (!date) throw Error('Missing publication date for ' + page);
   const parts = [`<meta name="dateUpdate" content="${date}">`];
-  // The homepage, guide and payback calculator supply their own schema.
-  if (['cpi', 'tokens', 'study', 'lab', 'report', 'economics'].includes(page)) {
+  // The homepage, guide, report and payback calculator supply their own schema.
+  if (['cpi', 'tokens', 'study', 'lab', 'economics'].includes(page)) {
     const head = html.slice(0, html.indexOf('</head>'));
     const record = {
       '@context': 'https://schema.org',
-      '@type': ['study', 'report'].includes(page) ? 'WebPage' : 'WebApplication',
+      '@type': page === 'study' ? 'WebPage' : 'WebApplication',
       name: head.match(/<title>([^<]+)<\/title>/)[1],
       url: head.match(/<link rel="canonical" href="([^"]+)"/)[1],
       description: head.match(/<meta name="description" content="([^"]+)"/)[1],

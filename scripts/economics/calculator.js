@@ -3,6 +3,18 @@ const form = el('assumptions');
 const t = (en, cn) => (zh ? cn : en);
 const money = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 const month = (n) => t('Month ' + n, '第 ' + n + ' 个月');
+function loadRow() {
+  const row = publicRow(location.hash);
+  if (!row) return;
+  const inputs = form.querySelectorAll('input');
+  row.args.forEach((value, i) => (inputs[i].defaultValue = inputs[i].value = String(value)));
+  el('sourceRow').hidden = false;
+  const back = el('backToCase');
+  back.hash = location.hash;
+  back.textContent = t('Original plan ', '查看原始方案 ') + row.id + ' / ' + row.profile;
+  el('language').hash = location.hash;
+}
+loadRow();
 let results;
 function update() {
   const inputs = Array.from(form.querySelectorAll('input'));

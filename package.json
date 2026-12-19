@@ -11,7 +11,7 @@
     "offline": "npm run build && node scripts/offline.mjs",
     "audit": "node scripts/audit_invariants.mjs",
     "agents": "node scripts/launch/build-agent.mjs",
-    "verify:launch": "node scripts/launch/build-agent.mjs --check && node scripts/payback/check.mjs && node scripts/launch/check.mjs && node scripts/study/check.mjs && node scripts/acquisition/check.mjs",
+    "verify:launch": "node scripts/launch/build-agent.mjs --check && node scripts/payback/check.mjs && node scripts/launch/check.mjs && node scripts/study/check.mjs && node scripts/acquisition/check.mjs && node scripts/economics/check.mjs",
     "pack:monthly": "node scripts/acquisition/pack.mjs",
     "pages": "npm run offline && node scripts/site/build.mjs dist/pages"
   },

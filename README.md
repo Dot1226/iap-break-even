@@ -15,7 +15,7 @@
 
 [▶&nbsp;中文演示](https://dot1226.github.io/iap-break-even/overview-zh.mp4)　·　[▶&nbsp;Watch&nbsp;20s](https://dot1226.github.io/iap-break-even/overview-en.mp4)
 
-[2026 订阅应用回本报告](https://dot1226.github.io/iap-break-even/report/zh/) · [资金储备与 LTV](https://dot1226.github.io/iap-break-even/economics/zh/) · [10,000 scenarios and CSV](https://dot1226.github.io/iap-break-even/report/)
+[2026 订阅应用回本报告](https://dot1226.github.io/iap-break-even/report/zh/) · [资金储备与 LTV](https://dot1226.github.io/iap-break-even/economics/zh/) · [复算与引用](docs/RESEARCH.md) · [10,000 scenarios and CSV](https://dot1226.github.io/iap-break-even/report/)
 
 <sub>模拟示例　·　第 8 个月盈利，第 22 个月现金回本。<br>Sample scenario　·　Profit in M8, cash recovery in M22.</sub>
 
