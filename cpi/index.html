@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>App CPI Calculator · Subscription payback | IAP Break-Even</title><meta name="description" content="Calculate the maximum cost per install for a subscription app. Set a cash payback deadline or import monthly RevenueCat transactions locally.">
+<title>Subscription app CPI calculator with RevenueCat CSV import | IAP Break-Even</title><meta name="description" content="Calculate the maximum cost per install for a subscription app. Set a cash payback deadline or import monthly RevenueCat transactions locally.">
 <link rel="canonical" href="https://dot1226.github.io/iap-break-even/cpi/">
 <link rel="alternate" hreflang="en" href="https://dot1226.github.io/iap-break-even/cpi/"><link rel="alternate" hreflang="zh-Hans" href="https://dot1226.github.io/iap-break-even/cpi/zh/">
-<meta property="og:title" content="App CPI Calculator · Subscription payback"><meta property="og:description" content="Calculate the maximum cost per install for a subscription app. Set a cash payback deadline or import monthly RevenueCat transactions locally.">
+<meta property="og:title" content="Subscription app CPI calculator with RevenueCat CSV import"><meta property="og:description" content="Calculate the maximum cost per install for a subscription app. Set a cash payback deadline or import monthly RevenueCat transactions locally.">
 <meta property="og:image" content="https://dot1226.github.io/iap-break-even/cpi/card.png"><meta name="twitter:card" content="summary_large_image">
 <style>* {
   box-sizing: border-box;
@@ -252,6 +252,26 @@
 .cpi #copy[hidden] {
   display: none;
 }
+
+.cpi #payout-lag {
+  max-width: 780px;
+  margin: 54px auto 38px;
+  line-height: 1.65;
+}
+.cpi #payout-lag h2 { font: 600 clamp(24px, 3vw, 32px)/1.2 var(--display); }
+.cpi #payout-lag h3 { font-size: 1.2rem; margin-top: 30px; }
+.cpi #payout-lag p { margin: 12px 0; }
+.cpi #payout-lag table {
+  width: 100%;
+  font-size: clamp(12px, 2vw, 16px);
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+  text-align: right;
+}
+.cpi #payout-lag caption { text-align: left; margin: 14px 0 6px; color: var(--sub); }
+.cpi #payout-lag :is(td, th) { padding: 10px 2px; border-bottom: 1px solid var(--rim); }
+.cpi #payout-lag th:first-child { text-align: left; }
+.cpi #payout-lag td:nth-child(2) { color: var(--primary); font-weight: 600; }
 </style><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDMyIDQwIiBmaWxsPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZmlsbD0iIzA3NWRkNiIgZD0iTTEgMTZoNXY4SDF6bTAgMTFoNXY4SDF6bTktMThoNXY4aC01em0wIDExaDV2OGgtNXptOS0xOGg1djhoLTV6bTAgMTFoNXY4aC01eiIvPjxwYXRoIGZpbGw9IiMwNzVkZDYiIGQ9Ik0xMCAzMWg1djRoLTV6bTktN2g1djExaC01eiIgb3BhY2l0eT0iLjM1Ii8+PC9zdmc+"><style>/* Hallmark · shape: Map / Diagram · genre: modern-minimal · theme: Cobalt (by request) · job: try · draw: d180f2
  * hero: Stage · nav: slab · footer: statement · imagery: the product · signature: CPI controls a live recovery timeline
  * mode: redesign · depth: full · scope: site · built: IAP Break-Even */
@@ -1332,8 +1352,8 @@ body .panel .chart .fill {
   transition: none;
 }
 </style></head><body class="cpi"><header class="mast">
- <a class="wordmark" href="https://dot1226.github.io/iap-break-even/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40" fill="none" aria-hidden="true"><path fill="#075dd6" d="M1 16h5v8H1zm0 11h5v8H1zm9-18h5v8h-5zm0 11h5v8h-5zm9-18h5v8h-5zm0 11h5v8h-5z"/><path fill="#075dd6" d="M10 31h5v4h-5zm9-7h5v11h-5z" opacity=".35"/></svg>IAP Break-Even</a>
-<nav aria-label="Calculators"><a data-zh="测算台" data-en="Model" href="https://dot1226.github.io/iap-break-even/?lang=en" >Model</a><a data-zh="回本" data-en="Payback" href="https://dot1226.github.io/iap-break-even/payback/" >Payback</a><a data-zh="获客" data-en="Acquisition" href="https://dot1226.github.io/iap-break-even/cpi/" aria-current="page">Acquisition</a><a data-zh="定价" data-en="Pricing" href="https://dot1226.github.io/iap-break-even/lab/" >Pricing</a><a data-zh="研究" data-en="Research" href="https://dot1226.github.io/iap-break-even/study/" >Research</a><a data-zh="AI 成本" data-en="AI costs" href="https://dot1226.github.io/iap-break-even/tokens/?lang=en" >AI costs</a></nav>
+ <a class="wordmark" href="https://dot1226.github.io/iap-break-even/en/" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="40" viewBox="0 0 32 40" fill="none" aria-hidden="true"><path fill="#075dd6" d="M1 16h5v8H1zm0 11h5v8H1zm9-18h5v8h-5zm0 11h5v8h-5zm9-18h5v8h-5zm0 11h5v8h-5z"/><path fill="#075dd6" d="M10 31h5v4h-5zm9-7h5v11h-5z" opacity=".35"/></svg>IAP Break-Even</a>
+<nav aria-label="Calculators"><a data-zh="测算台" data-en="Model" href="https://dot1226.github.io/iap-break-even/?lang=en" >Model</a><a data-zh="回本" data-en="Payback" href="https://dot1226.github.io/iap-break-even/payback/" >Payback</a><a data-zh="获客" data-en="Acquisition" href="https://dot1226.github.io/iap-break-even/cpi/" aria-current="page">Acquisition</a><a data-zh="定价" data-en="Pricing" href="https://dot1226.github.io/iap-break-even/lab/" >Pricing</a><a data-zh="研究" data-en="Research" href="https://dot1226.github.io/iap-break-even/study/" >Research</a><a data-zh="AI 成本" data-en="AI costs" href="https://dot1226.github.io/iap-break-even/tokens/en/" >AI costs</a></nav>
  <div class="tools"><button id="lang">English</button><a class="git" target="_blank" rel="noopener" href="https://github.com/Dot1226/iap-break-even">GitHub</a></div></header>
 <main>
 <div class="banner"><canvas class="flow" aria-hidden="true"></canvas><small data-en="Subscription economics   /   Acquisition" data-zh="订阅商业模型　/　获客成本">Subscription economics   /   Acquisition</small>
@@ -1362,7 +1382,19 @@ body .panel .chart .fill {
 <details><summary data-zh="如何计算上限？" data-en="How is the ceiling calculated?">How is the ceiling calculated?</summary>
 <p data-zh="每月付费安装量保持不变，不计自然新增。用户当月付费，老订阅者按月流失。扣除商店抽成后，按回款延迟入账。先按零投放费计算各月累计现金余额，包含初始投入、固定及服务成本。从目标月到第 24 个月，逐月用累计现金余额除以累计安装数，取最小值，再向下取整到美分。若结果小于零，即使免费获客也无法按期持续回本。" data-en="Paid installs are constant each month. New subscribers pay immediately. Existing subscribers churn monthly. Store proceeds arrive after the payout lag. Start with cumulative cash at zero ad spend, including build, fixed and service costs. Divide each month’s balance by cumulative installs from the deadline through month 24. Use the lowest ratio, rounded down to cents. A negative minimum means even free installs miss the target.">Paid installs are constant each month. New subscribers pay immediately. Existing subscribers churn monthly. Store proceeds arrive after the payout lag. Start with cumulative cash at zero ad spend, including build, fixed and service costs. Divide each month’s balance by cumulative installs from the deadline through month 24. Use the lowest ratio, rounded down to cents. A negative minimum means even free installs miss the target.</p>
 <p data-zh="这是 24 个月月订阅简化模型，不含试用、退款、税费、自然量与年订阅。更高预算可能改变安装量和付费质量，本模型固定这些条件。" data-en="This 24-month monthly-plan model excludes trials, refunds, taxes, organic installs and annual plans. It holds install volume and conversion fixed even if actual bids would change both.">This 24-month monthly-plan model excludes trials, refunds, taxes, organic installs and annual plans. It holds install volume and conversion fixed even if actual bids would change both.</p></details>
-<footer><a id="full" href="https://dot1226.github.io/iap-break-even/" data-zh="打开完整 IAP 模型" data-en="Explore the full model">Explore the full model</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/scripts/payback/model.mjs" data-zh="查看基础算法" data-en="Inspect the cash model">Inspect the cash model</a><a href="https://github.com/Dot1226/iap-break-even" data-zh="在 GitHub 收藏项目" data-en="Star on GitHub">Star on GitHub</a></footer></main>
+<article id="payout-lag">
+    <h2 data-en="How does payout delay affect cost per install?" data-zh="商店晚一个月回款，每次安装还能花多少钱？">How does payout delay affect cost per install?</h2>
+    <p data-en="For a subscription app targeting cash payback in 12 months, the maximum cost per install (CPI) falls from $1.03 to $0.74 when payouts take two months instead of one in this example. You pay for ads immediately, but one more month of sales is still outstanding." data-zh="这款订阅 App 希望一年内回本。商店回款从次月延至两个月后，每次安装成本（CPI）上限从 $1.03 降至 $0.74。广告费当月就要付，到第 12 个月时，手里少了一整个月的销售回款。">For a subscription app targeting cash payback in 12 months, the maximum cost per install (CPI) falls from $1.03 to $0.74 when payouts take two months instead of one in this example. You pay for ads immediately, but one more month of sales is still outstanding.</p>
+    <table>
+      <caption data-en="Fixed example · Cash and payback use a $1 CPI" data-zh="固定算例 · 现金余额与回本月份按每次安装 $1 计算">Fixed example · Cash and payback use a $1 CPI</caption>
+      <thead><tr><th data-en="Lag (mo)" data-zh="延迟月数">Lag (mo)</th><th data-en="Max CPI" data-zh="出价上限">Max CPI</th><th data-en="Cash at M12" data-zh="第 12 月余额">Cash at M12</th><th data-en="Payback (mo)" data-zh="回本月份">Payback (mo)</th></tr></thead>
+      <tbody><tr><th scope="row">0</th><td>$1.34</td><td>$2,055.07</td><td>10</td></tr><tr><th scope="row">1</th><td>$1.03</td><td>$227.09</td><td>12</td></tr><tr><th scope="row">2</th><td>$0.74</td><td>-$1,520.94</td><td>14</td></tr><tr><th scope="row">3</th><td>$0.46</td><td>-$3,180.15</td><td>16</td></tr></tbody>
+    </table>
+    <p data-en="Assume 500 paid installs per month, 6% paid conversion, a $9.99 monthly price, 10% monthly churn, a 15% store fee, $1 per subscriber per month in service costs, $200 monthly overhead and $2,000 upfront. The bid ceiling keeps cash nonnegative from month 12 through month 24." data-zh="假设每月付费获客 500 次安装，6% 转为付费用户，月价 $9.99，月流失率 10%，商店抽成 15%，每名订户每月服务成本 $1，每月固定支出 $200，前期投入 $2,000。出价上限要求第 12 至 24 月的累计现金余额始终不低于零。">Assume 500 paid installs per month, 6% paid conversion, a $9.99 monthly price, 10% monthly churn, a 15% store fee, $1 per subscriber per month in service costs, $200 monthly overhead and $2,000 upfront. The bid ceiling keeps cash nonnegative from month 12 through month 24.</p>
+    <h3 data-en="What can I calculate from a RevenueCat CSV?" data-zh="用 RevenueCat 交易数据能算出什么？">What can I calculate from a RevenueCat CSV?</h3>
+    <p data-en="Import a monthly subscription CSV locally to estimate net proceeds per payment after refunds, tax and store fees. Apply that amount and the calculator sets the fee to zero. Supply install volume, conversion rate, churn and payout delay separately." data-zh="在本机导入同一月订阅商品的交易 CSV，估算扣除退款、税费和平台费用后每笔实际可得的金额。应用该金额后工具会将抽成设为零，避免重复扣费。安装量、付费转化率、流失率与回款延迟仍需单独填写。">Import a monthly subscription CSV locally to estimate net proceeds per payment after refunds, tax and store fees. Apply that amount and the calculator sets the fee to zero. Supply install volume, conversion rate, churn and payout delay separately.</p>
+    <a href="https://gist.github.com/Dot1226/4bfb767508ff3aace1c976cdeb06f195" data-en="Reproduce the table with Node.js" data-zh="用 Node.js 复算这张表">Reproduce the table with Node.js</a>
+  </article><footer><a id="full" href="https://dot1226.github.io/iap-break-even/" data-zh="打开完整 IAP 模型" data-en="Explore the full model">Explore the full model</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/scripts/payback/model.mjs" data-zh="查看基础算法" data-en="Inspect the cash model">Inspect the cash model</a><a href="https://github.com/Dot1226/iap-break-even" data-zh="在 GitHub 收藏项目" data-en="Star on GitHub">Star on GitHub</a></footer></main>
 
 <script>
 function project([installs, cpi, conversion, price, churn, fees, service, overhead, upfront, lag]) {
@@ -1673,12 +1705,13 @@ function localize() {
   for (const a of document.querySelectorAll('.mast nav a')) {
     const u = new URL(a.href);
     if (u.searchParams.has('lang')) u.searchParams.set('lang', english ? 'en' : 'zh');
+    else if (u.pathname.includes('/tokens/')) u.pathname = u.pathname.replace(/tokens\/(en\/)?$/, english ? 'tokens/en/' : 'tokens/');
     else u.pathname = u.pathname.replace(/(zh\/)?$/, english ? '' : 'zh/');
     a.href = u.href;
   }
   $('watch').href = 'https://dot1226.github.io/iap-break-even/cpi/' + (english ? '' : 'zh/') + 'demo.mp4';
   reportImport();
-  document.title = document.querySelector('h1').textContent + ' · IAP Break-Even';
+  document.title = pick('App 获客成本上限计算器 · IAP 商业模型', 'Subscription app CPI calculator with RevenueCat CSV import') + ' | IAP Break-Even';
   $('full').href = 'https://dot1226.github.io/iap-break-even/?lang=' + document.documentElement.lang;
   draw();
 }
