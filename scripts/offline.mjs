@@ -9,6 +9,10 @@ const output = resolve(process.argv[2] || resolve(dist, 'IAP.html'));
 let page = await readFile(resolve(dist, 'index.html'), 'utf8');
 for (const [tag, asset] of page.matchAll(/<(?:script|link) [^>]*?(?:src|href)="\/(assets\/[^"]+)"[^>]*>(?:<\/script>)?/g)) {
   const code = await readFile(resolve(dist, asset), 'utf8');
+  if (asset.endsWith('.svg') && tag.startsWith('<link rel="icon"')) {
+    page = page.replace(tag, '<link rel="icon" href="data:image/svg+xml;base64,' + Buffer.from(code).toString('base64') + '">');
+    continue;
+  }
   const inline = asset.endsWith('.css') ? `<style>${code}</style>`
     : `<script type="module">${code.replace(/<\/script/gi, '<\\/script')}</script>`;
   page = page.replace(tag, () => inline);

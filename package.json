@@ -1,6 +1,6 @@
 {
   "name": "iap-commercial-model",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,9 @@
     "offline": "npm run build && node scripts/offline.mjs",
     "audit": "node scripts/audit_invariants.mjs",
     "agents": "node scripts/launch/build-agent.mjs",
-    "verify:launch": "node scripts/launch/build-agent.mjs --check && node scripts/payback/check.mjs && node scripts/launch/check.mjs && node scripts/study/check.mjs"
+    "verify:launch": "node scripts/launch/build-agent.mjs --check && node scripts/payback/check.mjs && node scripts/launch/check.mjs && node scripts/study/check.mjs && node scripts/acquisition/check.mjs",
+    "pack:monthly": "node scripts/acquisition/pack.mjs",
+    "pages": "npm run offline && node scripts/site/build.mjs dist/pages"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

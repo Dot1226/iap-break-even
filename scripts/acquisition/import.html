@@ -1,0 +1,9 @@
+<details id="rc">
+<summary data-zh="从 RevenueCat 导入月订阅收入" data-en="Import monthly revenue from RevenueCat"></summary>
+<p data-zh="使用 Scheduled Data Exports 交易 CSV，UTF-8，最大 5 MB。仅读取真实环境中非试用的付费月续订交易，按最新记录去重。文件仅在此页面处理，不上传。" data-en="Use a Scheduled Data Exports transaction CSV in UTF-8, up to 5 MB. Only billed monthly auto-renewing transactions in production count. Trials and older revisions are excluded. Processing stays on this page."></p>
+<div class="files"><label class="file" for="csv" data-zh="选择 CSV" data-en="Choose CSV"></label><input id="csv" type="file" accept=".csv,text/csv"><button type="button" id="demo" data-zh="试用示例" data-en="Use sample"></button><a id="sample" download="revenuecat-sample.csv" data-zh="示例文件" data-en="Sample CSV"></a></div>
+<div role="status" id="status"></div>
+<button type="button" id="apply" hidden data-zh="应用每笔净额" data-en="Use proceeds per payment"></button>
+<p data-zh="先预览再应用。以扣除退款、税费和佣金后的平均每笔净额替代月价，向下取到美分，佣金设为零。安装量、转化率、流失率、成本和账期仍需自行填写。建议先按同类产品和稳定价格期筛选。" data-en="Review before applying. Use mean proceeds after refunds, tax and fees as monthly price, rounded down to cents. The fee becomes zero. Supply installs, conversion, churn, costs and lag yourself. Filter for a comparable product and pricing period first."></p>
+<a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/ACQUISITION.md" target="_blank" rel="noopener" data-zh="字段与限制 ↗" data-en="Fields and limits ↗"></a>
+</details>

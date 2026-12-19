@@ -1,3 +1,4 @@
+import {theme} from '../site/identity.mjs';
 import {writeFileSync,mkdirSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {experiments,profiles,variants} from './data.mjs';
@@ -17,5 +18,5 @@ for(const cn of [false,true]){
   .replaceAll('ROOT/',root).replace('PROFILE_OPTIONS',profiles.map((p,i)=>'<option value="'+i+'">'+p[lang]+'</option>').join(''))
   .replace('VARIANT_OPTIONS',variants.map((v,i)=>'<option value="'+i+'">'+v[lang]+'</option>').join(''))
   .replace('SCENARIO_DATA',()=>data);
- writeFileSync(join(path,'index.html'),markup);
+ writeFileSync(join(path,'index.html'),theme(markup,'lab',cn));
 }

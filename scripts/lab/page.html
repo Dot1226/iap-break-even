@@ -18,7 +18,7 @@ details{margin:14px 0 18px;font-size:14px}
 @media(max-width:680px){.delta{grid-template-columns:1fr}.row{display:grid;grid-template-columns:1fr}section{padding:18px}small{font-size:12px}header{font-size:14px}.delta div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}h1{font-size:35px}}
 </style></head><body>
 <header><a href="ROOT/../?lang=[[en|zh]]">IAP Break-Even</a><nav><a id="lang" href="[[zh/|../]]">[[中文|English]]</a><a href="https://github.com/Dot1226/iap-break-even">GitHub ↗</a></nav></header>
-<aside>SUBSCRIPTION ECONOMICS　 /　 100 [[EXPERIMENTS|组实验]]</aside>
+<aside>PRICING LAB　 /　 100 [[CASES|组实验]]</aside>
 <h1>[[Can fewer subscribers pay you back sooner?|涨价后付费人数减少，回本会更快吗？]]</h1>
 <p>[[In a hypothetical photo app, a price increase from $9.99 to $12.99 shortens cash payback from month 22 to 18 if conversion drops from 6% to 5%. At 4%, cash is still negative after two years.|在虚构的 AI 图片应用中，月订阅从 9.99 美元涨到 12.99 美元，付费率从 6% 降到 5%，现金回本提前了 4 个月。若降到 4%，两年后还差 1,266 美元。]]</p>
 <section><div class="row"><label>[[App category|应用类型]]<select id="profile">PROFILE_OPTIONS</select></label><label>[[Change from baseline|与基准对照]]<select id="variant">VARIANT_OPTIONS</select></label></div>
@@ -66,13 +66,13 @@ function saveCard(r,threshold){
  const canvas=document.createElement('canvas');
  canvas.width=1440;canvas.height=810;
  const ctx=canvas.getContext('2d');
- const ink='#f6f7f3',mint='#78ebbf',dim='#bbd9ce';
+ const ink='#f6f7f3',mint='#74e1ce',dim='#bad1db';
  const text=(str,x,y,size,color=ink,weight=500,max=1280)=>{
    ctx.fillStyle=color;
    ctx.font=weight+' '+size+'px system-ui,sans-serif';
    ctx.fillText(str,x,y,max);
  };
- ctx.fillStyle='#103d37';ctx.fillRect(0,0,1440,810);
+ ctx.fillStyle='#0c1928';ctx.fillRect(0,0,1440,810);
  text('IAP BREAK-EVEN     /     '+r.id+'     /     '+(zh?r.cn:r.profile),76,86,28,mint,650);
  text(zh?'24 个月内现金回本，付费率要达到多少？':'What conversion pays back in 24 months?',76,187,54,ink,620);
  text(threshold,70,343,125,mint,650);
@@ -84,7 +84,7 @@ function saveCard(r,threshold){
  ];
  values.forEach(([name,value],i)=>{
    const x=80+435*i;
-   ctx.fillStyle='#639083';ctx.fillRect(x,465,392,2);
+   ctx.fillStyle='#426073';ctx.fillRect(x,465,392,2);
    text(name,x,520,29,dim);
    text(value,x,598,56,value.startsWith('−')?'#ffb08d':ink,600,390);
  });

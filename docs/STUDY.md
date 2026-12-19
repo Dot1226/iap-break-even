@@ -2,7 +2,17 @@
 
 [Interactive study](https://dot1226.github.io/iap-break-even/study/) · [中文报告](https://dot1226.github.io/iap-break-even/study/zh/) · [1,000 rows of CSV](https://dot1226.github.io/iap-break-even/study/grid.csv) · [Embed a calculator](#embed-the-calculator)
 
-![1,000 synthetic cases. 661 recovered cash, 259 made a monthly profit but remained cash negative, and 80 never sustained monthly profit.](assets/study.png)
+![Out of 1,000 synthetic scenarios, 4 recovered cash by M6, 234 by M12, 510 by M18 and 661 by M24.](assets/study.png)
+
+## What if you have only twelve months?
+
+Only **234** of these 1,000 scenarios reach sustained cash recovery by month 12. By month 24, **661** do. A two-year horizon hides a timing problem in 427 cases if the business needs its money back within a year.
+
+| Cash deadline | M6 | M12 | M18 | M24 |
+| --- | ---: | ---: | ---: | ---: |
+| Cases meeting the target | 4 | 234 | 510 | 661 |
+
+Each count includes earlier recoveries. All balances must remain nonnegative through M24. These are deliberately constructed cases, with no real-world frequency weights. [Reverse the calculation to find your CPI ceiling](https://dot1226.github.io/iap-break-even/cpi/).
 
 ## Three different clocks
 

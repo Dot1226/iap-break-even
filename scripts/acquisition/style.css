@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+}
+.cpi .pair {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 1fr 1.05fr;
+  margin-bottom: 22px;
+  align-items: start;
+}
+.cpi :is(.line, footer, .files) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cpi :is(form, .panel) {
+  padding: 28px 30px;
+  min-width: 0;
+}
+.cpi .panel {
+  background: var(--mast);
+  border-radius: var(--radius);
+  color: white;
+}
+.cpi .panel p {
+  color: #c6dae3;
+  font-size: 14px;
+  line-height: 1.52;
+  margin: 10px 0;
+}
+.cpi .chip {
+  color: var(--gold);
+  font: 600 13px var(--mono);
+  letter-spacing: 0.08em;
+}
+.cpi :is(button, .file) {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  font: 600 14px var(--display);
+  color: var(--primary);
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: white;
+  min-height: 40px;
+}
+.cpi form button:hover {
+  background: var(--selected);
+}
+.cpi #big {
+  display: block;
+  font-size: clamp(36px, 6vw, 74px);
+  color: var(--mint);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+}
+.cpi #plot {
+  border-block: 1px solid #355262;
+  padding: 12px 0;
+  margin: 18px 0;
+}
+.cpi #plot button {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) minmax(74px, auto);
+  gap: 12px;
+  align-items: center;
+  background: none;
+  color: white;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  text-align: left;
+  font-weight: 500;
+  font-size: 15px;
+}
+.cpi #plot b {
+  text-align: right;
+}
+.cpi #plot i {
+  height: 7px;
+  background: #2e4858;
+  border-radius: 4px;
+}
+.cpi #plot i span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #81aaba;
+}
+.cpi #plot button:hover,
+.cpi #plot [aria-pressed='true'] {
+  background: #224252;
+}
+.cpi #plot [aria-pressed='true'] {
+  color: var(--mint);
+  font-weight: 700;
+  box-shadow: inset 3px 0 var(--gold);
+}
+.cpi #plot [aria-pressed='true'] i span {
+  background: var(--mint);
+}
+.cpi #copy {
+  margin-top: 5px;
+  color: #d4eff3;
+  background: none;
+  border: 1px solid #547586;
+}
+.cpi #copy:hover {
+  background: #224252;
+}
+.cpi .panel :focus-visible {
+  outline-color: var(--gold);
+}
+.cpi #fallback {
+  width: 100%;
+  min-height: 90px;
+}
+.cpi form {
+  border-radius: var(--radius);
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.cpi .line b {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.cpi .fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 18px;
+  margin: 14px 0 18px;
+}
+.cpi label {
+  font-size: 14px;
+}
+.cpi :is(input[type='number'], select) {
+  display: block;
+  font: 550 16px var(--display);
+  font-variant-numeric: tabular-nums;
+  padding: 9px 12px;
+  width: 100%;
+  margin-top: 5px;
+}
+.cpi :is(form, details) p,
+.cpi #status {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
+.cpi details {
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  font-size: 14px;
+}
+.cpi summary {
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1.5;
+  font-weight: 600;
+  padding: 4px 0;
+}
+.cpi #csv {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.cpi .files {
+  margin: 14px 0;
+  justify-content: flex-start;
+}
+.cpi .files:focus-within .file {
+  outline: 2px solid var(--primary);
+}
+.cpi .file,
+.cpi #apply {
+  background: var(--primary);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+}
+.cpi #apply[hidden] {
+  display: none;
+}
+.cpi #status:not(:empty) {
+  background: #ecf4f6;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.cpi footer {
+  font-size: 14px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 820px) {
+  .cpi .pair {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .cpi :is(form, .panel) {
+    padding: 20px;
+  }
+  .cpi .fields {
+    gap: 12px;
+  }
+  .cpi label {
+    font-size: 13px;
+  }
+  .cpi #plot button {
+    grid-template-columns: 53px 1fr auto;
+    padding-inline: 10px;
+  }
+}
+
+.cpi .clip {
+  display: flex;
+  align-items: center;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.cpi #watch {
+  color: var(--mint);
+  font-size: 14px;
+  font-weight: 600;
+}
+.cpi #watch:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cpi #cliff {
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.cpi #big.long {
+  font-size: clamp(24px, 5vw, 45px);
+}
+.cpi #plot button {
+  white-space: nowrap;
+}
+.cpi #copy[hidden] {
+  display: none;
+}

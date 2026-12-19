@@ -6,6 +6,7 @@ let csv;
 function draw() {
   const ok = inputs.every(i => i.validity.valid);
   by('csv').hidden = !ok;
+  by('language').hash = ok ? 'v1=' + inputs.map(i=>i.valueAsNumber).join(',') : '';
   by('data').replaceChildren();
   by('chart').replaceChildren();
   if (csv) URL.revokeObjectURL(csv);

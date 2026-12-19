@@ -1,0 +1,20 @@
+<header><b>IAP Break-Even</b><nav><button id="lang">English</button><a href="https://github.com/Dot1226/iap-break-even">GitHub ↗</a></nav></header>
+<main>
+<small data-en="Subscription economics   /   Acquisition" data-zh="订阅商业模型　/　获客成本"></small>
+<h1 data-zh="每次安装，最多能花多少钱？" data-en="What can you afford to pay per install?"></h1>
+<p data-zh="选定现金回本期限，倒推每次付费安装的成本上限。切换期限，看看预算怎样变化。" data-en="Choose when you need your cash back. Compare the cost per install you can sustain at each deadline."></p>
+<div class="pair"><section class="panel">
+<div class="line"><b id="target"></b><span class="chip">USD · CPI</span></div>
+<div aria-live="polite"><strong id="big"></strong><p id="budget"></p></div>
+<div id="plot"></div><p id="cliff" style="margin:0 0 9px;color:#ffda96;font-weight:650"></p><p id="note"></p>
+<div class="clip"><button id="copy"></button><a id="watch" target="_blank" rel="noopener" data-en="▶  Watch demo · 20s" data-zh="▶  观看演示 · 20 秒"></a></div><textarea aria-label="Summary" hidden id="fallback" readonly></textarea>
+</section>
+<form id="f"><div class="line"><b data-zh="调整假设" data-en="Model assumptions"></b><button type="reset" data-zh="重置" data-en="Reset"></button></div>
+<div class="fields" id="base"></div>
+@@import@@
+<details id="more"><summary data-zh="调整成本与回款周期" data-en="Costs and payout timing"></summary><div class="fields" id="extra"></div></details>
+<p style="margin-top:14px" data-zh="初始参数为虚构示例。复制按钮仅分享结果摘要。" data-en="Synthetic defaults. Copy shares only the result summary."></p></form></div>
+<details><summary data-zh="如何计算上限？" data-en="How is the ceiling calculated?"></summary>
+<p data-zh="每月付费安装量保持不变，不计自然新增。用户当月付费，老订阅者按月流失。扣除商店抽成后，按回款延迟入账。先按零投放费计算各月累计现金余额，包含初始投入、固定及服务成本。从目标月到第 24 个月，逐月用累计现金余额除以累计安装数，取最小值，再向下取整到美分。若结果小于零，即使免费获客也无法按期持续回本。" data-en="Paid installs are constant each month. New subscribers pay immediately. Existing subscribers churn monthly. Store proceeds arrive after the payout lag. Start with cumulative cash at zero ad spend, including build, fixed and service costs. Divide each month’s balance by cumulative installs from the deadline through month 24. Use the lowest ratio, rounded down to cents. A negative minimum means even free installs miss the target."></p>
+<p data-zh="这是 24 个月月订阅简化模型，不含试用、退款、税费、自然量与年订阅。更高预算可能改变安装量和付费质量，本模型固定这些条件。" data-en="This 24-month monthly-plan model excludes trials, refunds, taxes, organic installs and annual plans. It holds install volume and conversion fixed even if actual bids would change both."></p></details>
+<footer><a id="full" href="https://dot1226.github.io/iap-break-even/" data-zh="打开完整 IAP 模型 ↗" data-en="Explore the full model ↗"></a><a href="https://github.com/Dot1226/iap-break-even/blob/main/scripts/payback/model.mjs" data-zh="查看基础算法 ↗" data-en="Inspect the cash model ↗"></a><a href="https://github.com/Dot1226/iap-break-even" data-zh="在 GitHub 收藏项目 ↗" data-en="Star on GitHub ↗"></a></footer></main>

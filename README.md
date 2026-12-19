@@ -9,15 +9,13 @@
 
 Open-source financial model for subscription apps, in-app purchases and AI token costs.
 
-[![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=1967d2)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-087c57)](LICENSE)
+[![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=122f3d)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-00685f)](LICENSE)
 
 **[试算&nbsp;Demo](https://dot1226.github.io/iap-break-even/)** · [下载&nbsp;HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) | [中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
 
-[**English dashboard**](https://dot1226.github.io/iap-break-even/?lang=en) · [**100 组实验**](https://dot1226.github.io/iap-break-even/lab/zh/) · [**Pricing lab**](https://dot1226.github.io/iap-break-even/lab/) · [**Skill · CLI · MCP**](docs/TOOLS.md)
+[**获客成本上限**](https://dot1226.github.io/iap-break-even/cpi/zh/)　·　[**CPI calculator**](https://dot1226.github.io/iap-break-even/cpi/)　·　[▶ 中文演示](https://dot1226.github.io/iap-break-even/overview-zh.mp4)　·　[▶ Watch 20s](https://dot1226.github.io/iap-break-even/overview-en.mp4)
 
-[**App payback calculator**](https://dot1226.github.io/iap-break-even/payback/) · [**回本快算**](https://dot1226.github.io/iap-break-even/payback/zh/) · [AI Token × 36](https://dot1226.github.io/iap-break-even/tokens/) · [商业化指南](https://dot1226.github.io/iap-break-even/app-monetization/)
-
-[**1,000 组回本模拟**](https://dot1226.github.io/iap-break-even/study/zh/) · [**1,000-case study**](https://dot1226.github.io/iap-break-even/study/) · [AI credit pricing](docs/AI-CREDITS.md) · [Embed & badges](docs/STUDY.md#embed-the-calculator)
+[1,000 组模拟 · Research](docs/STUDY.md)　·　[定价实验 · Pricing](docs/EXPERIMENTS.md)　·　[AI 成本 · Credits](docs/AI-CREDITS.md)　·　[Skill · CLI · MCP](docs/TOOLS.md)　·　[JS · Actions](docs/ACQUISITION.md#javascript)
 
 <sub>示例 · 第 8 个月单月盈利，第 22 个月现金回本。　In this simulation, cash recovery trails monthly break-even by 14 months.</sub>
 
@@ -41,6 +39,12 @@ Open-source financial model for subscription apps, in-app purchases and AI token
 ```sh
 npx skills add Dot1226/iap-break-even --skill iap-break-even
 ```
+
+### How much is one cent worth?
+
+At 500 paid installs per month, one extra cent per install costs $60 over a year. In this synthetic $9.99 subscription, **$1.03 CPI leaves $47.09 in cash** at month 12. At $1.04 the balance is **−$12.91**. Extend the cash deadline to month 18 and the ceiling rises to $1.72.
+
+[Try it with your assumptions](https://dot1226.github.io/iap-break-even/cpi/) · [Import a RevenueCat CSV locally](docs/ACQUISITION.md#import-revenuecat-transactions-locally) · [Add a payback check to a starter](docs/STARTERS.md)
 
 ### The price of losing five new subscribers
 
@@ -282,6 +286,28 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
 
 模型覆盖订阅、应用内购和 Token 加购。以广告展示为主要收入来源的 App 还需单独评估广告填充率、展示量和千次展示收入。
 
+### 每次安装只差 1 美分，会影响回本吗？
+
+以月价 $9.99、每月 500 次付费安装的虚构应用为例。保持转化率、流失率和成本不变，把每次安装成本从 $1.03 提高到 $1.04，一年多支出 $60。第 12 个月末，累计现金从 **+$47.09** 降至 **−$12.91**。
+
+| 现金回本期限 | 每次安装成本上限 | 每月投放上限 |
+| --- | ---: | ---: |
+| 6 个月 | 免费获客也无法达标 | — |
+| 12 个月 | $1.03 | $515 |
+| 18 个月 | $1.72 | $860 |
+| 24 个月 | $2.18 | $1,090 |
+
+[按期限试算](https://dot1226.github.io/iap-break-even/cpi/zh/) · [本地导入 RevenueCat 交易 CSV](docs/ACQUISITION.md#中文说明) · [嵌入项目文档](docs/STARTERS.md)
+
+<details>
+<summary>查看获客成本计算器预览与适用范围</summary>
+
+[![获客成本试算，选择 12 个月现金回本](docs/assets/acquisition-zh.png)](https://dot1226.github.io/iap-break-even/cpi/zh/)
+
+按月订阅、当月转化、安装量固定估算。要求从目标月到第 24 个月，每个月末的累计现金均非负。含试用、年费和充值包的产品请用[完整模型](https://dot1226.github.io/iap-break-even/?lang=zh)复核。
+
+</details>
+
 ### 四项核心决策
 
 **01　立项评估**　结合定价、研发投入与运营成本，评估项目持续盈利所需的付费规模与留存水平。
@@ -314,7 +340,7 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
 
 <h2 id="zh-start">快速上手</h2>
 
-**v2.0 · 方案评估**　在「经营评估」固定最多三组快照，和当前方案对比。报告含当前参数，适合内部评审。PNG 省略项目名，仍含经营结果。分享链接只带公开模板及勾选的字段，其余设置恢复为模板默认值。快算页分享会单独确认全部十项输入。
+**方案评估**　在「经营评估」固定最多三组快照，和当前方案对比。报告含当前参数，适合内部评审。PNG 省略项目名，仍含经营结果。分享链接只带公开模板及勾选的字段，其余设置恢复为模板默认值。快算页分享会单独确认全部十项输入。
 
 **定价实验**　模拟月价从 9.99 美元涨到 12.99 美元。付费率降至 5% 时，现金回本从第 22 月提前至第 18 月。降至 4% 时，两年后仍有资金缺口。[100 组实验与公式](docs/EXPERIMENTS.md) · [Excel 模板](https://dot1226.github.io/iap-break-even/lab/Payback.xlsx) · [Skill、Python 与 MCP 接入](docs/TOOLS.md#中文用法)
 
@@ -515,3 +541,5 @@ npm run dev
 [贡献指南 · Contribute](CONTRIBUTING.md) · [安全反馈 · Security](SECURITY.md) · [版本记录 · Releases](https://github.com/Dot1226/iap-break-even/releases) · [MIT](LICENSE)
 
 </div>
+
+[Visual guidelines · 视觉规范](docs/DESIGN.md)　·　[Starter integrations · 接入示例](docs/STARTERS.md)

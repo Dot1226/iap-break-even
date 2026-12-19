@@ -1,3 +1,4 @@
+import {theme} from '../site/identity.mjs';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {profiles} from '../lab/data.mjs';
@@ -41,10 +42,14 @@ const period=n=>n?'M'+n:(zh?'24 个月内未回本':'Unrecovered at M24');
 ${project.toString()}
 ${widget?read('widget.js'):'const {profiles,churnFactors,priceFactors,paidFactors}='+JSON.stringify(data)+';\n'+vary.toString()+'\n'+read('report.js')}
 </script></body></html>`;
-    const vars={total,monthly,recovered,gap,unsettled,repo,base,suffix:zh?'zh/':''};
+    const checkpoints=[6,12,18,24].map(m=>{
+      const n=cases.filter(r=>r.milestones[2] && r.milestones[2]<=m).length;
+      return '<div><span>M'+m+'</span><i><b style="width:'+n/total*100+'%"></b></i><strong>'+n+'</strong></div>';
+    }).join('');
+    const vars={checkpoints,total,monthly,recovered,gap,unsettled,repo,base,suffix:zh?'zh/':''};
     html=html.replace(/\[\[(.*?)\|(.*?)\]\]/g,(_,en,cn)=>zh?cn:en).replace(/@@(\w+)@@/g,(_,k)=>vars[k]);
     const dest=join(site,path,zh?'zh':'');
     mkdirSync(dest,{recursive:true});
-    writeFileSync(join(dest,'index.html'),html);
+    writeFileSync(join(dest,'index.html'),theme(html,widget?'embed':'study',zh));
   }
 }

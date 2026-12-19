@@ -29,3 +29,9 @@ jobs:
       - run: npm run offline
       - run: npm run verify:launch
       - run: node scripts/audit_invariants.mjs
+      - uses: ./
+        with:
+          deadline: '24'
+          scenario: >
+            {"installs":500,"cpi":2,"conversionPct":6,"price":9.99,"churnPct":10,
+             "feePct":15,"service":1,"overhead":200,"upfront":2000,"lagMonths":1}

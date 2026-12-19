@@ -1,3 +1,4 @@
+import {theme} from '../site/identity.mjs';
 // node scripts/payback/build.mjs <site-directory>
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -59,5 +60,5 @@ ${project.toString()}
 ${read('interact.js')}</script></body></html>`;
   const dir = join(out, 'payback', zh ? 'zh' : '');
   mkdirSync(dir,{recursive:true});
-  writeFileSync(join(dir, 'index.html'),html);
+  writeFileSync(join(dir, 'index.html'),theme(html,'payback',zh));
 }

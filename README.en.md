@@ -4,6 +4,8 @@
 
 **Try it in English** · [24-month cash payback calculator](https://dot1226.github.io/iap-break-even/payback/) · [AI subscription costs](https://dot1226.github.io/iap-break-even/tokens/?lang=en)
 
+[**CPI calculator**](https://dot1226.github.io/iap-break-even/cpi/) · [Watch 20 seconds](https://dot1226.github.io/iap-break-even/overview-en.mp4) · [RevenueCat data and JS guide](docs/ACQUISITION.md) · [Add to a starter](docs/STARTERS.md)
+
 Select EN or 中文 in the top bar. This guide includes the original Chinese labels for reference. Choose a task below to find the matching control. All example inputs are fictional.
 
 [Compare 100 synthetic scenarios](docs/EXPERIMENTS.md) · [Run locally with an agent, CLI or MCP](docs/TOOLS.md)

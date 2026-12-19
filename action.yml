@@ -1,0 +1,25 @@
+name: IAP Break-Even
+description: Check sustained cash recovery for a monthly subscription scenario with Node.js
+inputs:
+  scenario:
+    description: Monthly plan JSON with the ten documented numeric fields
+    required: true
+  deadline:
+    description: Latest acceptable cash recovery month (1 through 24)
+    default: '12'
+outputs:
+  cash-month:
+    description: First sustained cash recovery month or none
+    value: ${{ steps.check.outputs.cash-month }}
+  max-cpi-cents:
+    description: Maximum sustainable whole cents per install or none
+    value: ${{ steps.check.outputs.max-cpi-cents }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        SCENARIO: ${{ inputs.scenario }}
+        DEADLINE: ${{ inputs.deadline }}
+      run: node "$GITHUB_ACTION_PATH/scripts/acquisition/guard.mjs"
