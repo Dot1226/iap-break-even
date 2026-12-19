@@ -9,14 +9,19 @@ const site = process.argv[2];
 if (!site) throw Error('Specify a site output folder');
 mkdirSync(site, { recursive: true });
 home(site);
-const paths = ['', 'en/', 'tokens/', 'tokens/en/', 'app-monetization/'];
+const paths = ['', 'en/', 'tokens/', 'tokens/en/', 'app-monetization/', 'app-monetization/en/'];
 const tokenSource = readFileSync(new URL('tokens.html', import.meta.url), 'utf8');
 mkdirSync(join(site, 'tokens/en'), { recursive: true });
 writeFileSync(join(site, 'tokens/index.html'), tokenPage(tokenSource, true));
 writeFileSync(join(site, 'tokens/en/index.html'), tokenPage(tokenSource, false));
 const guide = readFileSync(new URL('app-monetization.html', import.meta.url), 'utf8');
-mkdirSync(join(site, 'app-monetization'), { recursive: true });
-writeFileSync(join(site, 'app-monetization/index.html'), theme(guide, 'app-monetization', true));
+for (const zh of [true, false]) {
+  const dir = join(site, 'app-monetization', zh ? '' : 'en');
+  mkdirSync(dir, { recursive: true });
+  const localized = guide.replace(/\[\[(.*?)\|(.*?)\]\]/g, (_, en, cn) => zh ? cn : en)
+    .replaceAll('@@root@@', zh ? '../' : '../../');
+  writeFileSync(join(dir, 'index.html'), theme(localized, 'app-monetization', zh));
+}
 for (const page of ['payback', 'lab', 'study', 'acquisition']) {
   execFileSync(process.execPath, ['scripts/' + page + '/build.mjs', site], { stdio: 'inherit' });
   const path = page === 'acquisition' ? 'cpi' : page;

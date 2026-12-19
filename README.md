@@ -34,7 +34,7 @@
 
 [![From app development costs and subscriptions to cash payback](docs/assets/home.png)](https://dot1226.github.io/iap-break-even/)
 
-[**CPI calculator**](https://dot1226.github.io/iap-break-even/cpi/) · [1,000 cases](docs/STUDY.md) · [AI costs](docs/AI-CREDITS.md) · [JS & Actions](docs/ACQUISITION.md#javascript)
+[**CPI calculator**](https://dot1226.github.io/iap-break-even/cpi/) · [1,000 cases](docs/STUDY.md) · [AI token costs](https://dot1226.github.io/iap-break-even/tokens/en/) · [Token model](docs/AI-CREDITS.md) · [JS & Actions](docs/ACQUISITION.md#javascript)
 
 **[Install the agent skill](docs/TOOLS.md#agent-skill)** · Node 24 · Local calculations
 
@@ -83,7 +83,7 @@ The model follows each monthly acquisition cohort through conversion, renewals, 
 
 </details>
 
-**Scenarios**　[Conversion](https://dot1226.github.io/iap-break-even/?case=trial) · [Scale](https://dot1226.github.io/iap-break-even/?case=scale) · [Cash flow](https://dot1226.github.io/iap-break-even/?case=cash)
+**Scenarios**　[Trial conversion and subscriber CAC](https://dot1226.github.io/iap-break-even/app-monetization/en/#trial) · [Scale](https://dot1226.github.io/iap-break-even/?case=scale) · [Cash flow](https://dot1226.github.io/iap-break-even/?case=cash)
 
 <details>
 <summary>Preview the financial dashboard</summary>
@@ -284,7 +284,7 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
 | --- | --- | --- |
 | 付费墙改版能否缩短回本周期 | 安装转付费率、试用转付费率、累计回本月份 | [年付订阅漏斗](https://dot1226.github.io/iap-break-even/app-monetization/#trial) |
 | 买量预算翻倍后是否仍值得追加投入 | 每次安装成本（CPI）、新增订阅、资金缺口峰值 | [投放规模对比](https://dot1226.github.io/iap-break-even/?case=scale&v=6000) |
-| AI 会员重度使用后订阅价格是否还合理 | 人均推理成本、充值包毛利、180 天获客回收率 | [Token 成本模拟](https://dot1226.github.io/iap-break-even/tokens/?lang=zh) |
+| AI 会员重度使用后订阅价格是否还合理 | 人均推理成本、充值包毛利、180 天获客回收率 | [Token 成本模拟](https://dot1226.github.io/iap-break-even/tokens/) |
 
 模型覆盖订阅、应用内购和 Token 加购。以广告展示为主要收入来源的 App 还需单独评估广告填充率、展示量和千次展示收入。
 

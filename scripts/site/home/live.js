@@ -6,7 +6,8 @@ if (!document.documentElement.classList.contains('is-home') && document.getEleme
 }
 const el = (id) => root.querySelector('#' + id);
 const base = root.dataset.base || './';
-let en = !navigator.language.startsWith('zh');
+// The first visit should match the language of the linked page.
+let en = document.documentElement.lang === 'en';
 try {
   const lang = localStorage.getItem('iap-language');
   if (lang) en = lang === 'en';
@@ -41,8 +42,8 @@ function localize() {
     a.href =
       slug === 'model'
         ? base + '?lang=' + pick('zh', 'en')
-        : slug === 'tokens'
-          ? base + pick('tokens/?lang=zh', 'tokens/en/')
+        : slug === 'tokens' || slug === 'app-monetization'
+          ? base + slug + '/' + pick('', 'en/')
           : base + slug + '/' + pick('zh/', '');
   }
   if (el('product')) {

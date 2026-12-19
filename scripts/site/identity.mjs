@@ -23,7 +23,7 @@ export function theme(html, page, zh = false) {
     .map(([slug, en, cn]) => {
       const url =
         origin + (slug ? slug + '/' : '') +
-        (!slug ? '?lang=' + locale : slug === 'tokens' ? (zh ? '?lang=zh' : 'en/') : zh ? 'zh/' : '');
+        (!slug ? '?lang=' + locale : slug === 'tokens' ? (zh ? '' : 'en/') : zh ? 'zh/' : '');
       return (
         '<a data-zh="' +
         cn +

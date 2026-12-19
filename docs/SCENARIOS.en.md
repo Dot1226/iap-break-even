@@ -53,6 +53,8 @@ At full redemption the weighted pack still contributes about $1.93. Yet the acqu
 | [44%](https://dot1226.github.io/iap-break-even/?case=trial&v=44) | 10.496% | 253,242 | M10 | $636,625 | M22 |
 | [50%](https://dot1226.github.io/iap-break-even/?case=trial&v=50) | 11.840% | 285,669 | M7 | $1,667,679 | M17 |
 
+[Calculate subscriber acquisition cost and the minimum trial conversion rate](https://dot1226.github.io/iap-break-even/app-monetization/en/#threshold)
+
 For 10,000 installs, the base funnel gives 8,000 paywall views, 2,240 trial starts and 64 direct buyers. Raising conversion from 34% to 44% adds 224 expected subscribers per 10,000 installs. The full model also accounts for trial delay, organic traffic quality and conversion dilution at scale.
 
 ## 5. Why can the same subscriber count produce very different profit?
