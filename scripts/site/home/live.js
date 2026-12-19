@@ -31,8 +31,8 @@ function labels() {
 function localize() {
   document.documentElement.lang = en ? 'en' : 'zh-CN';
   document.title = pick(
-    'IAP 商业模型与 App 商业化｜IAP Break-Even',
-    'Subscription app payback calculator and IAP financial model | IAP Break-Even',
+    'IAP 商业模型与回本计算器｜IAP Break-Even',
+    'IAP Calculator for In-App Purchases and Payback | IAP Break-Even',
   );
   root.querySelectorAll('[data-us]').forEach((n) => (n.textContent = pick(n.dataset.cn, n.dataset.us)));
   el('locale').href = base + pick('en/', '');

@@ -1,4 +1,4 @@
-import { chineseMetadata } from './metadata.mjs';
+import { pageMetadata } from './metadata.mjs';
 import { readFileSync } from 'node:fs';
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 export const origin = 'https://dot1226.github.io/iap-break-even/';
@@ -39,8 +39,8 @@ export function theme(html, page, zh = false) {
       );
     })
     .join('');
-  if (zh && !widget) {
-    html = html.replace('</head>', () => chineseMetadata(page, html) + '</head>');
+  if (!widget) {
+    html = html.replace('</head>', () => pageMetadata(page, html, zh) + '</head>');
   }
   const old = html.match(/<header>.*?<\/header>/s)[0];
   const lang = old.match(/<(?:button|a) id="lang(?:uage)?".*?<\/(?:button|a)>/)?.[0] || '';

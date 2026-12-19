@@ -7,13 +7,15 @@
 **这款订阅 App 值得投入吗？多久能回本？**<br>
 用应用内购买（IAP）和订阅数据评估 App 商业化潜力，算出资金缺口、获客成本上限和回本周期。
 
-[Open-source financial model for subscription apps](https://dot1226.github.io/iap-break-even/en/). Estimate cash payback, acquisition budgets and AI token costs.
+[Open-source in-app purchase (IAP) calculator](https://dot1226.github.io/iap-break-even/en/). Compare subscriptions, one-time purchases and ads. Check cash payback, acquisition budgets and AI costs.
 
 [![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=075dd6)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-253349)](LICENSE)
 
 **[试算&nbsp;Demo](https://dot1226.github.io/iap-break-even/)** · [下载&nbsp;HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) | [中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
 
 [▶&nbsp;中文演示](https://dot1226.github.io/iap-break-even/overview-zh.mp4)　·　[▶&nbsp;Watch&nbsp;20s](https://dot1226.github.io/iap-break-even/overview-en.mp4)
+
+[IAP 收入计算器 · 买断、订阅与广告](https://dot1226.github.io/iap-break-even/iap-calculator/zh/)　|　[IAP revenue calculator](https://dot1226.github.io/iap-break-even/iap-calculator/)
 
 [2026 订阅应用回本报告](https://dot1226.github.io/iap-break-even/report/zh/) · [资金储备与 LTV](https://dot1226.github.io/iap-break-even/economics/zh/) · [复算与引用](docs/RESEARCH.md) · [10,000 scenarios and CSV](https://dot1226.github.io/iap-break-even/report/)
 

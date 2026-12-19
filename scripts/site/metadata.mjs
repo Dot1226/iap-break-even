@@ -1,9 +1,10 @@
 // Dates reflect published edits. Rebuilding an unchanged page must not advance its date.
-const updated = {
+export const updated = {
   report: '2026-12-19',
   economics: '2026-12-19',
-  home: '2026-12-19',
-  'app-monetization': '2026-12-19',
+  home: '2026-12-20',
+  'iap-calculator': '2026-12-20',
+  'app-monetization': '2026-12-20',
   payback: '2026-12-19',
   cpi: '2026-12-19',
   tokens: '2026-12-19',
@@ -11,20 +12,26 @@ const updated = {
   lab: '2026-12-19',
 };
 
-export function chineseMetadata(page, html) {
+export function pageMetadata(page, html, zh) {
   const date = updated[page];
   if (!date) throw Error('Missing publication date for ' + page);
-  const parts = [`<meta name="dateUpdate" content="${date}">`];
+  const head = html.slice(0, html.indexOf('</head>'));
+  const url = head.match(/<link rel="canonical" href="([^"]+)"/)[1];
+  const description = head.match(/<meta name="description" content="([^"]+)"/)[1];
+  const parts = [];
+  if (zh) parts.push(`<meta name="dateUpdate" content="${date}">`);
+  if (!head.includes('property="og:url"')) parts.push(`<meta property="og:url" content="${url}">`);
+  if (!head.includes('property="og:description"'))
+    parts.push(`<meta property="og:description" content="${description}">`);
   // The homepage, guide, report and payback calculator supply their own schema.
   if (['cpi', 'tokens', 'study', 'lab', 'economics'].includes(page)) {
-    const head = html.slice(0, html.indexOf('</head>'));
     const record = {
       '@context': 'https://schema.org',
       '@type': page === 'study' ? 'WebPage' : 'WebApplication',
       name: head.match(/<title>([^<]+)<\/title>/)[1],
-      url: head.match(/<link rel="canonical" href="([^"]+)"/)[1],
-      description: head.match(/<meta name="description" content="([^"]+)"/)[1],
-      inLanguage: 'zh-CN',
+      url,
+      description,
+      inLanguage: zh ? 'zh-CN' : 'en',
       dateModified: date,
       isAccessibleForFree: true,
     };
@@ -35,5 +42,5 @@ export function chineseMetadata(page, html) {
     const json = JSON.stringify(record).replaceAll('<', '\\u003c');
     parts.push(`<script type="application/ld+json">${json}</script>`);
   }
-  return parts.join('\n') + '\n';
+  return parts.length ? parts.join('\n') + '\n' : '';
 }

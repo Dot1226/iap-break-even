@@ -1,4 +1,8 @@
-# Calculator guide
+# IAP Break-Even — In-App Purchase Calculator
+
+How much does a paying user contribute after store fees? [Compare one-time purchases, subscriptions and ads](https://dot1226.github.io/iap-break-even/iap-calculator/) for one group of installs, then check whether the app can fund its own growth.
+
+[Reproduce the $7,000 launch budget example in Python](https://gist.github.com/Dot1226/5b7093525526a9a649ad97d720117b80)
 
 [2026 Subscription App Economics Report](https://dot1226.github.io/iap-break-even/report/) · [Revenue, LTV and runway](https://dot1226.github.io/iap-break-even/economics/) · [Methods and citation](docs/RESEARCH.md) · [Download 10,000 synthetic rows](https://dot1226.github.io/iap-break-even/report/plans.csv)
 

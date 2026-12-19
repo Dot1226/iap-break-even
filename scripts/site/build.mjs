@@ -3,6 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { tokenPage } from './token-page.mjs';
+import { calculator } from './iap-page.mjs';
+import { updated } from './metadata.mjs';
 import { home } from './home/build.mjs';
 import { origin, theme } from './identity.mjs';
 const site = process.argv[2];
@@ -29,11 +31,22 @@ for (const page of ['payback', 'lab', 'study', 'acquisition']) {
 }
 execFileSync(process.execPath, ['scripts/economics/build.mjs', site], { stdio: 'inherit' });
 paths.push('report/', 'report/zh/', 'economics/', 'economics/zh/');
+for (const zh of [false, true]) {
+  const path = zh ? 'iap-calculator/zh/' : 'iap-calculator/';
+  mkdirSync(join(site, path), { recursive: true });
+  writeFileSync(join(site, path, 'index.html'), calculator(zh));
+  paths.push(path);
+}
 checkPages(site, paths);
+const entries = paths.map(path => {
+  const page = path === 'en/' || !path ? 'home' : path.split('/')[0];
+  if (!updated[page]) throw Error('Missing sitemap date for ' + path);
+  return '<url><loc>' + origin + path + '</loc><lastmod>' + updated[page] + '</lastmod></url>';
+});
 writeFileSync(
   join(site, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    paths.map((p) => '<url><loc>' + origin + p + '</loc></url>').join('\n') +
+    entries.join('\n') +
     '\n</urlset>\n',
 );
 // A plain-text alternative for crawlers. Keep both outputs on the same canonical list.

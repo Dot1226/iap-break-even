@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { mark, tokens, fontLicenses } from '../theme.mjs';
-import { chineseMetadata } from '../metadata.mjs';
+import { pageMetadata } from '../metadata.mjs';
 import { origin } from '../identity.mjs';
 import { drawing } from './drawing.mjs';
 const read = (n) => readFileSync(new URL(n, import.meta.url), 'utf8');
@@ -11,8 +11,8 @@ const alternates = `<link rel="alternate" hreflang="zh-Hans" href="${origin}">
 
 // The English landing page links to the same dashboard. It needs no React bundle.
 function englishHome(site, shell, markup) {
-  const title = 'Subscription app payback calculator and IAP financial model | IAP Break-Even';
-  const description = 'Estimate how much cash a subscription app needs, when it breaks even and what you can spend per install. Compare prices, churn and AI token costs. Open source on GitHub.';
+  const title = 'IAP Calculator for In-App Purchases and Payback | IAP Break-Even';
+  const description = 'Compare in-app purchase (IAP) revenue from one-time sales and subscriptions against ads. Calculate launch funding, cash payback and how much you can spend per install.';
   const head = shell
     .replace('lang="zh-CN"', 'lang="en"')
     .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
@@ -26,7 +26,7 @@ function englishHome(site, shell, markup) {
     .replace('id="locale" href="en/">English', 'id="locale" href="../">中文')
     .replace('id="front"', 'id="front" data-base="../"')
     .replaceAll('href="?lang=zh"', 'href="../?lang=en"')
-    .replace(/href="(payback|cpi|lab|study|report|economics)\/zh\/"/g, 'href="../$1/"')
+    .replace(/href="(payback|cpi|lab|study|report|economics|iap-calculator)\/zh\/"/g, 'href="../$1/"')
     .replace('href="tokens/"', 'href="../tokens/en/"')
     .replace('href="app-monetization/"', 'href="../app-monetization/en/"')
     .replace('#user-content-zh"', '#user-content-en"')
@@ -93,7 +93,7 @@ export function home(site, preview = false) {
     join(site, 'index.html'),
     app
       .replace('payback/card.png', 'cover.png')
-      .replace(meta, () => meta + chineseMetadata('home', app) + alternates + ui + '<style>' + read('style.css') + '</style>')
+      .replace(meta, () => meta + pageMetadata('home', app, true) + alternates + ui + '<style>' + read('style.css') + '</style>')
       .replace(mount, () => mount + bodyMarkup),
   );
 }

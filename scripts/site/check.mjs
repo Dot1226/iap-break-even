@@ -5,7 +5,7 @@ import { origin } from './identity.mjs';
 
 // Check the response a reader without JavaScript receives, before publishing.
 export function checkPages(site, paths) {
-  const expected = new Set(paths.map(path => origin + path));
+  const expected = new Set(paths.map((path) => origin + path));
   const languages = new Map();
   const titles = new Set();
   const homeLinks = new Map();
@@ -35,19 +35,34 @@ export function checkPages(site, paths) {
       assert.ok([...title].length <= 32 && title.includes('IAP Break-Even'), 'Chinese title on ' + url);
       const dates = [...head.matchAll(/<meta name="dateUpdate" content="(\d{4}-\d{2}-\d{2})"/g)];
       assert.equal(dates.length, 1, 'Missing or duplicate update date on ' + url);
-      const records = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-      assert.ok(records.length, 'Missing structured data on ' + url);
-      for (const [, data] of records) {
-        const record = JSON.parse(data);
-        assert.equal(record.url ?? record.mainEntityOfPage, url, 'Schema URL on ' + url);
-        if (record.dateModified) assert.equal(record.dateModified, dates[0][1], url);
-      }
     }
-    const heading = page.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]+>/g, '').trim();
+    const records = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.ok(records.length, 'Missing structured data on ' + url);
+    for (const [, data] of records) {
+      const record = JSON.parse(data);
+      assert.equal(record.url ?? record.mainEntityOfPage, url, 'Schema URL on ' + url);
+      if (record.inLanguage) assert.equal(record.inLanguage, zh ? 'zh-CN' : 'en', url);
+      if (zh && record.dateModified)
+        assert.equal(record.dateModified, head.match(/name="dateUpdate" content="([^"]+)"/)[1], url);
+    }
+    assert.equal((head.match(/rel="canonical"/g) ?? []).length, 1, url);
+    assert.ok(head.includes('<meta property="og:url" content="' + url + '"'), 'Sharing URL on ' + url);
+    assert.match(head, /<meta name="description" content="[^"]+"/, url);
+    assert.match(head, /<meta property="og:description" content="[^"]+"/, url);
+    assert.equal((page.match(/<h1\b/gi) ?? []).length, 1, 'Heading count on ' + url);
+    if (path.startsWith('iap-calculator/')) {
+      for (const amount of ['$1,829.80', '$1,725.50', '$1,440.00', '-$60.00', '228.73'])
+        assert.ok(page.includes(amount), url);
+      assert.ok(page.includes('href="' + origin + 'payback/' + (zh ? 'zh/' : '') + '"'), url);
+    }
+    const heading = page
+      .match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]
+      .replace(/<[^>]+>/g, '')
+      .trim();
     assert.ok(heading, 'Empty heading on ' + url);
     assert.ok(page.includes('<link rel="canonical" href="' + url + '"'), 'Canonical for ' + url);
     assert.doesNotMatch(page, /@@\w+@@|<meta[^>]*noindex/i, url);
-    const group = Array.from(page.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g), m => m[1]);
+    const group = Array.from(page.matchAll(/<link rel="alternate" hreflang="[^"]+" href="([^"]+)"/g), (m) => m[1]);
     languages.set(url, group);
     if (path.startsWith('app-monetization/')) {
       assert.doesNotMatch(html, /\[\[.*?\|.*?\]\]|@@root@@/, url);
