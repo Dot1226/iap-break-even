@@ -53,9 +53,23 @@ At full redemption the weighted pack still contributes about $1.93. Yet the acqu
 | [44%](https://dot1226.github.io/iap-break-even/?case=trial&v=44) | 10.496% | 253,242 | M10 | $636,625 | M22 |
 | [50%](https://dot1226.github.io/iap-break-even/?case=trial&v=50) | 11.840% | 285,669 | M7 | $1,667,679 | M17 |
 
-[Calculate subscriber acquisition cost and the minimum trial conversion rate](https://dot1226.github.io/iap-break-even/app-monetization/en/#threshold)
-
 For 10,000 installs, the base funnel gives 8,000 paywall views, 2,240 trial starts and 64 direct buyers. Raising conversion from 34% to 44% adds 224 expected subscribers per 10,000 installs. The full model also accounts for trial delay, organic traffic quality and conversion dilution at scale.
+
+### What trial conversion rate recovers ad spend?
+
+Consider one cohort in **IAP Break-Even**. The team spends $30,000 for 10,000 installs. Assume each new subscriber contributes $25 over the chosen period after store fees, refunds and service costs. This fixed contribution applies only to this example. The 24-month forecast above calculates contribution from the actual plan mix and renewals.
+
+| Trial to paid | Expected subscribers | Cost per subscriber (CAC) | Ad spend still to recover |
+| ---: | ---: | ---: | ---: |
+| 34% | 825.6 | $36.34 | $9,360 |
+| 44% | 1,049.6 | $28.58 | $3,760 |
+| 50% | 1,184 | $25.34 | $400 |
+
+At 44%, the install-to-paid rate is `80% × (0.8% + 28% × 44%) = 10.496%`. Divide $3 per install by 0.10496 to get **$28.58 per subscriber**. Keep fractional expected counts until rounding the final dollar amounts.
+
+The campaign needs `30,000 ÷ 25 = 1,200` subscribers. Direct purchases account for 64, leaving **1,136 conversions from 2,240 trials**. That’s about **50.71%**. If you can only set targets in whole percentage points, round up to **51%**. Development costs, overhead and store payout delays still affect when the business recovers its cash.
+
+[Compare the three conversion rates](https://dot1226.github.io/iap-break-even/app-monetization/en/#trial) · [Calculate a CPI ceiling for a payback deadline](https://dot1226.github.io/iap-break-even/cpi/)
 
 ## 5. Why can the same subscriber count produce very different profit?
 
