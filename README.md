@@ -46,7 +46,7 @@ npx skills add Dot1226/iap-break-even --skill iap-break-even
 
 At 500 paid installs per month, one extra cent per install costs $60 over a year. In this synthetic $9.99 subscription, **$1.03 CPI leaves $47.09 in cash** at month 12. At $1.04 the balance is **−$12.91**. Extend the cash deadline to month 18 and the ceiling rises to $1.72.
 
-[Try it with your assumptions](https://dot1226.github.io/iap-break-even/cpi/) · [Import a RevenueCat CSV locally](docs/ACQUISITION.md#import-revenuecat-transactions-locally) · [Add a payback check to a starter](docs/STARTERS.md)
+[Payout delay and maximum CPI](docs/ACQUISITION.md#how-does-payout-delay-change-the-maximum-cpi) · [Try it with your assumptions](https://dot1226.github.io/iap-break-even/cpi/) · [Import a RevenueCat CSV locally](docs/ACQUISITION.md#import-revenuecat-transactions-locally) · [Add a payback check to a starter](docs/STARTERS.md)
 
 ### The price of losing five new subscribers
 
@@ -299,7 +299,7 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
 | 18 个月 | $1.72 | $860 |
 | 24 个月 | $2.18 | $1,090 |
 
-[按期限试算](https://dot1226.github.io/iap-break-even/cpi/zh/) · [本地导入 RevenueCat 交易 CSV](docs/ACQUISITION.md#中文说明) · [嵌入项目文档](docs/STARTERS.md)
+[回款周期与出价上限](docs/ACQUISITION.md#中文说明) · [按期限试算](https://dot1226.github.io/iap-break-even/cpi/zh/) · [本地导入 RevenueCat 交易 CSV](docs/ACQUISITION.md#中文说明) · [嵌入项目文档](docs/STARTERS.md)
 
 <details>
 <summary>查看获客成本计算器预览与适用范围</summary>

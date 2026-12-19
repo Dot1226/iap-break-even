@@ -23,6 +23,41 @@ Each month, existing payers retain at one minus churn and new installs convert i
 
 Higher bids can change volume and conversion in practice. This model holds both fixed and excludes trial delays, organic traffic, annual plans and future changes in fee or refund rates. Use the [full model](https://dot1226.github.io/iap-break-even/?lang=en) for those decisions.
 
+## How does payout delay change the maximum CPI?
+
+For a subscription app targeting 12-month cash payback, increasing payout lag from one month to two lowers the maximum cost per install from **$1.03 to $0.74** in this example. The store still owes one additional month of proceeds. Subscriber count and earned revenue are unchanged.
+
+| Payout delay | Maximum CPI for 12-month payback | Cash at month 12 at $1 CPI | Peak funding at $1 CPI | Payback at $1 CPI |
+| --- | ---: | ---: | ---: | ---: |
+| Same month | $1.34 | $2,055.07 | $2,839.18 | Month 10 |
+| 1 month | $1.03 | $227.09 | $3,642.35 | Month 12 |
+| 2 months | $0.74 | −$1,520.94 | $4,465.20 | Month 14 |
+| 3 months | $0.46 | −$3,180.15 | $5,305.77 | Month 16 |
+
+The last three columns hold the actual bid at $1. Only the second column solves for an affordable bid. These are fictional monthly plans with immediate conversion, constant volume and no trial or refund period. The calculation checks the cash balance every month from the deadline through month 24.
+
+Run this from the repository root with Node.js 24. No install or account is required.
+
+```sh
+node --input-type=module <<'JS'
+import { payback } from './scripts/acquisition/index.mjs'
+const plan = {
+  installs: 500, cpi: 1, conversionPct: 6, price: 9.99, churnPct: 10,
+  feePct: 15, service: 1, overhead: 200, upfront: 2000
+}
+console.table([0, 1, 2, 3].map(lagMonths => {
+  const result = payback({ ...plan, lagMonths }, 12)
+  return {
+    lagMonths, maxCPI: result.maxCpiCents === null ? null : result.maxCpiCents / 100,
+    cashAt12: result.rows[11].cash.toFixed(2),
+    peakFunding: result.funding.toFixed(2), paybackMonth: result.cashMonth
+  }
+}))
+JS
+```
+
+[Monthly cash flow](../scripts/payback/model.mjs) · [Bid ceiling calculation](../scripts/acquisition/ceiling.mjs) · [Standalone script with optional CSV import](https://gist.github.com/Dot1226/4bfb767508ff3aace1c976cdeb06f195)
+
 ## Import RevenueCat transactions locally
 
 1. Export a comparable monthly product and stable price window using [Scheduled Data Exports](https://www.revenuecat.com/docs/integrations/scheduled-data-exports/transactions). Supply a single uncompressed UTF-8 CSV up to 5 MiB. Dashboard charts and customer lists have different schemas. [Inspect the synthetic sample](https://github.com/Dot1226/iap-break-even/blob/main/scripts/acquisition/sample.csv).
@@ -85,6 +120,8 @@ For a copyable README link or an iframe, see the [starter integration](https://g
 **先定回本期限，再定投放上限。** 选择 6、12、18 或 24 个月，输入每月付费安装量、月价、付费转化率和月流失率。展开成本区填写抽成、服务成本、固定开支、初始投入和回款周期。点击横条切换期限，其他参数保持不变。
 
 在示例中，每月安装 500 次，一年共 6,000 次。每次安装多付 $0.01，一年多花 $60。第 12 个月末的累计现金由 +$47.09 降至 −$12.91。以目标月到第 24 个月每月末的累计现金均非负为约束，上限向下取到美分。横线表示即使免费获客也无法达标。
+
+**回款慢一个月，投放上限会变多少？** 假设每月付费获客 500 次安装，6% 付费，月价 $9.99，月流失率 10%，抽成 15%，每位订户月服务费 $1，月固定开支 $200，前期投入 $2,000。目标是一年内持续回本，次月到账时每次安装最多花 **$1.03**，两个月后到账时上限为 **$0.74**。如果都按 $1 投放，第 12 个月末累计现金余额分别为 +$227.09 和 −$1,520.94。销售额相同，差额来自尚未到账的一个月净收入。[四种回款周期与复算命令](#how-does-payout-delay-change-the-maximum-cpi)
 
 **使用 RevenueCat 数据时**，先按同类月订阅商品和价格稳定期筛选交易导出 CSV。页面按最新版本去重，排除沙盒、试用及非月订阅交易，再按退款后金额扣除预估税费和佣金。点击应用后，月价改为每笔净额，商店抽成归零以避免重复扣费。示例数据的 2 笔有效交易合计 $12.75，按每笔 $6.37 试算。导入无法推断转化率、流失率和安装量。请勿把真实交易明细上传到 GitHub。
 
