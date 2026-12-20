@@ -48,7 +48,7 @@ footer {
   color: var(--primary);
   min-height: 44px;
   border-radius: var(--radius);
-  padding: 0 16px;
+  padding: 0 var(--space-md);
   border: 1px solid var(--rim);
 }
 .bar button:hover {
@@ -64,7 +64,7 @@ footer {
   border: none;
   min-inline-size: 0;
   padding: 0;
-  margin: 16px 0 0;
+  margin: var(--space-md) 0 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
   gap: var(--space-sm);
@@ -75,18 +75,18 @@ footer {
 #plan legend {
   font-weight: 600;
   padding: 0;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-xs);
 }
 #plan label {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   font-size: 14px;
-  gap: 4px;
+  gap: var(--space-2xs);
 }
 #plan input {
   width: 100%;
-  padding: 8px 12px;
+  padding: var(--space-xs) var(--space-sm);
   font: 500 16px var(--body);
   font-variant-numeric: tabular-nums;
 }
@@ -98,13 +98,13 @@ footer {
 }
 #proceeds {
   background: var(--surface);
-  padding: clamp(16px, 2.3vw, 32px);
+  padding: clamp(var(--space-md), 2.3vw, 32px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 #proceeds p {
-  margin: 12px 0 0;
+  margin: var(--space-sm) 0 0;
   font-size: 14px;
   color: var(--color-ink-2);
 }
@@ -115,12 +115,12 @@ footer {
   height: 14px;
   background: var(--ink);
   vertical-align: -2px;
-  margin-right: 8px;
+  margin-right: var(--space-xs);
 }
 .amounts {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-xs);
   align-items: baseline;
   overflow-wrap: anywhere;
 }
@@ -135,15 +135,15 @@ footer {
   font-size: 19px;
 }
 .amounts.headings {
-  margin: 24px 0 16px;
-  padding-bottom: 8px;
+  margin: var(--space-lg) 0 var(--space-md);
+  padding-bottom: var(--space-xs);
   border-bottom: 1px solid var(--line);
   color: var(--sub);
   font-size: 14px;
 }
 .track {
   height: 10px;
-  margin: 8px 0 20px;
+  margin: var(--space-xs) 0 20px;
   background: var(--tray);
   position: relative;
 }
@@ -162,15 +162,15 @@ footer {
   background: var(--ink);
 }
 #proceeds .insight {
-  margin-top: 24px;
-  padding-top: 16px;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
   border-top: 1px solid var(--line);
   font-size: 17px;
   font-weight: 550;
   color: var(--ink);
 }
 .notes {
-  margin: 56px 0 40px;
+  margin: 56px 0 var(--space-xl);
   padding-top: 36px;
   border-top: 1px solid var(--rim);
 }
@@ -178,11 +178,11 @@ footer {
   max-width: 19ch;
 }
 .notes h3 {
-  margin-top: 24px;
+  margin-top: var(--space-lg);
   font-size: 19px;
 }
 .notes p {
-  margin: 8px 0 12px;
+  margin: var(--space-xs) 0 var(--space-sm);
   color: var(--color-ink-2);
 }
 .notes p:first-child {
@@ -190,7 +190,7 @@ footer {
 }
 footer {
   border-top: 1px solid var(--line);
-  padding-top: 24px;
+  padding-top: var(--space-lg);
   font-size: 15px;
 }
 footer a {
@@ -202,7 +202,7 @@ footer a {
   .comparison,
   .notes {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: var(--space-lg);
   }
   .notes h2 {
     max-width: none;
@@ -213,7 +213,7 @@ footer a {
   #plan {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
+    column-gap: var(--space-lg);
   }
   #plan .bar,
   #problem {
@@ -234,10 +234,10 @@ footer a {
     margin-top: 32px;
   }
   #plan input {
-    padding-inline: 4px;
+    padding-inline: var(--space-2xs);
   }
   #plan fieldset {
-    gap: 8px;
+    gap: var(--space-xs);
   }
   .amounts {
     font-size: 14px;
@@ -251,7 +251,7 @@ footer a {
 }
 @media (max-width: 440px) {
   .iap-calculator #proceeds {
-    padding: 16px 12px;
+    padding: var(--space-md) var(--space-sm);
   }
   .amounts {
     font-size: 13px;
@@ -261,7 +261,7 @@ footer a {
     font-size: 14px;
   }
   .track {
-    margin-bottom: 16px;
+    margin-bottom: var(--space-md);
   }
   #proceeds .insight {
     font-size: 15px;
@@ -280,7 +280,7 @@ footer a {
   .jump-links {
     display: flex;
     gap: var(--space-lg);
-    margin-bottom: 12px;
+    margin-bottom: var(--space-sm);
   }
   .jump-links a:not([hidden]),
   .back:not([hidden]) {
@@ -302,4 +302,107 @@ footer a {
 }
 #plan input:valid:hover {
   border-color: var(--primary);
+}
+
+.share-row,
+.share-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) 20px;
+  font-size: 15px;
+  margin-top: 20px;
+}
+.share-row button,
+#share-panel button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--rim);
+  border-radius: var(--radius);
+  color: var(--primary);
+  background: var(--surface);
+}
+.share-row button,
+#share-panel #save-png {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+  box-shadow: 0 3px 0 var(--press);
+}
+.share-row button:hover,
+#share-panel button:hover {
+  border-color: var(--ink);
+}
+.share-row button:active,
+#share-panel button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+#share-panel {
+  width: min(660px, 94vw);
+  max-height: 92dvh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  padding: clamp(var(--space-md), 3vw, 28px);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+#share-panel::backdrop {
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+#share-panel h2 {
+  font-size: 22px;
+}
+#share-panel canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 20px 0;
+}
+#share-panel label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-weight: 600;
+}
+#share-panel input {
+  accent-color: var(--primary);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin: 0;
+}
+#share-panel p {
+  font-size: 14px;
+  color: var(--sub);
+  margin: var(--space-xs) 0;
+}
+#share-panel textarea {
+  width: 100%;
+  font: inherit;
+}
+#share-panel [role='status']:empty {
+  margin: 0;
+}
+.share-tools a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 500px) {
+  .share-tools {
+    gap: var(--space-sm);
+  }
+  .share-tools button {
+    flex-grow: 1;
+  }
+}
+
+#proceeds b,
+#proceeds strong {
+  font-weight: 600;
 }

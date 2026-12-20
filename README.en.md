@@ -1,6 +1,15 @@
 # IAP Break-Even — In-App Purchase Calculator
 
-How much does a paying user contribute after store fees? [Compare one-time purchases, subscriptions and ads](https://dot1226.github.io/iap-break-even/iap-calculator/) for one group of installs, then check whether the app can fund its own growth.
+**Can your app recover its acquisition and development costs?** Model monthly profit, peak funding needs and cash payback locally.
+
+[Open calculator](https://dot1226.github.io/iap-break-even/?lang=en) · [20-second pricing example](https://dot1226.github.io/iap-break-even/iap-calculator/churn.mp4) · [Offline HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)
+
+### When does a $29 unlock beat $5/month?
+
+[Try a 12% monthly churn rate](https://dot1226.github.io/iap-break-even/iap-calculator/#churn=12). The one-time option retains $225.50 after acquisition in year one, versus $166.70 for subscriptions. At 10% churn the subscription leaves $329.80. [Check the assumptions and reproduce all three comparisons](docs/PRICING.md).
+
+<details>
+<summary>Research, calculators and agent tools</summary>
 
 [Reproduce the $7,000 launch budget example in Python](https://gist.github.com/Dot1226/5b7093525526a9a649ad97d720117b80)
 
@@ -23,6 +32,8 @@ npx skills add Dot1226/iap-break-even --skill iap-break-even
 ```
 
 [**1,000-case study**](https://dot1226.github.io/iap-break-even/study/) · [AI credit pricing](docs/AI-CREDITS.md) · [Embed & badges](docs/STUDY.md#embed-the-calculator)
+
+</details>
 
 ## Start a scenario
 

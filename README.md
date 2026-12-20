@@ -4,24 +4,31 @@
 
 <h1>IAP Break-Even · 开源 IAP 商业模型</h1>
 
-**这款订阅 App 值得投入吗？多久能回本？**<br>
-用应用内购买（IAP）和订阅数据评估 App 商业化潜力，算出资金缺口、获客成本上限和回本周期。
+**Will your app earn back what you spend?**<br>
+Compare in-app purchases, subscriptions and ads. See how much cash you need before the app pays for itself.
 
-[Open-source in-app purchase (IAP) calculator](https://dot1226.github.io/iap-break-even/en/). Compare subscriptions, one-time purchases and ads. Check cash payback, acquisition budgets and AI costs.
-
-[![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=075dd6)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-253349)](LICENSE)
+**一款 App 值得投入吗？多久能收回成本？**<br>
+从订阅、买断和广告收入，算到获客成本上限、资金缺口和现金回本月份。
 
 **[试算&nbsp;Demo](https://dot1226.github.io/iap-break-even/)** · [下载&nbsp;HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) | [中文](#user-content-zh)&nbsp;·&nbsp;[English](#user-content-en)
 
-[▶&nbsp;中文演示](https://dot1226.github.io/iap-break-even/overview-zh.mp4)　·　[▶&nbsp;Watch&nbsp;20s](https://dot1226.github.io/iap-break-even/overview-en.mp4)
+[![Verify](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg)](https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Dot1226/iap-break-even?color=075dd6)](https://github.com/Dot1226/iap-break-even/releases/latest) [![License](https://img.shields.io/badge/license-MIT-253349)](LICENSE)
 
-[IAP 收入计算器 · 买断、订阅与广告](https://dot1226.github.io/iap-break-even/iap-calculator/zh/)　|　[IAP revenue calculator](https://dot1226.github.io/iap-break-even/iap-calculator/)
-
-[2026 订阅应用回本报告](https://dot1226.github.io/iap-break-even/report/zh/) · [资金储备与 LTV](https://dot1226.github.io/iap-break-even/economics/zh/) · [复算与引用](docs/RESEARCH.md) · [10,000 scenarios and CSV](https://dot1226.github.io/iap-break-even/report/)
-
-<sub>模拟示例　·　第 8 个月盈利，第 22 个月现金回本。<br>Sample scenario　·　Profit in M8, cash recovery in M22.</sub>
+<sub>MIT · Local calculations · CLI · MCP · RevenueCat CSV</sub>
 
 </div>
+
+---
+
+### $5/month or $29 once? · 月订阅还是一次买断？
+
+[10% monthly churn](https://dot1226.github.io/iap-break-even/iap-calculator/#churn=10) → **$329.80** left from subscriptions. [12% churn](https://dot1226.github.io/iap-break-even/iap-calculator/#churn=12) → **$166.70**. The one-time option stays at **$225.50**.
+
+同一批 1,000 次安装，月流失率从 10% 增至 12%，首年余额更高的方案从订阅变成买断。[调整自己的参数](https://dot1226.github.io/iap-break-even/iap-calculator/zh/#churn=12)
+
+<sub>Illustrative year-one balances after acquisition, before operating costs · 假设订阅转化率 6%、买断 7%、抽成 15%、每次安装 1.50 美元，未扣运营成本。</sub>
+
+[Watch 20s](https://dot1226.github.io/iap-break-even/iap-calculator/churn.mp4) · [Python & Sheets](docs/PRICING.md) · [Suggest a case / 提交案例](https://github.com/Dot1226/iap-break-even/issues/1)
 
 ---
 
@@ -35,6 +42,8 @@
   <a href="#user-content-en-code">Code</a> ·
   <a href="#user-content-en-help">Help</a> · <a href="#user-content-zh">中文</a>
 </p>
+
+[English overview](https://dot1226.github.io/iap-break-even/en/) · [Watch the full model](https://dot1226.github.io/iap-break-even/overview-en.mp4) · [10,000 scenarios and CSV](https://dot1226.github.io/iap-break-even/report/) · [LTV and runway](https://dot1226.github.io/iap-break-even/economics/)
 
 [![From app development costs and subscriptions to cash payback](docs/assets/home.png)](https://dot1226.github.io/iap-break-even/)
 
@@ -277,6 +286,8 @@ Calibrate assumptions against your own invoices and settlements. To [report a di
   <a href="#user-content-zh-code">调用</a> ·
   <a href="#user-content-zh-help">帮助</a> · <a href="#user-content-en">English</a>
 </p>
+
+[中文演示](https://dot1226.github.io/iap-break-even/overview-zh.mp4) · [2026 订阅应用回本报告](https://dot1226.github.io/iap-break-even/report/zh/) · [资金储备与 LTV](https://dot1226.github.io/iap-break-even/economics/zh/) · [复算与引用](docs/RESEARCH.md)
 
 ## 如何判断 App 是否值得投入
 

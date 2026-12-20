@@ -1,5 +1,5 @@
 import { checkPages } from './check.mjs';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { tokenPage } from './token-page.mjs';
@@ -36,6 +36,9 @@ for (const zh of [false, true]) {
   mkdirSync(join(site, path), { recursive: true });
   writeFileSync(join(site, path, 'index.html'), calculator(zh));
   paths.push(path);
+}
+for (const file of ['churn.mp4', 'churn.png', 'pricing.tsv', 'pricing.py']) {
+  copyFileSync(join('docs/pricing', file), join(site, 'iap-calculator', file));
 }
 checkPages(site, paths);
 const entries = paths.map(path => {

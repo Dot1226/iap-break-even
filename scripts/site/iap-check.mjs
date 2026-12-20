@@ -1,5 +1,5 @@
 import { strict as assert } from 'node:assert';
-import { compare, inputs } from './iap-model.mjs';
+import { compare, inputs, crossover } from './iap-model.mjs';
 
 const defaults = Object.fromEntries(inputs.map(([key, , , v]) => [key, v]));
 const example = compare(defaults);
@@ -35,4 +35,24 @@ for (const churn of [0, 0.1, 10, 50, 99.99, 100]) {
     assert.ok(Math.abs(atTarget.rows[2].net - Math.max(c.rows[0].net, c.rows[1].net)) < 1e-8);
   }
 }
-console.log('IAP comparison verified, including 24 independent cohort checks');
+
+assert.equal(crossover(defaults).toFixed(2), '11.25');
+assert.equal(compare({ ...defaults, churn: 12 }).rows[0].balance.toFixed(2), '166.70');
+for (const patch of [{ price: 0 }, { paid: 0 }, { fee: 100 }, { unlock: 0 }, { buyers: 100 }]) {
+  assert.equal(crossover({ ...defaults, ...patch }), null);
+}
+for (const [unlock, expected] of [
+  [5, 100],
+  [60, 0],
+]) {
+  assert.equal(crossover({ ...defaults, buyers: 6, unlock }), expected);
+}
+for (let unlock = 5; unlock <= 50; unlock++) {
+  const x = { ...defaults, unlock };
+  const churn = crossover(x);
+  assert.ok(churn > 0 && churn < 100);
+  const [s, b] = compare({ ...x, churn }).rows;
+  assert.ok(Math.abs(s.net - b.net) < 1e-8);
+}
+
+console.log('IAP comparison verified, including 24 cohort checks and 46 crossover checks');

@@ -1,0 +1,5 @@
+First-year model	Monthly churn	Cost per install	Ad views per install	Installs	Subscription price	Subscribe	Store fee	Unlock price	Buy once	Net eCPM	Subscription balance	Unlock balance	Ad balance
+Baseline	10%	1.50	180	1000	5	6%	15%	29	7%	8	=E2*(G2*F2*(1-H2)*IF(B2=0,12,(1-(1-B2)^12)/B2)-C2)	=E2*(I2*J2*(1-H2)-C2)	=E2*(D2*K2/1000-C2)
+Higher churn	12%	1.50	180	1000	5	6%	15%	29	7%	8	=E3*(G3*F3*(1-H3)*IF(B3=0,12,(1-(1-B3)^12)/B3)-C3)	=E3*(I3*J3*(1-H3)-C3)	=E3*(D3*K3/1000-C3)
+More ad views	10%	1.50	229	1000	5	6%	15%	29	7%	8	=E4*(G4*F4*(1-H4)*IF(B4=0,12,(1-(1-B4)^12)/B4)-C4)	=E4*(I4*J4*(1-H4)-C4)	=E4*(D4*K4/1000-C4)
+Higher CPI	10%	1.83	180	1000	5	6%	15%	29	7%	8	=E5*(G5*F5*(1-H5)*IF(B5=0,12,(1-(1-B5)^12)/B5)-C5)	=E5*(I5*J5*(1-H5)-C5)	=E5*(D5*K5/1000-C5)
