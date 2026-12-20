@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IAP 收入计算器｜内购与广告 | IAP Break-Even</title><meta name="description" content="用同一批新增用户比较月订阅、一次买断和广告的首年净收入。调整内购定价、转化率、流失率、商店抽成和广告单价，算出扣除获客成本后还剩多少。">
+<title>IAP 收入计算器｜内购与广告 | IAP Break-Even</title><meta name="description" content="用同一批新增用户比较月订阅、一次买断和广告的首年净收入。调整定价和转化率，找到订阅与买断收入持平的月流失率。">
 <link rel="canonical" href="https://dot1226.github.io/iap-break-even/iap-calculator/zh/">
 <link rel="alternate" hreflang="en" href="https://dot1226.github.io/iap-break-even/iap-calculator/">
 <link rel="alternate" hreflang="zh-Hans" href="https://dot1226.github.io/iap-break-even/iap-calculator/zh/">
 <link rel="alternate" hreflang="x-default" href="https://dot1226.github.io/iap-break-even/iap-calculator/">
 <meta property="og:type" content="website"><meta property="og:title" content="IAP 收入计算器｜内购与广告 | IAP Break-Even">
-<meta property="og:description" content="用同一批新增用户比较月订阅、一次买断和广告的首年净收入。调整内购定价、转化率、流失率、商店抽成和广告单价，算出扣除获客成本后还剩多少。"><meta property="og:url" content="https://dot1226.github.io/iap-break-even/iap-calculator/zh/">
+<meta property="og:description" content="用同一批新增用户比较月订阅、一次买断和广告的首年净收入。调整定价和转化率，找到订阅与买断收入持平的月流失率。"><meta property="og:url" content="https://dot1226.github.io/iap-break-even/iap-calculator/zh/">
 <meta property="og:image" content="https://dot1226.github.io/iap-break-even/cover.png"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IAP 收入计算器","url":"https://dot1226.github.io/iap-break-even/iap-calculator/zh/","description":"用同一批新增用户比较月订阅、一次买断和广告的首年净收入。调整内购定价、转化率、流失率、商店抽成和广告单价，算出扣除获客成本后还剩多少。","inLanguage":"zh-CN","dateModified":"2026-12-20","applicationCategory":"BusinessApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IAP 收入计算器","url":"https://dot1226.github.io/iap-break-even/iap-calculator/zh/","description":"用同一批新增用户比较月订阅、一次买断和广告的首年净收入。调整定价和转化率，找到订阅与买断收入持平的月流失率。","inLanguage":"zh-CN","dateModified":"2026-12-20","applicationCategory":"BusinessApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <style>/* Hallmark · shape: app screen · genre: modern-minimal · theme: Cobalt (by request) · job: compare · signature: acquisition cost marker */
 /* Critique · Keep one baseline across the three routes and put exact numbers before the graphic. */
 * {
@@ -60,7 +60,7 @@ footer {
   color: var(--primary);
   min-height: 44px;
   border-radius: var(--radius);
-  padding: 0 16px;
+  padding: 0 var(--space-md);
   border: 1px solid var(--rim);
 }
 .bar button:hover {
@@ -76,7 +76,7 @@ footer {
   border: none;
   min-inline-size: 0;
   padding: 0;
-  margin: 16px 0 0;
+  margin: var(--space-md) 0 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
   gap: var(--space-sm);
@@ -87,18 +87,18 @@ footer {
 #plan legend {
   font-weight: 600;
   padding: 0;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-xs);
 }
 #plan label {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   font-size: 14px;
-  gap: 4px;
+  gap: var(--space-2xs);
 }
 #plan input {
   width: 100%;
-  padding: 8px 12px;
+  padding: var(--space-xs) var(--space-sm);
   font: 500 16px var(--body);
   font-variant-numeric: tabular-nums;
 }
@@ -110,13 +110,13 @@ footer {
 }
 #proceeds {
   background: var(--surface);
-  padding: clamp(16px, 2.3vw, 32px);
+  padding: clamp(var(--space-md), 2.3vw, 32px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
 #proceeds p {
-  margin: 12px 0 0;
+  margin: var(--space-sm) 0 0;
   font-size: 14px;
   color: var(--color-ink-2);
 }
@@ -127,12 +127,12 @@ footer {
   height: 14px;
   background: var(--ink);
   vertical-align: -2px;
-  margin-right: 8px;
+  margin-right: var(--space-xs);
 }
 .amounts {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--space-xs);
   align-items: baseline;
   overflow-wrap: anywhere;
 }
@@ -147,15 +147,15 @@ footer {
   font-size: 19px;
 }
 .amounts.headings {
-  margin: 24px 0 16px;
-  padding-bottom: 8px;
+  margin: var(--space-lg) 0 var(--space-md);
+  padding-bottom: var(--space-xs);
   border-bottom: 1px solid var(--line);
   color: var(--sub);
   font-size: 14px;
 }
 .track {
   height: 10px;
-  margin: 8px 0 20px;
+  margin: var(--space-xs) 0 20px;
   background: var(--tray);
   position: relative;
 }
@@ -174,15 +174,15 @@ footer {
   background: var(--ink);
 }
 #proceeds .insight {
-  margin-top: 24px;
-  padding-top: 16px;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
   border-top: 1px solid var(--line);
   font-size: 17px;
   font-weight: 550;
   color: var(--ink);
 }
 .notes {
-  margin: 56px 0 40px;
+  margin: 56px 0 var(--space-xl);
   padding-top: 36px;
   border-top: 1px solid var(--rim);
 }
@@ -190,11 +190,11 @@ footer {
   max-width: 19ch;
 }
 .notes h3 {
-  margin-top: 24px;
+  margin-top: var(--space-lg);
   font-size: 19px;
 }
 .notes p {
-  margin: 8px 0 12px;
+  margin: var(--space-xs) 0 var(--space-sm);
   color: var(--color-ink-2);
 }
 .notes p:first-child {
@@ -202,7 +202,7 @@ footer {
 }
 footer {
   border-top: 1px solid var(--line);
-  padding-top: 24px;
+  padding-top: var(--space-lg);
   font-size: 15px;
 }
 footer a {
@@ -214,7 +214,7 @@ footer a {
   .comparison,
   .notes {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: var(--space-lg);
   }
   .notes h2 {
     max-width: none;
@@ -225,7 +225,7 @@ footer a {
   #plan {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
+    column-gap: var(--space-lg);
   }
   #plan .bar,
   #problem {
@@ -246,10 +246,10 @@ footer a {
     margin-top: 32px;
   }
   #plan input {
-    padding-inline: 4px;
+    padding-inline: var(--space-2xs);
   }
   #plan fieldset {
-    gap: 8px;
+    gap: var(--space-xs);
   }
   .amounts {
     font-size: 14px;
@@ -263,7 +263,7 @@ footer a {
 }
 @media (max-width: 440px) {
   .iap-calculator #proceeds {
-    padding: 16px 12px;
+    padding: var(--space-md) var(--space-sm);
   }
   .amounts {
     font-size: 13px;
@@ -273,7 +273,7 @@ footer a {
     font-size: 14px;
   }
   .track {
-    margin-bottom: 16px;
+    margin-bottom: var(--space-md);
   }
   #proceeds .insight {
     font-size: 15px;
@@ -292,7 +292,7 @@ footer a {
   .jump-links {
     display: flex;
     gap: var(--space-lg);
-    margin-bottom: 12px;
+    margin-bottom: var(--space-sm);
   }
   .jump-links a:not([hidden]),
   .back:not([hidden]) {
@@ -314,6 +314,109 @@ footer a {
 }
 #plan input:valid:hover {
   border-color: var(--primary);
+}
+
+.share-row,
+.share-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) 20px;
+  font-size: 15px;
+  margin-top: 20px;
+}
+.share-row button,
+#share-panel button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--rim);
+  border-radius: var(--radius);
+  color: var(--primary);
+  background: var(--surface);
+}
+.share-row button,
+#share-panel #save-png {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+  box-shadow: 0 3px 0 var(--press);
+}
+.share-row button:hover,
+#share-panel button:hover {
+  border-color: var(--ink);
+}
+.share-row button:active,
+#share-panel button:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+#share-panel {
+  width: min(660px, 94vw);
+  max-height: 92dvh;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  padding: clamp(var(--space-md), 3vw, 28px);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+#share-panel::backdrop {
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+#share-panel h2 {
+  font-size: 22px;
+}
+#share-panel canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 20px 0;
+}
+#share-panel label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  font-weight: 600;
+}
+#share-panel input {
+  accent-color: var(--primary);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin: 0;
+}
+#share-panel p {
+  font-size: 14px;
+  color: var(--sub);
+  margin: var(--space-xs) 0;
+}
+#share-panel textarea {
+  width: 100%;
+  font: inherit;
+}
+#share-panel [role='status']:empty {
+  margin: 0;
+}
+.share-tools a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 500px) {
+  .share-tools {
+    gap: var(--space-sm);
+  }
+  .share-tools button {
+    flex-grow: 1;
+  }
+}
+
+#proceeds b,
+#proceeds strong {
+  font-weight: 600;
 }
 </style><meta name="dateUpdate" content="2026-12-20">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDMyIDQwIiBmaWxsPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZmlsbD0iIzA3NWRkNiIgZD0iTTEgMTZoNXY4SDF6bTAgMTFoNXY4SDF6bTktMThoNXY4aC01em0wIDExaDV2OGgtNXptOS0xOGg1djhoLTV6bTAgMTFoNXY4aC01eiIvPjxwYXRoIGZpbGw9IiMwNzVkZDYiIGQ9Ik0xMCAzMWg1djRoLTV6bTktN2g1djExaC01eiIgb3BhY2l0eT0iLjM1Ii8+PC9zdmc+"><style>/* Hallmark · shape: Map / Diagram · genre: modern-minimal · theme: Cobalt (by request) · job: try · draw: d180f2
@@ -1433,15 +1536,35 @@ body .panel .chart .fill {
     <div class="route"><div class="amounts"><b>月订阅</b><span>$1,829.80</span><strong>$329.80</strong></div>
       <div class="track" aria-hidden="true"><i style="transform:scaleX(1)"></i><span style="left:81.9759625044923%"></span></div></div><div class="route"><div class="amounts"><b>一次买断</b><span>$1,725.50</span><strong>$225.50</strong></div>
       <div class="track" aria-hidden="true"><i style="transform:scaleX(0.9429968220100097)"></i><span style="left:81.9759625044923%"></span></div></div><div class="route"><div class="amounts"><b>广告</b><span>$1,440.00</span><strong>-$60.00</strong></div>
-      <div class="track" aria-hidden="true"><i style="transform:scaleX(0.786969240043126)"></i><span style="left:81.9759625044923%"></span></div></div><p class="insight">要赶上两种内购中较高的净收入，广告方案平均每次安装需要 228.73 次展示。</p>
-    <p>每位订阅用户首年预计付费 7.18 个月。以上结果尚未扣除运营成本。</p></section></div>
+      <div class="track" aria-hidden="true"><i style="transform:scaleX(0.786969240043126)"></i><span style="left:81.9759625044923%"></span></div></div><p><b>月流失率约为 11.25% 时，订阅和买断的首年净收入相同。</b></p><p class="insight">要赶上两种内购中较高的净收入，广告方案平均每次安装需要 228.73 次展示。</p>
+    <p>每位订阅用户首年预计付费 7.18 个月。以上结果尚未扣除运营成本。</p></section>
+<div class="share-row">
+<button type="button" id="share-open" aria-haspopup="dialog" hidden>分享对比结果</button>
+<a href="https://github.com/Dot1226/iap-break-even" target="_blank" rel="noopener">在 GitHub 收藏</a>
+<a href="https://github.com/Dot1226/iap-break-even/issues/1">提交案例</a>
+</div></div>
 </div>
+<dialog id="share-panel" aria-labelledby="share-title">
+<form class="bar" method="dialog"><h2 id="share-title">分享对比结果</h2><button autofocus>关闭</button></form>
+<canvas width="1440" height="756" aria-label="三种商业模式的排序预览"></canvas>
+<label><input type="checkbox" autocomplete="off">图片显示金额，链接包含输入参数</label>
+<p>默认图片仅显示排名，链接打开原始示例。勾选后，获得链接的人都能查看你的参数。</p>
+<div class="share-tools">
+<button type="button" id="save-png">保存图片</button>
+<button type="button" id="copy-url">复制链接</button>
+<button type="button" id="copy-embed">复制嵌入代码</button>
+<a id="post-x" target="_blank" rel="noopener noreferrer">X</a>
+<a id="post-in" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</div>
+<p role="status"></p><textarea hidden readonly aria-label="手动复制"></textarea>
+</dialog>
 <section class="notes">
 <h2>IAP 收入怎么算？</h2>
 <div><p>应用内购买（IAP）包括订阅和一次性解锁。这里用一组虚构参数，分别计算同一批用户在三种独立方案下的首年收入，各方案不叠加。</p>
 <h3>订阅与买断</h3>
 <p>两种内购都先用安装量乘以付费率、价格和扣除抽成后的到手比例。订阅还要乘以预计付费月数。订阅用户首月即付费，之后每月按上月订阅人数扣除流失用户。</p>
 <p>按默认值，首月 60 人各付 5 美元，月流失率为 10%，次月剩 54 人续订。首年扣除抽成后共得 1,829.80 美元。若改成 29 美元买断、70 人购买，到手 1,725.50 美元。</p>
+<p>将月流失率从 10% 调到 12%，订阅扣除获客费后的余额从 329.80 美元降到 166.70 美元，买断仍为 225.50 美元。 <a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/PRICING.md">查看复算过程</a></p>
 <h3>内购与广告</h3>
 <p>安装量乘以每次安装首年带来的展示次数，再乘以每千次展示的净收入（eCPM），除以 1,000。按示例的 8 美元 eCPM，每次安装平均需约 229 次展示才能追平订阅。</p>
 <h3>这些钱都算利润吗？</h3>
@@ -1469,13 +1592,150 @@ body .panel .chart .fill {
     target: x.ecpm > 0 ? (Math.max(rows[0].net, rows[1].net) * 1000) / (x.installs * x.ecpm) : null,
   };
 }
+function crossover(x) {
+  if (x.fee === 100 || !x.price || !x.paid) return null;
+  const target = (x.unlock * x.buyers) / (x.price * x.paid);
+  if (target < 1 || target > 12) return null;
+  if (target === 1) return 100;
+  if (target === 12) return 0;
+  let low = 0,
+    high = 100;
+  for (let i = 0; i < 48; i++) {
+    const churn = (low + high) / 2;
+    if (compare({ ...x, churn }).months > target) low = churn;
+    else high = churn;
+  }
+  return (low + high) / 2;
+}
+function shareCard(canvas, x, zh, numbers) {
+  const ctx = canvas.getContext('2d');
+  const t = (en, cn) => (zh ? cn : en);
+  const ink = '#131925',
+    blue = '#075dd6',
+    sub = '#485970';
+  const labels = zh ? ['月订阅', '一次买断', '广告'] : ['Subscription', 'One-time purchase', 'Ads'];
+  const rows = compare(x)
+    .rows.map(({ balance }, i) => ({ label: labels[i], value: Math.round(balance * 100) / 100 }))
+    .sort((a, b) => b.value - a.value);
+  const money = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n || 0);
+  const rect = (x, y, w, h, color) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+  };
+  const text = (s, x, y, size, color = ink, align = 'left', width = 1280) => {
+    ctx.fillStyle = color;
+    ctx.font = '600 ' + size + 'px "Familjen Grotesk",system-ui,sans-serif';
+    ctx.textAlign = align;
+    ctx.fillText(s, x, y, width);
+  };
+  rect(0, 0, 1440, 756, '#f6f9fc');
+  for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 2; j++) rect(74 + 14 * i, 63 - 10 * i + 16 * j, 8, 12, blue);
+  }
+  text('IAP Break-Even', 132, 86, 35);
+  text(t('YEAR 1   /   USD', '首年   /   美元'), 1364, 84, 28, sub, 'right');
+  text(t('After acquisition costs', '扣除获客费后，哪种模式收入更高？'), 74, 198, 70);
+  text(
+    numbers
+      ? t('Net revenue less acquisition spend. Operating costs excluded.', '净收入扣除获客支出，未计运营成本。')
+      : t(
+          'Ranked by balance before operating costs. Amounts hidden.',
+          '按扣除获客费后的余额排序，未计运营成本。金额已隐藏。',
+        ),
+    76,
+    254,
+    31,
+    sub,
+  );
+  let rank = 0;
+  rows.forEach(({ label, value }, i) => {
+    if (!i || rows[i - 1].value !== value) rank = i + 1;
+    const y = 300 + 107 * i;
+    const top = rank === 1;
+    rect(74, y, 1292, 99, top ? blue : '#e7eef6');
+    const color = top ? 'white' : ink;
+    text('0' + rank, 108, y + 66, 37, color);
+    text(label, 215, y + 66, 44, color);
+    text(numbers ? money(value) : '—', 1324, y + 66, 44, color, 'right', 655);
+  });
+  text(t('Illustrative comparison', '示例测算'), 74, 704, 29, sub);
+  text('github.com/Dot1226/iap-break-even', 1364, 704, 30, blue, 'right');
+}
+function setupShare(zh) {
+  const panel = document.querySelector('#share-panel');
+  const open = document.querySelector('#share-open');
+  const opt = panel.querySelector('input');
+  const canvas = panel.querySelector('canvas');
+  const status = panel.querySelector('[role=status]');
+  const fallback = panel.querySelector('textarea');
+  const page = document.querySelector('link[rel=canonical]').href;
+  const t = (en, cn) => (zh ? cn : en);
+  let plan, hash, link;
+  function refresh() {
+    link = page + (opt.checked && hash ? '#' + hash : '');
+    shareCard(canvas, plan, zh, opt.checked);
+    const text = t(
+      'Compare subscriptions, one-time purchases and ads for one group of installs.',
+      '同一批新增用户，订阅、买断和广告哪种更划算？',
+    );
+    panel.querySelector('#post-x').href =
+      'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(link);
+    panel.querySelector('#post-in').href =
+      'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link);
+    fallback.value = status.textContent = '';
+    fallback.hidden = true;
+  }
+  open.onclick = () => {
+    opt.checked = false;
+    refresh();
+    panel.showModal();
+    document.fonts.ready.then(() => {
+      if (panel.open) shareCard(canvas, plan, zh, opt.checked);
+    });
+  };
+  opt.onchange = refresh;
+  panel.onclose = () => {
+    opt.checked = false;
+    refresh();
+  };
+  async function copy(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+      status.textContent = t('Copied', '已复制');
+      fallback.hidden = true;
+    } catch {
+      fallback.hidden = false;
+      fallback.value = value;
+      fallback.select();
+      status.textContent = t('Select and copy the text below.', '请手动复制下方内容。');
+    }
+  }
+  panel.querySelector('#copy-url').onclick = () => copy(link);
+  panel.querySelector('#copy-embed').onclick = () =>
+    copy(
+      '<iframe title="IAP Break-Even" src="' +
+        link.replaceAll('&', '&amp;') +
+        '" width="100%" height="900" loading="lazy"></iframe>',
+    );
+  panel.querySelector('#save-png').onclick = () => {
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'IAP-Break-Even.png';
+    a.click();
+  };
+  return (next, params) => {
+    plan = next;
+    hash = params;
+    open.hidden = !next;
+  };
+}
 function results(x, zh) {
   const { rows, spend, months, target } = compare(x);
   const t = (en, cn) => (zh ? cn : en);
   const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
   const money = (n) => dollars.format(Math.abs(n) < 0.005 ? 0 : n);
   const scale = Math.max(spend, ...rows.map((row) => row.net)) || 1;
-  const labels = zh ? ['月订阅', '一次买断', '广告'] : ['Subscription', 'One-time unlock', 'Ads'];
+  const labels = zh ? ['月订阅', '一次买断', '广告'] : ['Subscription', 'One-time purchase', 'Ads'];
   const lines = rows
     .map(
       ({ net, balance }, i) =>
@@ -1483,6 +1743,16 @@ function results(x, zh) {
       <div class="track" aria-hidden="true"><i style="transform:scaleX(${net / scale})"></i><span style="left:${(spend / scale) * 100}%"></span></div></div>`,
     )
     .join('');
+  const point = crossover(x);
+  const threshold =
+    point === null
+      ? ''
+      : '<p><b>' +
+        t(
+          `Subscription and one-time revenue match at about ${point.toFixed(2)}% monthly churn.`,
+          `月流失率约为 ${point.toFixed(2)}% 时，订阅和买断的首年净收入相同。`,
+        ) +
+        '</b></p>';
   const needed =
     target === null
       ? t('At zero eCPM, more ad views bring in no revenue.', '千次展示收入为零，增加展示量也不会产生广告收入。')
@@ -1493,7 +1763,7 @@ function results(x, zh) {
   return `<h2>${t('First-year comparison', '首年收入对比')}</h2>
     <p class="legend">${t('Acquisition spend', '获客总支出')} <b>${money(spend)}</b></p>
     <div class="amounts headings"><span>${t('Model', '模式')}</span><span>${t('Net revenue', '净收入')}</span><span>${t('After acquisition', '扣除获客费后')}</span></div>
-    ${lines}<p class="insight">${needed}</p>
+    ${lines}${threshold}<p class="insight">${needed}</p>
     <p>${t(
       `Each subscriber pays for an expected ${months.toFixed(2)} months in year one. Operating costs are excluded.`,
       `每位订阅用户首年预计付费 ${months.toFixed(2)} 个月。以上结果尚未扣除运营成本。`,
@@ -1502,6 +1772,7 @@ function results(x, zh) {
 (function connect(zh) {
   const form = document.querySelector('#plan');
   const result = document.querySelector('#proceeds');
+  const share = setupShare(zh);
   for (const group of form.querySelectorAll('fieldset')) group.disabled = false;
   form.querySelector('button').disabled = false;
   const fields = [...form.querySelectorAll('input')];
@@ -1523,6 +1794,7 @@ function results(x, zh) {
     other.href = languageURL;
     for (const input of fields) input.setAttribute('aria-invalid', String(!input.validity.valid));
     if (invalid) {
+      share(null);
       warning.textContent =
         (zh ? '请检查' : 'Check ') +
         invalid.labels[0].firstElementChild.textContent +
@@ -1541,6 +1813,7 @@ function results(x, zh) {
     const changes = new URLSearchParams(
       fields.filter((el) => +el.value !== +el.defaultValue).map((el) => [el.name, String(el.valueAsNumber)]),
     );
+    share(x, changes.toString());
     if (changes.size) other.hash = changes.toString();
   }
   form.oninput = update;
