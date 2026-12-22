@@ -17,9 +17,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml"><img alt="Model verification" src="https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-  <a href="https://www.npmjs.com/package/iap-break-even"><img alt="npm package" src="https://img.shields.io/npm/v/iap-break-even?color=075dd6"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-344259"></a>
+  <a href="https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml"><img width="95" alt="Model verification" src="https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://www.npmjs.com/package/iap-break-even"><img width="70" alt="npm package" src="https://img.shields.io/npm/v/iap-break-even?color=075dd6"></a>
+  <a href="LICENSE"><img width="68" alt="MIT license" src="https://img.shields.io/badge/license-MIT-344259"></a>
 </p>
 
 <details name="language" open>
@@ -78,11 +78,11 @@ Open the [browser workspace](https://dot1226.github.io/iap-break-even/?lang=en) 
 
 ### Developer access
 
-Run the full model locally on Node.js 22+. The first command creates a new input file with fictional values. Use a fresh directory to avoid overwriting an existing file.
+Install the package on Node.js 22+ to run a saved scenario, compare an upgrade or connect a local MCP client.
 
 ```sh
-npx --yes iap-break-even@2.2.0 example > scenario.json
-npx --yes iap-break-even@2.2.0 full scenario.json
+npm i iap-break-even@2.2.0
+npx iap-break-even --help
 ```
 
 [JavaScript API](docs/PACKAGE.md)　[CLI, MCP and agent skill](docs/TOOLS.md)　[GitHub Action](docs/ACTION.md)　[RevenueCat CSV](docs/ACQUISITION.md#import-revenuecat-transactions-locally)
@@ -106,7 +106,7 @@ Review the [engine](src/engine/index.ts), [worked calculations](docs/SCENARIOS.e
 
 [![完整商业模型工作台，展示获客参数、经营指标和资金需求。图中为虚构输入。](docs/assets/dashboard-zh.png)](https://dot1226.github.io/iap-break-even/?lang=zh)
 
-[打开完整模型](https://dot1226.github.io/iap-break-even/?lang=zh)　[产品演示](https://dot1226.github.io/iap-break-even/overview-zh.mp4)　[使用指南](README.zh-CN.md)　[计算口径](docs/MODEL.md)
+[打开模型](https://dot1226.github.io/iap-break-even/?lang=zh)　[演示](https://dot1226.github.io/iap-break-even/overview-zh.mp4)　[指南](README.zh-CN.md)　[计算口径](docs/MODEL.md)
 
 <a id="zh-features"></a>
 
@@ -149,11 +149,11 @@ Review the [engine](src/engine/index.ts), [worked calculations](docs/SCENARIOS.e
 
 ### 开发者接入
 
-使用 Node.js 22 或更高版本，在空目录中生成一份虚构输入并运行完整模型。第一条命令会写入同名文件。
+在 Node.js 22 或更高版本中安装软件包，即可运行已保存的方案、比较追加投入或接入本地 MCP 客户端。
 
 ```sh
-npx --yes iap-break-even@2.2.0 example > scenario.json
-npx --yes iap-break-even@2.2.0 full scenario.json
+npm i iap-break-even@2.2.0
+npx iap-break-even --help
 ```
 
 [JavaScript 接口](docs/PACKAGE.md)　[CLI、MCP 与 Agent Skill](docs/TOOLS.md)　[GitHub Action](docs/ACTION.md)　[RevenueCat 导入](docs/ACQUISITION.md)

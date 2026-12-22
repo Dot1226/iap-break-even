@@ -17,8 +17,7 @@ for (const [, file] of header.matchAll(/(?:src|srcset|href)="([^"]+)"/g)) {
   if (!file.startsWith('#') && !file.startsWith('https://')) assert.ok(existsSync(file), file);
 }
 const commands = [...article.matchAll(/```sh\n([^`]+)```/g)].map((m) => m[1].trim());
-const cli = 'npx --yes iap-break-even@' + version;
-const exampleRun = cli + ' example > scenario.json\n' + cli + ' full scenario.json';
+const exampleRun = 'npm i iap-break-even@' + version + '\nnpx iap-break-even --help';
 assert.deepEqual(commands, [exampleRun, exampleRun]);
 for (const lang of ['zh', 'en']) {
   assert.ok(header.includes('href="#user-content-' + lang + '"'));
