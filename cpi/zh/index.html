@@ -272,9 +272,9 @@
 .cpi #payout-lag :is(td, th) { padding: 10px 2px; border-bottom: 1px solid var(--rim); }
 .cpi #payout-lag th:first-child { text-align: left; }
 .cpi #payout-lag td:nth-child(2) { color: var(--primary); font-weight: 600; }
-</style><meta name="dateUpdate" content="2026-12-19">
+</style><meta name="dateUpdate" content="2026-12-22">
 <meta property="og:url" content="https://dot1226.github.io/iap-break-even/cpi/zh/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"App 获客成本上限计算器 | IAP Break-Even","url":"https://dot1226.github.io/iap-break-even/cpi/zh/","description":"反推 6、12、18、24 个月现金回本需要的获客成本上限，支持 RevenueCat 月订阅交易 CSV 本地试算。","inLanguage":"zh-CN","dateModified":"2026-12-19","isAccessibleForFree":true,"applicationCategory":"BusinessApplication","operatingSystem":"Web"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"App 获客成本上限计算器 | IAP Break-Even","url":"https://dot1226.github.io/iap-break-even/cpi/zh/","description":"反推 6、12、18、24 个月现金回本需要的获客成本上限，支持 RevenueCat 月订阅交易 CSV 本地试算。","inLanguage":"zh-CN","dateModified":"2026-12-22","isAccessibleForFree":true,"applicationCategory":"BusinessApplication","operatingSystem":"Web"}</script>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDMyIDQwIiBmaWxsPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZmlsbD0iIzA3NWRkNiIgZD0iTTEgMTZoNXY4SDF6bTAgMTFoNXY4SDF6bTktMThoNXY4aC01em0wIDExaDV2OGgtNXptOS0xOGg1djhoLTV6bTAgMTFoNXY4aC01eiIvPjxwYXRoIGZpbGw9IiMwNzVkZDYiIGQ9Ik0xMCAzMWg1djRoLTV6bTktN2g1djExaC01eiIgb3BhY2l0eT0iLjM1Ii8+PC9zdmc+"><style>/* Hallmark · shape: Map / Diagram · genre: modern-minimal · theme: Cobalt (by request) · job: try · draw: d180f2
  * hero: Stage · nav: slab · footer: statement · imagery: the product · signature: CPI controls a live recovery timeline
  * mode: redesign · depth: full · scope: site · built: IAP Break-Even */
@@ -1413,7 +1413,7 @@ body .panel .chart .fill {
     <h3 data-en="What can I calculate from a RevenueCat CSV?" data-zh="用 RevenueCat 交易数据能算出什么？">用 RevenueCat 交易数据能算出什么？</h3>
     <p data-en="Import a monthly subscription CSV locally to estimate net proceeds per payment after refunds, tax and store fees. Apply that amount and the calculator sets the fee to zero. Supply install volume, conversion rate, churn and payout delay separately." data-zh="在本机导入同一月订阅商品的交易 CSV，估算扣除退款、税费和平台费用后每笔实际可得的金额。应用该金额后工具会将抽成设为零，避免重复扣费。安装量、付费转化率、流失率与回款延迟仍需单独填写。">在本机导入同一月订阅商品的交易 CSV，估算扣除退款、税费和平台费用后每笔实际可得的金额。应用该金额后工具会将抽成设为零，避免重复扣费。安装量、付费转化率、流失率与回款延迟仍需单独填写。</p>
     <a href="https://gist.github.com/Dot1226/4bfb767508ff3aace1c976cdeb06f195" data-en="Reproduce the table with Node.js" data-zh="用 Node.js 复算这张表">用 Node.js 复算这张表</a>
-  </article><footer><a id="full" href="https://dot1226.github.io/iap-break-even/" data-zh="打开完整 IAP 模型" data-en="Explore the full model">打开完整 IAP 模型</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/scripts/payback/model.mjs" data-zh="查看基础算法" data-en="Inspect the cash model">查看基础算法</a><a href="https://github.com/Dot1226/iap-break-even" data-zh="在 GitHub 收藏项目" data-en="Star on GitHub">在 GitHub 收藏项目</a></footer></main>
+  </article><p><a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/ACTION.md">复算 AI 月成本增加 0.25 美元的情况</a></p><footer><a id="full" href="https://dot1226.github.io/iap-break-even/" data-zh="打开完整 IAP 模型" data-en="Explore the full model">打开完整 IAP 模型</a><a href="https://github.com/Dot1226/iap-break-even/blob/main/scripts/payback/model.mjs" data-zh="查看基础算法" data-en="Inspect the cash model">查看基础算法</a><a href="https://github.com/Dot1226/iap-break-even" data-zh="在 GitHub 收藏项目" data-en="Star on GitHub">在 GitHub 收藏项目</a></footer></main>
 
 <script>
 function project([installs, cpi, conversion, price, churn, fees, service, overhead, upfront, lag]) {
