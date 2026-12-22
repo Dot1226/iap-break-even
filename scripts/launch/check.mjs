@@ -57,7 +57,7 @@ const input=[call(1,'initialize',{protocolVersion:'2025-11-25'}),call(undefined,
 const result=execFileSync(process.execPath,[cli,'mcp'],{input,encoding:'utf8'}).trim().split('\n').map(v=>JSON.parse(v));
 assert.equal(result.length,6);
 assert.equal(result[0].result.protocolVersion,'2025-11-25');
-assert.equal(result[1].result.tools.length,2);
+assert.equal(result[1].result.tools.length,3);
 assert.deepEqual(JSON.parse(result[2].result.content[0].text),quick);
 assert.deepEqual(JSON.parse(result[3].result.content[0].text),full);
 assert.equal(result[4].result.isError,true);

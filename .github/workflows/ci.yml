@@ -35,3 +35,14 @@ jobs:
           scenario: >
             {"installs":500,"cpi":2,"conversionPct":6,"price":9.99,"churnPct":10,
              "feePct":15,"service":1,"overhead":200,"upfront":2000,"lagMonths":1}
+      - name: Check standalone install, CLI and API
+        run: |
+          npm run pack:monthly
+          archive=$(realpath dist/iap-break-even-*.tgz)
+          sample=$(realpath docs/examples/upgrade.json)
+          cd "$RUNNER_TEMP"
+          mkdir iap-test
+          cd iap-test
+          npm install --ignore-scripts --offline --no-audit --no-fund "$archive"
+          ./node_modules/.bin/iap-break-even invest "$sample" > comparison.json
+          node --input-type=module -e "import {compareInvestment} from 'iap-break-even'; import {readFileSync} from 'node:fs'; import assert from 'node:assert/strict'; assert.deepEqual(compareInvestment(JSON.parse(readFileSync(process.argv[1]))),JSON.parse(readFileSync('comparison.json')))" "$sample"

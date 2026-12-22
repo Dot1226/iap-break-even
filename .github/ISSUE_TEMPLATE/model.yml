@@ -1,4 +1,5 @@
 name: Calculation discrepancy / 计算结果有偏差
+labels: ["model"]
 description: Report a reproducible model or workbook discrepancy using synthetic inputs.
 title: "[Model] "
 body:

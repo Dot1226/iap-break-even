@@ -1,8 +1,8 @@
 # What can a subscription app afford to pay per install?
 
-[Try the calculator](https://dot1226.github.io/iap-break-even/cpi/) · [Watch 20 seconds](https://dot1226.github.io/iap-break-even/cpi/demo.mp4) · [中文试算](https://dot1226.github.io/iap-break-even/cpi/zh/) · [中文说明](#中文说明) · [Offline HTML](https://github.com/Dot1226/iap-break-even/releases/download/v2.1.1/CPI.html)
+[Try the calculator](https://dot1226.github.io/iap-break-even/cpi/) · [Watch 20 seconds](https://dot1226.github.io/iap-break-even/cpi/demo.mp4) · [中文试算](https://dot1226.github.io/iap-break-even/cpi/zh/) · [中文说明](#中文说明) · [Offline HTML](https://github.com/Dot1226/iap-break-even/releases/download/v2.2.0/CPI.html)
 
-[![Calculator with the 12-month deadline selected](https://raw.githubusercontent.com/Dot1226/iap-break-even/v2.1.1/docs/assets/acquisition.png)](https://dot1226.github.io/iap-break-even/cpi/)
+[![Calculator with the 12-month deadline selected](https://raw.githubusercontent.com/Dot1226/iap-break-even/v2.2.0/docs/assets/acquisition.png)](https://dot1226.github.io/iap-break-even/cpi/)
 
 ## A one-cent decision
 
@@ -75,10 +75,10 @@ Estimate proceeds per transaction as `price_in_usd × (1 − tax_percentage − 
 
 ## JavaScript
 
-Install the dependency-free ESM bundle from this GitHub release. The archive contains the monthly model, the CSV parser, this guide and the MIT license.
+Install the dependency-free ESM package from npm or [download the same archive from GitHub](https://github.com/Dot1226/iap-break-even/releases/download/v2.2.0/iap-break-even-2.2.0.tgz). It includes the monthly model, CSV parser, investment comparison, CLI, quick start and MIT license.
 
 ```sh
-npm install https://github.com/Dot1226/iap-break-even/releases/download/v2.1.1/iap-break-even-2.1.1.tgz
+npm install iap-break-even@2.2.0
 ```
 
 ```js
@@ -103,7 +103,7 @@ Supply all ten numeric fields. `installs` is monthly volume, `conversionPct`, `c
 For a starter project, save a fictional pricing baseline in a workflow. Change the scenario whenever a pricing proposal changes. This step runs on a runner with Bash and Node 22 or later. It exits with 1 for a missed target and 2 for invalid input. Outputs are `cash-month` and `max-cpi-cents`, each using `none` if unavailable.
 
 ```yaml
-- uses: Dot1226/iap-break-even@v2.1.1
+- uses: Dot1226/iap-break-even@v2.2.0
   with:
     deadline: '24'
     scenario: >

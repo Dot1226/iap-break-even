@@ -42,6 +42,7 @@ export function theme(html, page, zh = false) {
   if (!widget) {
     html = html.replace('</head>', () => pageMetadata(page, html, zh) + '</head>');
   }
+  if(page==='tokens') html=html.replace('</main>', '<p><a href="'+repo+'/blob/main/docs/AI-CREDITS.md">'+t('Check subscription usage and prepaid credit margins','分别核算订阅用量与充值包毛利')+'</a></p></main>');
   const old = html.match(/<header>.*?<\/header>/s)[0];
   const lang = old.match(/<(?:button|a) id="lang(?:uage)?".*?<\/(?:button|a)>/)?.[0] || '';
   const header = `<header class="mast">

@@ -1,0 +1,142 @@
+/* Hallmark · Cobalt · decision worksheet · signature: cash difference from today */
+/* Critique · Show the two paths at the same horizon and expose month zero. */
+html,
+body {
+  overflow-x: clip;
+}
+.invest,
+.invest * {
+  box-sizing: border-box;
+}
+.invest h1,
+.invest h2 {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.invest .choices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(var(--space-lg), 5vw, 72px);
+  align-items: start;
+  margin: var(--space-lg) auto 48px;
+}
+.invest #outcome {
+  background: var(--color-paper-2);
+  padding: clamp(var(--space-md), 3vw, var(--space-xl));
+  border-top: 3px solid var(--primary);
+  min-width: 0;
+}
+.invest .net-change strong {
+  display: block;
+  font: 600 clamp(36px, 5vw, 70px) / 1.25 var(--display);
+  color: var(--primary);
+  overflow-wrap: anywhere;
+}
+.invest .cashplot {
+  width: 100%;
+  margin: var(--space-md) 0;
+  color: var(--primary);
+}
+.invest .cashplot text {
+  fill: var(--sub);
+  font: 17px var(--mono);
+}
+.invest dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-lg);
+}
+.invest dd {
+  margin: 0;
+  font-weight: 600;
+}
+.invest .inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+.invest label {
+  display: grid;
+  align-content: end;
+  font-size: 15px;
+  gap: var(--space-xs);
+}
+.invest input,
+.invest button {
+  font: inherit;
+  border: 1px solid var(--color-muted);
+  padding: var(--space-sm);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--paper);
+  width: 100%;
+  min-width: 0;
+}
+.invest article details {
+  margin: var(--space-md) 0;
+}
+.invest button {
+  cursor: pointer;
+  margin-top: var(--space-md);
+  width: auto;
+  background: var(--primary);
+  color: var(--color-paper);
+}
+.invest button:hover {
+  background: var(--color-graphite);
+}
+.invest input:invalid {
+  border-color: var(--invalid-line);
+}
+.invest :focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.invest h2 {
+  margin: 0 0 var(--space-md);
+}
+.invest article {
+  max-width: 760px;
+}
+.invest .scroll {
+  overflow: auto;
+}
+.invest table {
+  width: 100%;
+  font: 14px var(--body);
+  text-align: right;
+}
+.invest td,
+.invest th {
+  border-bottom: 1px solid var(--color-rule);
+  padding: var(--space-xs) var(--space-2xs);
+}
+@media (max-width: 760px) {
+  .invest .choices-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 370px) {
+  .invest .inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.invest .net-change strong {
+  background: none;
+  padding: 0;
+  clip-path: none;
+}
+.invest #outcome {
+  clip-path: none;
+  border-radius: 0;
+}
+.invest .cashplot {
+  display: block;
+}
+.invest dd {
+  max-width: 45vw;
+  overflow-wrap: anywhere;
+}
+body.invest #plans input:valid { border-color: var(--color-muted); }
+body.invest #plans input:invalid { border-color: var(--color-error); }

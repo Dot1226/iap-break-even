@@ -29,3 +29,11 @@ Before opening a pull request, run `npm test` and `npm run offline`. Open `dist/
 从 `main` 建立分支，使用 Node.js 24，运行 `npm ci` 和 `npm run dev`。提交前执行测试与离线构建，模型改动请补充可手算的回归用例并跑完全部校验。涉及边界值时，检查两侧相邻值和界面回填后的正向结果。欢迎中英文讨论。
 
 Contributions are distributed under the [MIT license](LICENSE).
+
+## Good first contributions / 适合首次参与的任务
+
+- Try the [two payout links](docs/PAYBACK.md) in both languages. If the results differ, give the month, browser width and the first inconsistent value.
+- Compare a change to [upgrade.json](docs/examples/upgrade.json) by hand with the [investment model](scripts/invest/model.mjs). Include a failing check and your expected arithmetic.
+- Run `npm run verify:guides` after updating links, aliases or examples. Keep release assets and the standalone package version in sync.
+
+业务案例统一到 [Discussions](https://github.com/Dot1226/iap-break-even/discussions/2)。计算偏差请附可复算的虚构输入及预期结果。请遵守[社区行为准则](CODE_OF_CONDUCT.md)。
