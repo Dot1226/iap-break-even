@@ -13,14 +13,14 @@ An open-source financial model for apps with in-app purchases. **How much cash w
 
 This fictional app earns a monthly profit from month 8. Cumulative profit turns positive in month 19. Cash catches up in month 22.
 
-**What if the store pays one month later?**
+**What if the store pays one month later?** Amounts in USD.
 
 | Payout lag | [1 mo](https://dot1226.github.io/iap-break-even/payback/) | [2 mo](https://dot1226.github.io/iap-break-even/payback/#v1=500,2,6,9.99,10,15,1,200,2000,2) |
 |:--|--:|--:|
-| Peak funding | $6,591 | $7,975 |
+| Peak gap | 6,591 | 7,975 |
 | Payback | M22 | —¹ |
-| M24 profit | +$4,525 | +$4,525 |
-| M24 cash | **+$2,181** | **−$141** |
+| M24 profit | +4,525 | +4,525 |
+| M24 cash | **+2,181** | **−141** |
 
 ¹ No payback within 24 months. M24 means cumulative totals through month 24. Profit stays the same. The store owes you an extra $2,322 at that point. To keep operating, you need about $1,384 more at the peak.
 
@@ -76,14 +76,14 @@ JS
 
 这款虚构的月订阅 App 在第 8 个月实现单月盈利，第 19 个月累计利润转正。商店延后一个月打款，直到第 22 个月，实际到账的钱才覆盖全部投入。
 
-**再晚一个月到账，资金还够吗？** 点击表头复算。
+**再晚一个月到账，资金还够吗？** 表中金额单位为美元，点击表头复算。
 
 | 回款延迟 | [1 个月](https://dot1226.github.io/iap-break-even/payback/zh/) | [2 个月](https://dot1226.github.io/iap-break-even/payback/zh/#v1=500,2,6,9.99,10,15,1,200,2000,2) |
 |:--|--:|--:|
-| 资金缺口峰值 | $6,591 | $7,975 |
+| 最大缺口 | 6,591 | 7,975 |
 | 现金回本 | 第 22 月 | 未回本¹ |
-| 期末累计利润 | +$4,525 | +$4,525 |
-| 期末累计现金 | **+$2,181** | **−$141** |
+| 累计利润 | +4,525 | +4,525 |
+| 累计现金 | **+2,181** | **−141** |
 
 ¹ 计算到第 24 个月末。回款延后两个月的方案在期内尚未回本，累计利润不变。多出的 2,322 美元还没到账，期间资金缺口峰值增加了约 1,384 美元。
 
