@@ -1,5 +1,6 @@
 import { project } from '../payback/model.mjs';
 import { calculate } from './ceiling.mjs';
+export { compareInvestment } from '../invest/model.mjs';
 export { summarizeCSV } from './revenuecat.mjs';
 
 const schema = {

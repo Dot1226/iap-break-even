@@ -1,4 +1,5 @@
 name: UI problem or feature request / 界面问题或功能建议
+labels: ["UX"]
 description: Describe a task you cannot complete in the dashboard.
 body:
   - type: textarea

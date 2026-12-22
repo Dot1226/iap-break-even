@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Suggest a business case / 提交商业案例
+    url: https://github.com/Dot1226/iap-break-even/discussions/2
+    about: Share one decision and an uncertain input. Use fictional figures only. 请使用虚构数字。
+  - name: Using the model / 使用指南
+    url: https://github.com/Dot1226/iap-break-even/blob/main/README.en.md
+    about: Find setup instructions, calculation boundaries and the Chinese guide.

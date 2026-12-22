@@ -1,0 +1,20 @@
+# IAP Break-Even
+
+> MIT-licensed, local-first financial models for mobile app developers. Examples are fictional. Results depend on inputs and are not market forecasts.
+
+## Decision tools
+
+- [Subscription payback](https://dot1226.github.io/iap-break-even/payback/): monthly profit, cumulative profit, sustained cash recovery and peak funding over 24 months.
+- [Invest or maintain](https://dot1226.github.io/iap-break-even/invest/): future cash differences between maintaining an app and funding an upgrade.
+- [Maximum CPI](https://dot1226.github.io/iap-break-even/cpi/): cost per paid install rounded down to cents for a cash deadline, with optional local RevenueCat CSV import.
+- [Purchase and ad comparison](https://dot1226.github.io/iap-break-even/iap-calculator/): single-cohort first-year balances before operating costs, not payout timing.
+- [AI costs](https://dot1226.github.io/iap-break-even/tokens/en/): usage economics and prepaid credits.
+- [Full model](https://dot1226.github.io/iap-break-even/?lang=en): cohorts, renewals, refunds, service obligations and cash.
+
+## Reproducible sources
+
+- [Monthly payback example](https://github.com/Dot1226/iap-break-even/blob/v2.2.0/docs/PAYBACK.md)
+- [Incremental investment](https://github.com/Dot1226/iap-break-even/blob/v2.2.0/docs/INVESTMENT.md)
+- [Full-model definitions](https://github.com/Dot1226/iap-break-even/blob/v2.2.0/docs/MODEL.en.md)
+- [Synthetic data and limitations](https://github.com/Dot1226/iap-break-even/blob/v2.2.0/docs/RESEARCH.md)
+- [Chinese guide](https://github.com/Dot1226/iap-break-even/blob/v2.2.0/README.zh-CN.md)

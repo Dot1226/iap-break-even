@@ -1,6 +1,6 @@
 {
   "name": "iap-commercial-model",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,9 +11,10 @@
     "offline": "npm run build && node scripts/offline.mjs",
     "audit": "node scripts/audit_invariants.mjs",
     "agents": "node scripts/launch/build-agent.mjs",
-    "verify:launch": "node scripts/launch/build-agent.mjs --check && node scripts/payback/check.mjs && node scripts/launch/check.mjs && node scripts/study/check.mjs && node scripts/acquisition/check.mjs && node scripts/economics/check.mjs && node scripts/site/iap-check.mjs && node scripts/site/build.mjs dist/pages",
+    "verify:launch": "node scripts/launch/build-agent.mjs --check && node scripts/payback/check.mjs && node scripts/launch/check.mjs && node scripts/study/check.mjs && node scripts/acquisition/check.mjs && node scripts/economics/check.mjs && node scripts/site/iap-check.mjs && node scripts/site/build.mjs dist/pages && npm run verify:guides",
     "pack:monthly": "node scripts/acquisition/pack.mjs",
-    "pages": "npm run offline && node scripts/site/build.mjs dist/pages"
+    "pages": "npm run offline && node scripts/site/build.mjs dist/pages",
+    "verify:guides": "node scripts/launch/check-guides.mjs && node scripts/invest/check.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

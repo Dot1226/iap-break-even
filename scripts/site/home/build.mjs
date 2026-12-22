@@ -26,7 +26,7 @@ function englishHome(site, shell, markup) {
     .replace('id="locale" href="en/">English', 'id="locale" href="../">中文')
     .replace('id="front"', 'id="front" data-base="../"')
     .replaceAll('href="?lang=zh"', 'href="../?lang=en"')
-    .replace(/href="(payback|cpi|lab|study|report|economics|iap-calculator)\/zh\/"/g, 'href="../$1/"')
+    .replace(/href="(payback|invest|cpi|lab|study|report|economics|iap-calculator)\/zh\/"/g, 'href="../$1/"')
     .replace('href="tokens/"', 'href="../tokens/en/"')
     .replace('href="app-monetization/"', 'href="../app-monetization/en/"')
     .replace('#user-content-zh"', '#user-content-en"')

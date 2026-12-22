@@ -1,0 +1,276 @@
+# IAP Break-Even 使用指南
+
+[首页](README.md) · [English](README.en.md) · [下载指南](docs/DOWNLOADS.md) · [追加投入决策](docs/INVESTMENT.md)
+
+[上手](#user-content-zh-start) · [参数](#user-content-zh-features) · [结果](#user-content-zh-results) · [调用](#user-content-zh-code) · [帮助](#user-content-zh-help)
+
+[中文演示](https://dot1226.github.io/iap-break-even/overview-zh.mp4) · [10,000 组虚构订阅情景研究](https://dot1226.github.io/iap-break-even/report/zh/) · [资金储备与 LTV](https://dot1226.github.io/iap-break-even/economics/zh/) · [复算与引用](docs/RESEARCH.md)
+
+## 如何判断 App 是否值得投入
+
+做 App 商业化决策时，团队往往同时关心两个问题。每次安装能带来多少净收入？把研发、投放和后续服务都算进去，项目什么时候能收回投入？
+
+**IAP Break-Even** 按获客月份跟踪每批用户的试用、付费、续订和退款，把订单、履约成本和实际到账分开。既可以从现有数据预测利润和资金缺口，也可以从回本期限倒推可承受的获客成本与最低付费转化率。
+
+| 想验证的假设 | 建议先看 | 直接复算 |
+| --- | --- | --- |
+| 付费墙改版能否缩短回本周期 | 安装转付费率、试用转付费率、累计回本月份 | [年付订阅漏斗](https://dot1226.github.io/iap-break-even/app-monetization/#trial) |
+| 买量预算翻倍后是否仍值得追加投入 | 每次安装成本（CPI）、新增订阅、资金缺口峰值 | [投放规模对比](https://dot1226.github.io/iap-break-even/?case=scale&v=6000) |
+| AI 会员重度使用后订阅价格是否还合理 | 人均推理成本、充值包毛利、180 天获客回收率 | [Token 成本模拟](https://dot1226.github.io/iap-break-even/tokens/) |
+
+模型覆盖订阅、应用内购和 Token 加购。以广告展示为主要收入来源的 App 还需单独评估广告填充率、展示量和千次展示收入。
+
+### 每次安装只差 1 美分，会影响回本吗？
+
+以月价 $9.99、每月 500 次付费安装的虚构应用为例。保持转化率、流失率和成本不变，把每次安装成本从 $1.03 提高到 $1.04，一年多支出 $60。第 12 个月末，累计现金从 **+$47.09** 降至 **−$12.91**。
+
+| 现金回本期限 | 每次安装成本上限 | 每月投放上限 |
+| --- | ---: | ---: |
+| 6 个月 | 免费获客也无法达标 | — |
+| 12 个月 | $1.03 | $515 |
+| 18 个月 | $1.72 | $860 |
+| 24 个月 | $2.18 | $1,090 |
+
+[回款周期与出价上限](docs/ACQUISITION.md#中文说明) · [按期限试算](https://dot1226.github.io/iap-break-even/cpi/zh/) · [本地导入 RevenueCat 交易 CSV](docs/ACQUISITION.md#中文说明) · [嵌入项目文档](docs/STARTERS.md)
+
+<details>
+<summary>查看获客成本计算器预览与适用范围</summary>
+
+[![获客成本试算，选择 12 个月现金回本](docs/assets/acquisition-zh.png)](https://dot1226.github.io/iap-break-even/cpi/zh/)
+
+按月订阅、当月转化、安装量固定估算。要求从目标月到第 24 个月，每个月末的累计现金均非负。含试用、年费和充值包的产品请用[完整模型](https://dot1226.github.io/iap-break-even/?lang=zh)复核。
+
+</details>
+
+### 四项核心决策
+
+**01　立项评估**　结合定价、研发投入与运营成本，评估项目持续盈利所需的付费规模与留存水平。
+
+**02　持续投入**　对照实际表现与立项假设，判断下一阶段的新增收入能否覆盖追加的人力、投放与服务成本。
+
+**03　规模扩张**　模拟获客成本上升、转化率下降和渠道费率变化，检验扩大预算后累计利润能否继续增长。
+
+**04　投资回收**　识别资金缺口的峰值与出现时间，预留已售订单的服务成本，估算利润和现金均持续回正的月份。
+
+<details>
+<summary><strong>决策方法 · 区分项目总回报与追加投入价值</strong></summary>
+
+**项目全周期**　录入前期研发投入、每月固定支出、获客预算和履约成本。用「经营总览」核对累计回本月份，再用「财务明细」检查现金缺口和渠道应收款。
+
+**下一阶段**　保留已发生的投入和相同的历史假设，分别保存维持当前规模与追加投入两份方案。使用同一预测期，比较履约后累计净利的差额、资金峰值和回收时间。如果追加投入预期增加利润，却让资金缺口超过可用预算，就需要重新评估投入节奏。
+
+**结论边界**　两份方案的差额取决于输入假设。对已上线的产品，还需核对存量订阅、待结算款项和真实运营数据。市场需求、团队机会成本以及停止运营涉及的合同义务，需要另行评估。
+
+</details>
+
+**情景分析**　[订阅转化](https://dot1226.github.io/iap-break-even/?case=trial) · [规模扩张](https://dot1226.github.io/iap-break-even/?case=scale) · [现金流](https://dot1226.github.io/iap-break-even/?case=cash)
+
+<details>
+<summary>预览经营分析面板</summary>
+
+![测算台的参数面板、回本进度与月度趋势，画面为虚构示例](docs/assets/dashboard.png)
+
+</details>
+
+<h2 id="zh-start">快速上手</h2>
+
+**按任务选择**　[获客试算](https://dot1226.github.io/iap-break-even/cpi/zh/) · [现金回本](https://dot1226.github.io/iap-break-even/payback/zh/) · [1,000 组模拟](docs/STUDY.md) · [AI 成本](docs/AI-CREDITS.md) · [JS 与 Actions](docs/ACQUISITION.md#javascript)
+
+**方案评估**　在「经营评估」固定最多三组快照，和当前方案对比。报告含当前参数，适合内部评审。PNG 省略项目名，仍含经营结果。分享链接只带公开模板及勾选的字段，其余设置恢复为模板默认值。快算页分享会单独确认全部十项输入。
+
+**定价实验**　模拟月价从 9.99 美元涨到 12.99 美元。付费率降至 5% 时，现金回本从第 22 月提前至第 18 月。降至 4% 时，两年后仍有资金缺口。[100 组实验与公式](docs/EXPERIMENTS.md) · [Excel 模板](https://dot1226.github.io/iap-break-even/lab/Payback.xlsx) · [Skill、Python 与 MCP 接入](docs/TOOLS.md#中文用法)
+
+**在线使用**　[打开测算台](https://dot1226.github.io/iap-break-even/)，选择通用订阅、AI 订阅与充值、免费试用转年付或 Web2App 模板。无需注册或 API Key。
+
+**离线使用**　下载 [IAP.html](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html)，用桌面浏览器打开即可。首次体验可以从[发布页](https://github.com/Dot1226/iap-break-even/releases/latest)同时下载 `ai-subscription.json`，点击「导入」载入方案。
+
+### 建立一份项目评估
+
+1. **建立基准方案。** 选择 12、18 或 24 个月预测期。在「成本」中填入前期投入、人员和基础设施开支，设置广告付款与渠道回款周期。
+2. **构建收入与成本假设。** 填入获客预算、付费漏斗、各档价格和续订率。AI 应用还需估算免费、试用、订阅及充值用量。点击「保存方案」保留基准 JSON。
+3. **检验商业可行性。** 在「目标」中设定评估窗口、目标 ROI 和回收期限。在「目标倒推」中查看可行范围，有可用值时点击「将 CPI 设为红线值试算」，再回到「经营总览」核对整体回收期。
+4. **比较不同投入方案。** 改变预算或定价，另存一份方案。对照两份 Excel 中的累计净利、剩余履约成本与现金缺口，在「敏感性分析」中检验成本上升与转化下降同时发生的影响。
+
+> **示例模式** 不会覆盖常规工作区。切换档位会重置手动修改，想要保留请先保存 JSON。所有示例均为虚构参数，[案例手册](docs/SCENARIOS.md)列出了每组假设和计算过程。
+
+<h2 id="zh-features">模型构成与关键假设</h2>
+
+| 模块 | 关键假设与分析范围 |
+| :--- | :--- |
+| [获客](https://dot1226.github.io/iap-break-even/?case=scale) | 按月规划投放，设置预算爬坡、自然量和放量后的成本溢价，比较不同投放规模。 |
+| [漏斗](https://dot1226.github.io/iap-break-even/?case=trial) | 已有安装付费率可以直接填写。需要拆解时，分别设置付费墙曝光、试用开启、转付费和直接购买。 |
+| [SKU](https://dot1226.github.io/iap-break-even/?case=renewal) | 组合周、月、季、年订阅和终身买断。区分首期优惠、续订价格、首次续订与后续留存。 |
+| [Token](https://dot1226.github.io/iap-break-even/?case=packs) | 分开计算免费、试用、订阅内用量和充值核销。支持输入与输出分开计价、缓存折扣和多档充值包。 |
+| [成本](https://dot1226.github.io/iap-break-even/?case=refund) | 拆分首扣与续扣退款、税费、渠道抽成、固定开支和打款账期。网页支付还可以设置[每笔固定费](https://dot1226.github.io/iap-break-even/?case=web)。 |
+| [目标](https://dot1226.github.io/iap-break-even/?case=cpi) | 分别指定评估天数、净贡献 ROI 和回本期限，查看 CPI、付费转化率、首续率与预算的可行范围。 |
+
+<details>
+<summary><strong>AI 应用如何区分订阅成本和充值包毛利？</strong></summary>
+
+- 只拿得到综合账单时，填每百万 Token 混合成本。有输入、输出明细时，分别填单价、输出占比和输入缓存折扣。
+- 给免费用户、试用用户和订阅用户分别填实际用量。字段中的 K 指千，M 指百万。套餐标称额度与实际消耗可以不同。
+- 分开设置订阅用户增购与非订阅用户直接买包。先用实际核销率估算，再切到全额核销，查看各档充值包的单包贡献。
+- 单包贡献只扣对应充值包的算力成本。全部 API 账单还包含免费、试用和订阅内用量。
+
+[试算人均用量](https://dot1226.github.io/iap-break-even/?case=usage) · [试算全额核销](https://dot1226.github.io/iap-break-even/?case=packs&v=100)
+
+</details>
+
+<h2 id="zh-results">盈利能力与投资回收</h2>
+
+在「经营总览」展开「查看回本依据与目标进度」，可依次核对单客经济性、投放贡献、经营利润与累计回收。
+
+| 层级 | 判断依据 |
+| :--- | :--- |
+| **L1 单客** | 每次买量安装的净贡献能否覆盖 CPI？同时查看目标日、成熟期和回本后是否回落。 |
+| **L2 投放** | 从净账单扣掉变动成本和营销投入，月度余额能否持续为正？ |
+| **L3 经营** | 再扣除工资和固定开支后，从哪一月起能持续盈利？ |
+| **L4 累计** | 加上前期投入和历史亏损，预留已售订单剩余成本，再看利润与现金能否持续回正。 |
+
+**单客净贡献 ROI = 每次买量安装的净贡献 ÷ CPI。** 100% 表示收回获客成本。项目整体回本还要核对固定支出、剩余履约与实际回款。
+
+- **单客与 Token**　找出贡献较低的订阅档位，核对充值包净收入、核销成本和每包贡献。
+- **目标倒推**　从目标回报反推可行输入，回填后检查是否满足回本期限。
+- **敏感性分析**　对照悲观、基准和乐观情景，比较预算与 CPI 同时变化时的表现。
+- **财务明细**　分别查看账单、履约、现金流与获客队列，定位利润和现金出现差异的月份。
+
+[计算口径与公式](docs/MODEL.md) · [完整案例手册](docs/SCENARIOS.md) · [示例输入](docs/examples/ai-subscription.json)
+
+<h2 id="zh-code">调用与集成</h2>
+
+分享演示用案例链接，批量对比用本地脚本，接入自己的界面可以直接调用 TypeScript 引擎。在线版没有提供远程计算 API。
+
+<details>
+<summary><strong>分享指定案例</strong> · URL 参数</summary>
+
+[打开试用案例的指定档位](https://dot1226.github.io/iap-break-even/?case=trial&v=44)
+
+```text
+https://dot1226.github.io/iap-break-even/?case=trial&v=44
+```
+
+`case` 为案例标识，`v` 为预设档位。上例的 `44` 表示 44%。省略或传入不支持的档位时，会使用该案例的第一档。可用组合见[案例定义](src/cases.ts)。
+
+链接只选择公开示例。分享手动修改的完整方案请导出 JSON，先检查其中的业务数据。
+
+</details>
+
+<details>
+<summary><strong>本地运行与批量试算</strong> · Node.js</summary>
+
+准备好 Git、Node.js 24 和 npm，在终端运行以下命令。
+
+```sh
+git clone https://github.com/Dot1226/iap-break-even.git
+cd iap-break-even
+npm ci
+npm run dev
+```
+
+浏览器打开 [127.0.0.1:5173](http://127.0.0.1:5173)。在第二个终端进入同一仓库，执行以下命令即可运行[对比脚本](docs/examples/compare.mjs)。脚本无需启动网页服务。
+
+```sh
+npx --no-install esbuild docs/examples/compare.mjs --bundle --platform=node --outfile=dist/compare.cjs
+node dist/compare.cjs
+node dist/compare.cjs docs/examples/ai-subscription.json 1.5 2
+```
+
+先用 esbuild 打包脚本。不带参数运行时，对比基准 CPI 与上下浮动 10% 的结果。最后一条命令读取指定 JSON，按给定的两个 CPI 分别计算。可将文件路径替换为「保存方案」导出的 JSON。
+
+输出为 JSON 数组。`unitROI` 以比值表示，`1` 即 100%。`afterServiceUSD` 为履约后累计净利，`peakFundingUSD` 为完整履约资金峰值，`paybackMonth` 为累计回本月份。没有可报告的回本月份时返回 `null`。
+
+</details>
+
+<details>
+<summary><strong>在项目内调用测算引擎</strong> · TypeScript</summary>
+
+下面的示例可放在仓库的 `src/` 目录。先复制模板，再修改输入并做校验。将外部 JSON 交给引擎前也要先校验。
+
+```ts
+import { PRESETS, cloneInputs, runModel, validateAndSanitizeInputs } from './engine';
+
+const input = cloneInputs(PRESETS[0].inputs);
+input.acquisition.baseCpi = 2;
+input.targets.targetNetRoi = 1.25;
+
+const checked = validateAndSanitizeInputs(input);
+if (!checked.ok) throw new Error(checked.errors.join('\n'));
+
+const { totals, reverseSeek, monthly } = runModel(checked.inputs);
+console.log({
+  months: monthly.length,
+  maxCpiUSD: reverseSeek.maxAllowableCpiPaid,
+  peakFundingUSD: totals.fullObligationPeakCashBurn,
+  afterServiceUSD: totals.postFulfillmentCumulativeProfit,
+});
+```
+
+`targets.targetNetRoi` 使用比值。`1.25` 表示 125%。订阅档位的 `mixPercent` 按百分数填写。`runModel` 返回单客结果、逐月明细、汇总、回本判断、目标倒推和队列数据。
+
+[输入输出类型](src/engine/types.ts) · [校验与模板](src/engine/presets.ts) · [引擎入口](src/engine/index.ts)
+
+</details>
+
+<h2 id="zh-help">使用与常见问题</h2>
+
+<details>
+<summary><strong>换浏览器后方案不见了，怎么恢复？</strong></summary>
+
+常规方案保存在当前浏览器的本地存储中，在线版和离线文件的存储可能不同。换浏览器、设备、域名或切换模板前先「保存方案」。恢复时点击「导入」，选择原来的 JSON。项目没有云端备份。
+
+</details>
+
+<details>
+<summary><strong>Excel 和 JSON 分别用来做什么？</strong></summary>
+
+JSON 用于恢复输入。Excel 用于复核，包含参数、单客与倒推、三账本、分档收入、队列 ROI、敏感性分析和原始参数快照七张表。网页导入按钮读取 JSON。第七张表含完整参数，公开反馈请使用虚构数据。
+
+</details>
+
+<details>
+<summary><strong>为什么切换人民币后，输入框仍是美元？</strong></summary>
+
+金额参数统一按美元录入。切换币种只改变结果展示，按设定汇率换算。请先统一币种，再把渠道费用、投放支出与 API 账单填入模型。
+
+</details>
+
+<details>
+<summary><strong>倒推没有可用值，或单月盈利后仍未回本？</strong></summary>
+
+先核对目标日和目标 ROI，再检查退款、首续、放量溢价或阶梯抽成。若当前可行区间为空，先单独调整一个假设再试算。若已单月盈利，请在「财务明细」核对前期投入、未收款项和剩余服务成本。
+
+</details>
+
+参数应按实际渠道结算和用量校准。发现计算差异时，欢迎附上模板、改动字段、月份、预期公式与实际结果，[提交可复算的问题](https://github.com/Dot1226/iap-break-even/issues/new/choose)。
+
+
+<details>
+<summary><strong>开发与验证 · Development & verification</strong></summary>
+
+Node.js 24 + npm · [SheetJS CDN](https://docs.sheetjs.com/docs/getting-started/installation/nodejs/)
+
+```sh
+npm ci
+npm run dev
+```
+
+[http://127.0.0.1:5173](http://127.0.0.1:5173)
+
+| 命令 · Command | 用途 · Purpose |
+| :--- | :--- |
+| `npm test` | 模型与案例测试 · Regression tests |
+| `npm run verify:launch` | 构建本地工具并验证 100 组实验、CLI 和 MCP · Verify experiments and local tools |
+| `npm run audit` | 模型一致性检查 · Model consistency checks |
+| `npm run offline` | 生成离线文件 · Build `dist/IAP.html` |
+| `npm run build` | 类型检查与生产构建 · Type-check and build |
+| `npm run preview` | 本地预览 · Preview the built app |
+
+</details>
+
+<div align="center">
+
+[贡献指南 · Contribute](CONTRIBUTING.md) · [安全反馈 · Security](SECURITY.md) · [版本记录 · Releases](https://github.com/Dot1226/iap-break-even/releases) · [MIT](LICENSE)
+
+</div>
+
+[Visual guidelines · 视觉规范](docs/DESIGN.md)　·　[Starter integrations · 接入示例](docs/STARTERS.md)

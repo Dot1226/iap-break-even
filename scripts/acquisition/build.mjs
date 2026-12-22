@@ -26,7 +26,7 @@ for (const zh of [false, true]) {
 <link rel="alternate" hreflang="en" href="${base}"><link rel="alternate" hreflang="zh-Hans" href="${base}zh/">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
 <meta property="og:image" content="${url}card.png"><meta name="twitter:card" content="summary_large_image">
-<style>${read('style.css')}</style></head><body>${text.replace('<footer>', () => example(zh) + '<footer>')}
+<style>${read('style.css')}</style></head><body>${text.replace('<footer>', () => example(zh) + '<p><a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/ACTION.md">' + (zh?'复算 AI 月成本增加 0.25 美元的情况':'Check the $0.25 AI cost increase in your project') + '</a></p><footer>')}
 <script>
 ${project}
 ${calculate}

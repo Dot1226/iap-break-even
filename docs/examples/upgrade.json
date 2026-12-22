@@ -1,0 +1,9 @@
+{
+  "months": 12,
+  "upgrade": 3000,
+  "baseReceipts": 2000,
+  "baseCosts": 1200,
+  "newReceipts": 2600,
+  "newCosts": 1400,
+  "delay": 1
+}

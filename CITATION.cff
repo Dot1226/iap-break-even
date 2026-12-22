@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite this software when reusing the model. Identify all synthetic inputs."
+title: IAP Break-Even
+authors:
+  - name: Dot1226
+version: 2.2.0
+date-released: 2026-12-22
+license: MIT
+repository-code: https://github.com/Dot1226/iap-break-even
+url: https://dot1226.github.io/iap-break-even/payback/

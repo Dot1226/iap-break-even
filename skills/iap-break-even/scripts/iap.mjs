@@ -4,6 +4,35 @@
 import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 
+// scripts/invest/model.mjs
+function compareInvestment({
+  months,
+  upgrade,
+  baseReceipts,
+  baseCosts,
+  newReceipts,
+  newCosts,
+  delay
+}) {
+  const amounts = [upgrade, baseReceipts, baseCosts, newReceipts, newCosts];
+  if (!Number.isInteger(months) || months < 1 || months > 60 || !Number.isInteger(delay) || delay < 0 || delay > 60 || amounts.some(
+    (x) => !Number.isFinite(x) || x < 0 || x > 1e9 || Math.abs(x * 100 - Math.round(x * 100)) > 1e-4
+  ))
+    throw RangeError("Use nonnegative currency amounts (up to two decimals) and whole months");
+  const [investment, before, cost, after, expense] = amounts.map((x) => Math.round(x * 100));
+  const rows = [];
+  let peak = investment;
+  for (let m = 0; m <= months; m++) {
+    const keep = m * (before - cost);
+    const build = -investment + before * Math.min(m, delay) + after * Math.max(m - delay, 0) - expense * m;
+    const delta = build - keep;
+    peak = Math.max(peak, -delta);
+    rows.push({ month: m, keep: keep / 100, build: build / 100, delta: delta / 100 });
+  }
+  const month = rows.find((_, i) => rows.slice(i).every((r) => r.delta >= 0))?.month ?? null;
+  return { rows, peak: peak / 100, month, delta: rows.at(-1).delta };
+}
+
 // scripts/payback/model.mjs
 function project([installs, cpi, conversion, price, churn, fees, service, overhead, upfront, lag]) {
   const rows = [];
@@ -10258,23 +10287,52 @@ var ai_subscription_default = {
 };
 
 // package.json
-var version = "2.1.1";
+var version = "2.2.0";
 
 // scripts/launch/cli.mjs
-var fields = ["installs", "cpi", "conversionPct", "price", "churnPct", "feePct", "service", "overhead", "upfront", "lagMonths"];
-var properties = Object.fromEntries(fields.map((name, i) => [name, {
-  type: [0, 9].includes(i) ? "integer" : "number",
-  minimum: 0,
-  maximum: [2, 4, 5].includes(i) ? 100 : i === 9 ? 24 : 1e7
-}]));
+var fields = [
+  "installs",
+  "cpi",
+  "conversionPct",
+  "price",
+  "churnPct",
+  "feePct",
+  "service",
+  "overhead",
+  "upfront",
+  "lagMonths"
+];
+var properties = Object.fromEntries(
+  fields.map((name, i) => [
+    name,
+    {
+      type: [0, 9].includes(i) ? "integer" : "number",
+      minimum: 0,
+      maximum: [2, 4, 5].includes(i) ? 100 : i === 9 ? 24 : 1e7
+    }
+  ])
+);
 function quick(values) {
   if (values.length !== fields.length) throw Error("Expected " + fields.join(", "));
   values.forEach((v, i) => {
     const f = properties[fields[i]];
-    if (!Number.isFinite(v) || v < 0 || v > f.maximum || f.type === "integer" && !Number.isInteger(v)) throw Error("Invalid " + fields[i]);
+    if (!Number.isFinite(v) || v < 0 || v > f.maximum || f.type === "integer" && !Number.isInteger(v))
+      throw Error("Invalid " + fields[i]);
   });
-  const { rows, funding, milestones: [monthlyMonth, profitMonth, cashMonth] } = project(values);
-  return { months: 24, monthlyMonth, profitMonth, cashMonth, peakFundingUSD: funding, endingCashUSD: rows.at(-1).cash, rows };
+  const {
+    rows,
+    funding,
+    milestones: [monthlyMonth, profitMonth, cashMonth]
+  } = project(values);
+  return {
+    months: 24,
+    monthlyMonth,
+    profitMonth,
+    cashMonth,
+    peakFundingUSD: funding,
+    endingCashUSD: rows.at(-1).cash,
+    rows
+  };
 }
 function full(raw) {
   const parsed = validateAndSanitizeInputs(raw);
@@ -10292,9 +10350,23 @@ function full(raw) {
     afterServiceUSD: t.postFulfillmentCumulativeProfit,
     tokenCostUSD: t.totalTokenApiCogs,
     packNetUSD: t.totalTokenPackNetRevenue,
-    rows: monthly.map((m) => ({ month: m.month, profit: m.operatingNetProfit, cash: m.cumulativeCashBalance, api: m.tokenApiCogs }))
+    rows: monthly.map((m) => ({
+      month: m.month,
+      profit: m.operatingNetProfit,
+      cash: m.cumulativeCashBalance,
+      api: m.tokenApiCogs
+    }))
   };
 }
+var investmentFields = Object.fromEntries(
+  ["months", "upgrade", "baseReceipts", "baseCosts", "newReceipts", "newCosts", "delay"].map((k) => {
+    const time = k === "months" || k === "delay";
+    return [
+      k,
+      { type: time ? "integer" : "number", minimum: k === "months" ? 1 : 0, maximum: time ? 60 : 1e9 }
+    ];
+  })
+);
 var tools = [
   {
     name: "iap_payback",
@@ -10304,27 +10376,48 @@ var tools = [
   {
     name: "iap_scenario",
     description: "Run an exported IAP Break-Even scenario with service obligations, daily cash, token packs and cohort renewals. Monetary outputs in USD.",
-    inputSchema: { type: "object", properties: { scenario: { type: "object" } }, required: ["scenario"], additionalProperties: false }
+    inputSchema: {
+      type: "object",
+      properties: { scenario: { type: "object" } },
+      required: ["scenario"],
+      additionalProperties: false
+    }
+  },
+  {
+    name: "iap_invest",
+    description: "Compare a one-time upgrade with maintaining an app. Enter USD net receipts and costs per month. Delay is the number of months before receipts change. New costs apply immediately.",
+    inputSchema: {
+      type: "object",
+      properties: investmentFields,
+      required: Object.keys(investmentFields),
+      additionalProperties: false
+    }
   }
 ];
 function reply(m) {
-  if (!m || m.jsonrpc !== "2.0" || typeof m.method !== "string") return { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid request" } };
+  if (!m || m.jsonrpc !== "2.0" || typeof m.method !== "string")
+    return { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid request" } };
   if (!Object.hasOwn(m, "id")) return;
   const { id, method, params: p } = m;
   const fail = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
   let result;
   if (method === "initialize") {
     const supported = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
-    result = { protocolVersion: supported.includes(p?.protocolVersion) ? p.protocolVersion : supported[0], capabilities: { tools: {} }, serverInfo: { name: "iap-break-even", version } };
+    result = {
+      protocolVersion: supported.includes(p?.protocolVersion) ? p.protocolVersion : supported[0],
+      capabilities: { tools: {} },
+      serverInfo: { name: "iap-break-even", version }
+    };
   } else if (method === "ping") result = {};
   else if (method === "tools/list") result = { tools };
   else if (method === "tools/call") {
     const tool = tools.find((t) => t.name === p?.name);
     if (!tool) return fail(-32602, "Unknown tool");
     const args2 = p.arguments;
-    if (!args2 || typeof args2 !== "object" || Object.keys(args2).some((k) => !Object.hasOwn(tool.inputSchema.properties, k))) return fail(-32602, "Invalid arguments");
+    if (!args2 || typeof args2 !== "object" || Object.keys(args2).some((k) => !Object.hasOwn(tool.inputSchema.properties, k)))
+      return fail(-32602, "Invalid arguments");
     try {
-      const report = tool === tools[0] ? quick(fields.map((k) => args2[k])) : full(args2.scenario);
+      const report = tool === tools[0] ? quick(fields.map((k) => args2[k])) : tool.name === "iap_invest" ? compareInvestment(args2) : full(args2.scenario);
       result = { content: [{ type: "text", text: JSON.stringify(report) }] };
     } catch (e) {
       result = { isError: true, content: [{ type: "text", text: e.message }] };
@@ -10334,7 +10427,14 @@ function reply(m) {
 }
 var [command, ...args] = process.argv.slice(2);
 try {
-  if (command === "mcp") {
+  if (command === "invest" && args.length === 1) {
+    console.log(JSON.stringify(compareInvestment(JSON.parse(readFileSync(args[0], "utf8")))));
+  } else if (command === "--version") console.log(version);
+  else if (command === "--help" || !command)
+    console.log(
+      "iap-break-even quick " + fields.join(" ") + " | full FILE.json | invest FILE.json | example | mcp"
+    );
+  else if (command === "mcp") {
     for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
       let response;
       try {
@@ -10344,10 +10444,15 @@ try {
       }
       if (response) console.log(JSON.stringify(response));
     }
-  } else if (command === "quick") console.log(JSON.stringify(quick(args.map((s) => s.trim() ? Number(s) : NaN))));
+  } else if (command === "quick")
+    console.log(JSON.stringify(quick(args.map((s) => s.trim() ? Number(s) : NaN))));
   else if (command === "example") console.log(JSON.stringify(ai_subscription_default, null, 2));
-  else if (command === "full" && args.length === 1) console.log(JSON.stringify(full(JSON.parse(readFileSync(args[0], "utf8")))));
-  else throw Error("Usage: node iap.mjs quick " + fields.join(" ") + " | full FILE.json | example | mcp");
+  else if (command === "full" && args.length === 1)
+    console.log(JSON.stringify(full(JSON.parse(readFileSync(args[0], "utf8")))));
+  else
+    throw Error(
+      "Usage: node iap.mjs quick " + fields.join(" ") + " | full FILE.json | invest FILE.json | example | mcp"
+    );
 } catch (e) {
   console.error(e.message);
   process.exitCode = 1;

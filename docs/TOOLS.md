@@ -1,12 +1,37 @@
 # IAP Break-Even · Local tools
 
-[Dashboard](https://dot1226.github.io/iap-break-even/?lang=en) · [100 experiments](https://dot1226.github.io/iap-break-even/lab/) · [ZIP](https://github.com/Dot1226/iap-break-even/releases/download/v2.1.1/iap-break-even.zip) · [中文用法](#中文用法)
+[Dashboard](https://dot1226.github.io/iap-break-even/?lang=en) · [100 experiments](https://dot1226.github.io/iap-break-even/lab/) · [ZIP](https://github.com/Dot1226/iap-break-even/releases/download/v2.2.0/iap-break-even.zip) · [中文用法](#中文用法)
 
 [Monthly model for JavaScript and GitHub Actions](ACQUISITION.md#javascript) · [Starter project integrations](STARTERS.md)
 
+[Install the standalone CLI](PACKAGE.md) · [Compare an upgrade](INVESTMENT.md) · [Check bids in CI](ACTION.md)
+
+Use `iap_invest` to compare an upgrade with maintaining the app. Supply the [seven fields in this example](examples/upgrade.json). 峰值缺口仅代表新增投资产生的额外资金压力。
+
+## Run from npm
+
+With Node.js 22 or newer, run a fictional plan without cloning the repository.
+
+```sh
+npx --yes iap-break-even@2.2.0 quick 500 2 6 9.99 10 15 1 200 2000 1
+```
+
+For a client that supports local MCP servers, add this entry to its configuration. The first run downloads the [versioned package](https://www.npmjs.com/package/iap-break-even/v/2.2.0). No local project path is needed.
+
+```json
+{
+  "mcpServers": {
+    "iap-break-even": {
+      "command": "npx",
+      "args": ["--yes", "iap-break-even@2.2.0", "mcp"]
+    }
+  }
+}
+```
+
 ## Desktop bundle and coding agents
 
-[Download the MCP bundle](https://github.com/Dot1226/iap-break-even/releases/download/v2.1.1/iap-break-even.mcpb) · [SHA-256 checksums](https://github.com/Dot1226/iap-break-even/releases/download/v2.1.1/MCP-SHA256SUMS) · [Registry metadata](https://github.com/Dot1226/iap-break-even/releases/download/v2.1.1/server.json)
+[Download the MCP bundle](https://github.com/Dot1226/iap-break-even/releases/download/v2.2.0/iap-break-even.mcpb) · [SHA-256 checksums](https://github.com/Dot1226/iap-break-even/releases/download/v2.2.0/MCP-SHA256SUMS) · [Registry metadata](https://github.com/Dot1226/iap-break-even/releases/download/v2.2.0/server.json)
 
 Use an MCPB-compatible client with a Node runtime. Review the package before installing. The archive contains the MIT license, a manifest and a self-contained Node script. For clients that accept a local stdio command, use the configuration below. The server metadata is provided for validation and does not imply a registry listing.
 
