@@ -17,8 +17,7 @@ for (const [, file] of header.matchAll(/(?:src|srcset|href)="([^"]+)"/g)) {
   if (!file.startsWith('#') && !file.startsWith('https://')) assert.ok(existsSync(file), file);
 }
 const commands = [...article.matchAll(/```sh\n([^`]+)```/g)].map((m) => m[1].trim());
-const exampleRun = 'npm i iap-break-even@' + version + '\nnpx iap-break-even --help';
-assert.deepEqual(commands, [exampleRun, exampleRun]);
+assert.deepEqual(commands, ['npm i iap-break-even', 'npm i iap-break-even']);
 for (const lang of ['zh', 'en']) {
   assert.ok(header.includes('href="#user-content-' + lang + '"'));
   assert.ok(article.includes('https://dot1226.github.io/iap-break-even/?lang=' + lang));

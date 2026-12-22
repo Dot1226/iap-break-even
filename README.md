@@ -81,8 +81,7 @@ Open the [browser workspace](https://dot1226.github.io/iap-break-even/?lang=en) 
 Install the package on Node.js 22+ to run a saved scenario, compare an upgrade or connect a local MCP client.
 
 ```sh
-npm i iap-break-even@2.2.0
-npx iap-break-even --help
+npm i iap-break-even
 ```
 
 [JavaScript API](docs/PACKAGE.md)　[CLI, MCP and agent skill](docs/TOOLS.md)　[GitHub Action](docs/ACTION.md)　[RevenueCat CSV](docs/ACQUISITION.md#import-revenuecat-transactions-locally)
@@ -152,8 +151,7 @@ Review the [engine](src/engine/index.ts), [worked calculations](docs/SCENARIOS.e
 在 Node.js 22 或更高版本中安装软件包，即可运行已保存的方案、比较追加投入或接入本地 MCP 客户端。
 
 ```sh
-npm i iap-break-even@2.2.0
-npx iap-break-even --help
+npm i iap-break-even
 ```
 
 [JavaScript 接口](docs/PACKAGE.md)　[CLI、MCP 与 Agent Skill](docs/TOOLS.md)　[GitHub Action](docs/ACTION.md)　[RevenueCat 导入](docs/ACQUISITION.md)
