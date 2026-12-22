@@ -9,9 +9,18 @@ const blocks = article.match(/<details\b/g) || [];
 assert.ok(blocks.length <= 6);
 assert.equal(blocks.length, (article.match(/<\/details>/g) || []).length);
 assert.match(article, /<details name="language" open>\s*<summary><strong>English/);
-assert.match(article, /\[Try the demo\]\(https:\/\/dot1226.github.io\/iap-break-even\/payback\/\)/);
-assert.equal((article.match(/\]\(/g) || []).length <= 45, true);
+const header = article.split('<details')[0];
+assert.ok(header.includes('href="https://dot1226.github.io/iap-break-even/?lang=en"'));
+assert.ok(header.includes('releases/latest/download/IAP.html'));
+assert.ok(!header.includes('/payback/'));
+for (const [, file] of header.matchAll(/(?:src|srcset|href)="([^"]+)"/g)) {
+  if (!file.startsWith('#') && !file.startsWith('https://')) assert.ok(existsSync(file), file);
+}
+const commands = [...article.matchAll(/```sh\n([^`]+)```/g)].map((m) => m[1].trim());
+assert.deepEqual(commands, ['npm i iap-break-even', 'npm i iap-break-even']);
 for (const lang of ['zh', 'en']) {
+  assert.ok(header.includes('href="#user-content-' + lang + '"'));
+  assert.ok(article.includes('https://dot1226.github.io/iap-break-even/?lang=' + lang));
   const guide = read(lang === 'zh' ? 'README.zh-CN.md' : 'README.en.md');
   assert.ok(article.includes('id="' + lang + '"'));
   for (const id of ['start', 'features', 'results', 'code', 'help']) {
@@ -38,8 +47,8 @@ for (const file of [
 assert.ok(read('docs/PACKAGE.md').includes('iap-break-even-' + version + '.tgz'));
 assert.ok(read('docs/ACTION.md').includes('iap-break-even@v' + version));
 assert.ok(read('.github/ISSUE_TEMPLATE/config.yml').includes('/discussions/2'));
-const example = article.split("<<'JS'\n")[1].split('\nJS\n')[0];
+const example = read('docs/PAYBACK.md').split("<<'JS'\n")[1].split('\nJS\n')[0];
 assert.match(example, /^import \{ payback \}/);
 const result = execFileSync(process.execPath, ['--input-type=module'], { input: example, encoding: 'utf8' });
 assert.equal(result.trim(), '1 22 6591 4525 2181\n2 >24 7975 4525 -141');
-console.log('Bilingual anchors, guide links, release references and README cash figures verified.');
+console.log('Bilingual anchors, guide links, release references and monthly API results verified.');

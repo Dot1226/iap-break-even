@@ -1,120 +1,169 @@
-# IAP Break-Even
+<p align="center">
+  <a href="https://dot1226.github.io/iap-break-even/?lang=en">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/model-night.png">
+      <img width="100%" src="docs/assets/model.png" alt="IAP Break-Even — Financial modeling for mobile apps">
+    </picture>
+  </a>
+</p>
 
-An open-source financial model for apps with in-app purchases. **How much cash will you need, and when will you earn it back?**
+<p align="center">
+  <strong>An open-source financial model for subscriptions and in-app purchases.</strong><br>
+  开源 App 商业模型，评估立项可行性、追加投资回报与现金回本周期。
+</p>
 
-**[Try the demo](https://dot1226.github.io/iap-break-even/payback/)** · [Offline HTML](https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html) · [English](#user-content-en) · [中文](#user-content-zh)
+<p align="center">
+  <strong><a href="https://dot1226.github.io/iap-break-even/?lang=en">Open model</a></strong>　<a href="https://github.com/Dot1226/iap-break-even/releases/latest/download/IAP.html">Offline HTML</a>　<a href="#user-content-en">English</a>　<a href="#user-content-zh">中文</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml"><img width="95" alt="Model verification" src="https://github.com/Dot1226/iap-break-even/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://www.npmjs.com/package/iap-break-even"><img width="70" alt="npm package" src="https://img.shields.io/npm/v/iap-break-even?color=075dd6"></a>
+  <a href="LICENSE"><img width="68" alt="MIT license" src="https://img.shields.io/badge/license-MIT-344259"></a>
+</p>
 
 <details name="language" open>
 <summary><strong>English</strong></summary>
 
 <a id="en"></a>
 
-## Profitable in month 8. Paid back in month 22.
+## App investment and profitability
 
-This fictional app earns a monthly profit from month 8. Cumulative profit turns positive in month 19. Cash catches up in month 22.
+**IAP Break-Even** helps founders, product leads and growth teams decide whether to launch an app, fund the next release or scale acquisition. Estimate the capital required, identify the assumptions that determine profitability and calculate when the business can recover its investment.
 
-**What if the store pays one month later?** Amounts in USD.
+[![The full financial model with acquisition inputs, profitability measures and cash requirements. Illustrative inputs.](docs/assets/dashboard.png)](https://dot1226.github.io/iap-break-even/?lang=en)
 
-| Payout lag | [1 mo](https://dot1226.github.io/iap-break-even/payback/) | [2 mo](https://dot1226.github.io/iap-break-even/payback/#v1=500,2,6,9.99,10,15,1,200,2000,2) |
-|:--|--:|--:|
-| Peak gap | 6,591 | 7,975 |
-| Payback | M22 | —¹ |
-| M24 profit | +4,525 | +4,525 |
-| M24 cash | **+2,181** | **−141** |
+[Open the model](https://dot1226.github.io/iap-break-even/?lang=en)　[Product tour](https://dot1226.github.io/iap-break-even/overview-en.mp4)　[User guide](README.en.md)　[Methodology](docs/MODEL.en.md)
 
-¹ No payback within 24 months. M24 means cumulative totals through month 24. Profit stays the same. The store owes you an extra $2,322 at that point. To keep operating, you need about $1,384 more at the peak.
+<a id="en-features"></a>
 
-![Cumulative cash under one- and two-month payout schedules](docs/assets/payout-comparison.png)
+## How the model works
 
-<details>
-<summary>Check the assumptions and repeat the calculation locally</summary>
+The model follows each group of users acquired in the same month through trials, purchases, renewals and refunds. It tracks **net bookings, service delivery and cash settlement** separately. A prepaid annual subscription can generate a sale today, cash next month and service costs for the rest of the year.
 
-Each month, 500 installs at $2 bring in 30 paying subscribers at $9.99. Monthly churn is 10%. The store keeps 15%. Each active subscriber costs $1 per month, plus $200 in monthly overhead and $2,000 upfront. Only payout timing changes. The example excludes taxes, trials and refunds. Payback must hold through month 24.
+| Model component | What it measures |
+|:--|:--|
+| Acquisition | Paid and organic installs, changes in acquisition cost as budgets grow, and conversion from trial to paid |
+| Monetization | Revenue by product, billing period and renewal cohort, after refunds, taxes and store fees |
+| Cost to serve | Free, trial and paid usage, including [AI inference and token purchases](docs/AI-CREDITS.md), plus fixed operating costs |
+| Capital requirements | The peak cash deficit, the timing of store payouts and the cost of delivering outstanding orders |
+| Goal seeking | The maximum acquisition cost or minimum conversion rate consistent with a return target |
 
-[See the cash curve and formulas](docs/PAYBACK.md). From a local checkout, use Node.js 24. No package install required for this example.
+<a id="en-results"></a>
+
+## Reading the results
+
+The dashboard separates four measures of financial performance. Each one adds costs or timing that the previous measure leaves out.
+
+1. **Unit economics** — How much contribution does each paid install generate relative to its cost?
+2. **Acquisition margin** — Does monthly contribution cover marketing spend?
+3. **Operating profit** — Does the business also cover payroll and fixed infrastructure?
+4. **Investment recovery** — When do cumulative profit and cash recover, and what service costs remain?
+
+For an existing app, use the [incremental investment model](https://dot1226.github.io/iap-break-even/invest/) to compare future cash flows with and without an upgrade. Past spending belongs in the lifetime return calculation and cancels out of this comparison.
+
+<a id="en-start"></a>
+
+## Using the model
+
+Open the [browser workspace](https://dot1226.github.io/iap-break-even/?lang=en) or download the [offline edition](docs/DOWNLOADS.md). Start with a preset, replace the assumptions with your own estimates, then use **Sensitivity** to identify the inputs that change your decision. Save inputs as JSON and export the financial schedules to Excel.
+
+| Focused tools | Scope |
+|:--|:--|
+| [Cash payback](https://dot1226.github.io/iap-break-even/payback/) and [CPI ceiling](https://dot1226.github.io/iap-break-even/cpi/) | A simplified 24-month subscription model with payout delays |
+| [Pricing](https://dot1226.github.io/iap-break-even/iap-calculator/) | First-year proceeds from subscriptions, paid unlocks or ads after acquisition and before operating costs |
+| [AI costs](https://dot1226.github.io/iap-break-even/tokens/en/) | Included usage, free users and the margin on additional token sales |
+
+<a id="en-code"></a>
+
+### Developer access
+
+Install the package on Node.js 22+ to run a saved scenario, compare an upgrade or connect a local MCP client.
 
 ```sh
-node --input-type=module <<'JS'
-import { payback } from './scripts/acquisition/index.mjs'
-const plan = {
-  installs: 500, cpi: 2, conversionPct: 6, price: 9.99, churnPct: 10,
-  feePct: 15, service: 1, overhead: 200, upfront: 2000
-}
-for (const lagMonths of [1, 2]) {
-  const { cashMonth, funding, rows } = payback({ ...plan, lagMonths }, 24)
-  console.log(lagMonths, cashMonth ?? '>24', Math.round(funding),
-              Math.round(rows[23].profit), Math.round(rows[23].cash))
-}
-JS
+npm i iap-break-even
 ```
 
-</details>
+[JavaScript API](docs/PACKAGE.md)　[CLI, MCP and agent skill](docs/TOOLS.md)　[GitHub Action](docs/ACTION.md)　[RevenueCat CSV](docs/ACQUISITION.md#import-revenuecat-transactions-locally)
 
-### Which decision are you making?
+<a id="en-help"></a>
 
-- **Build or keep investing** · [Open the full model](https://dot1226.github.io/iap-break-even/?lang=en) to compare upfront spending, future costs and subscription revenue. [Compare the next investment with maintaining the app](https://dot1226.github.io/iap-break-even/invest/).
-- **Choose a price** · [Compare subscriptions, one-time purchases and ads](https://dot1226.github.io/iap-break-even/iap-calculator/). This separate tool shows first-year balances after acquisition, before operating expenses.
-- **Set a bid** · [Find your cost-per-install ceiling](https://dot1226.github.io/iap-break-even/cpi/) for a chosen cash deadline. Try the sample RevenueCat CSV locally.
-- **Price an AI feature** · [Check usage costs](https://dot1226.github.io/iap-break-even/tokens/en/) and [separate included tokens from paid top-ups](docs/AI-CREDITS.md).
+### Methods and validation
 
-<a id="en-start"></a><a id="en-features"></a><a id="en-results"></a><a id="en-code"></a><a id="en-help"></a>
-
-**[User guide](README.en.md)**　Setup, inputs, results, API examples and troubleshooting.
-
-[Run the model on a pull request](docs/ACTION.md) · [CLI and MCP](docs/TOOLS.md) · [29 worked examples](docs/SCENARIOS.en.md)
+Review the [engine](src/engine/index.ts), [worked calculations](docs/SCENARIOS.en.md) and [sensitivity research](docs/RESEARCH.md). The research uses synthetic inputs. The model estimates outcomes under your assumptions and does not predict market demand.
 
 </details>
 
 <details name="language">
-<summary><strong>简体中文 · 这款 App 值得做吗，多久能回本？</strong></summary>
+<summary><strong>简体中文</strong></summary>
 
 <a id="zh"></a>
 
-[在线试算](https://dot1226.github.io/iap-break-even/payback/zh/) · [离线下载](docs/DOWNLOADS.md) · [English](#user-content-en)
+## App 投资决策与盈利分析
 
-## 第 8 个月开始盈利，第 22 个月才收回投入
+**IAP Break-Even** 是面向创始人、产品负责人和增长团队的开源 IAP 商业模型。立项前，测算开发和运营需要多少资金。上线后，评估追加研发、调整订阅价格或扩大投放对利润和现金回本周期的影响。
 
-这款虚构的月订阅 App 在第 8 个月实现单月盈利，第 19 个月累计利润转正。商店延后一个月打款，直到第 22 个月，实际到账的钱才覆盖全部投入。
+[![完整商业模型工作台，展示获客参数、经营指标和资金需求。图中为虚构输入。](docs/assets/dashboard-zh.png)](https://dot1226.github.io/iap-break-even/?lang=zh)
 
-**再晚一个月到账，资金还够吗？** 表中金额单位为美元，点击表头复算。
+[打开模型](https://dot1226.github.io/iap-break-even/?lang=zh)　[演示](https://dot1226.github.io/iap-break-even/overview-zh.mp4)　[指南](README.zh-CN.md)　[计算口径](docs/MODEL.md)
 
-| 回款延迟 | [1 个月](https://dot1226.github.io/iap-break-even/payback/zh/) | [2 个月](https://dot1226.github.io/iap-break-even/payback/zh/#v1=500,2,6,9.99,10,15,1,200,2000,2) |
-|:--|--:|--:|
-| 最大缺口 | 6,591 | 7,975 |
-| 现金回本 | 第 22 月 | 未回本¹ |
-| 累计利润 | +4,525 | +4,525 |
-| 累计现金 | **+2,181** | **−141** |
+<a id="zh-features"></a>
 
-¹ 计算到第 24 个月末。回款延后两个月的方案在期内尚未回本，累计利润不变。多出的 2,322 美元还没到账，期间资金缺口峰值增加了约 1,384 美元。
+## 模型原理
 
-[查看两种到账周期的现金曲线](docs/assets/payout-comparison.png)
+模型按获客月份划分用户群，逐批追踪试用、付费、续订和退款，并分开核算**净账单、服务履约与现金收付**。一笔年订阅可以在本月成交、下月到账，而服务成本会在未来一年内持续发生。
 
-<details>
-<summary>查看计算条件</summary>
+| 分析维度 | 核算内容 |
+|:--|:--|
+| 获客与转化 | 付费安装与自然新增、预算扩大后的获客成本、试用及付费转化率 |
+| 收入结构 | 按产品、订阅周期和续订批次拆分收入，扣除退款、税费和平台抽成 |
+| 成本结构 | 免费、试用与付费用户的服务成本、[AI 推理和 Token 加购](docs/AI-CREDITS.md)，以及人员与基础设施成本 |
+| 资金需求 | 现金缺口峰值、商店结算周期、已售订单尚需承担的履约成本 |
+| 目标倒推 | 从回报要求反推可承受的获客成本上限与最低付费转化率 |
 
-每月付费获客 500 次安装，每次 2 美元，付费率 6%，月价 9.99 美元，月流失 10%，商店抽成 15%。每位活跃订户每月服务成本 1 美元，月固定成本 200 美元，初始投入 2,000 美元。只改变到账时间。未计税费、试用和退款。回本后累计现金需保持非负至第 24 个月。
+<a id="zh-results"></a>
 
-</details>
+## 如何判断商业模式能否成立
 
-### 你在做哪项决定？
+1. **单客回报**　每次付费获客带来的净贡献，能否覆盖这次安装的成本？
+2. **投放毛利**　扣除变动成本后，当月净账单能否覆盖全部营销支出？
+3. **经营利润**　再计入人力与固定基础设施开支，何时开始持续盈利？
+4. **累计回本**　何时补回前期亏损，何时收回实际投入的现金，还有多少服务成本尚未发生？
 
-- **立项或追加投入** · [完整商业模型](https://dot1226.github.io/iap-break-even/?lang=zh)可测算总投入与回报。[比较追加投入与维持现状](https://dot1226.github.io/iap-break-even/invest/zh/)。
-- **选择收费方式** · [订阅、买断与广告](https://dot1226.github.io/iap-break-even/iap-calculator/zh/)单独比较首年扣除获客费用后的余额，尚未扣除运营费。
-- **确定获客出价** · [反推每次安装的成本上限](https://dot1226.github.io/iap-break-even/cpi/zh/)，可在本地试用 RevenueCat 示例数据。
-- **确定 AI 用量与充值价格** · [测算用量成本](https://dot1226.github.io/iap-break-even/tokens/?lang=zh)，分开核算订阅内赠送额度与额外充值收入。
+已上线的产品还可以[比较追加投入与维持现状](https://dot1226.github.io/iap-break-even/invest/zh/)。项目总回报计入过去的投入，下一笔投资的价值取决于从今天起两种方案的现金流差额。
 
-<a id="zh-start"></a><a id="zh-features"></a><a id="zh-results"></a><a id="zh-code"></a><a id="zh-help"></a>
+<a id="zh-start"></a>
 
-**[使用指南](README.zh-CN.md)**　快速上手、输入参数、结果解读、调用与常见问题。
+## 使用方法
 
-[本地复算](docs/PAYBACK.md) · [计算口径](docs/MODEL.md) · [29 组案例](docs/SCENARIOS.md)
+打开[在线工作台](https://dot1226.github.io/iap-break-even/?lang=zh)或[下载离线版](docs/DOWNLOADS.md)，选择模板，输入实际预算、转化率、价格和成本。通过「敏感性分析」找出最影响决策的变量。方案可保存为 JSON，财务明细可导出为 Excel。
+
+| 专项工具 | 适用范围 |
+|:--|:--|
+| [现金回本](https://dot1226.github.io/iap-break-even/payback/zh/)与[获客成本上限](https://dot1226.github.io/iap-break-even/cpi/zh/) | 简化月订阅模型，观察 24 个月内的资金需求和到账延迟 |
+| [收费方式比较](https://dot1226.github.io/iap-break-even/iap-calculator/zh/) | 比较订阅、买断和广告的首年收入，已扣获客成本，未扣运营开支 |
+| [AI 应用成本](https://dot1226.github.io/iap-break-even/tokens/?lang=zh) | 分开核算订阅内用量、免费用户成本与额外充值毛利 |
+
+<a id="zh-code"></a>
+
+### 开发者接入
+
+在 Node.js 22 或更高版本中安装软件包，即可运行已保存的方案、比较追加投入或接入本地 MCP 客户端。
+
+```sh
+npm i iap-break-even
+```
+
+[JavaScript 接口](docs/PACKAGE.md)　[CLI、MCP 与 Agent Skill](docs/TOOLS.md)　[GitHub Action](docs/ACTION.md)　[RevenueCat 导入](docs/ACQUISITION.md)
+
+<a id="zh-help"></a>
+
+### 计算依据与验证
+
+查看[计算引擎](src/engine/index.ts)、[可复算案例](docs/SCENARIOS.md)与[敏感性研究](docs/RESEARCH.md)。研究使用合成数据。模型用于检验经营假设，无法替代真实的市场需求验证。
 
 </details>
 
 ---
 
-[Suggest a case · 提交案例](https://github.com/Dot1226/iap-break-even/discussions/2) · [Report a bug · 报错](https://github.com/Dot1226/iap-break-even/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
-
-[Downloads](docs/DOWNLOADS.md) · [Research](docs/RESEARCH.md) · [Node package](docs/PACKAGE.md) · [Agent skill](docs/TOOLS.md#agent-skill) · [Methods](docs/MODEL.en.md)
-
-Use fictional inputs in public. Shared links can include your assumptions. 公开讨论请使用虚构数字，分享前请检查链接中包含的参数。
+[Documentation](README.en.md)　[中文文档](README.zh-CN.md)　[Discussions](https://github.com/Dot1226/iap-break-even/discussions/2)　[Issues](https://github.com/Dot1226/iap-break-even/issues/new/choose)　[Contributing](CONTRIBUTING.md)　[MIT](LICENSE)
