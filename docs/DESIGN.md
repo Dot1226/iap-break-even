@@ -1,6 +1,6 @@
 # IAP Break-Even visual guidelines
 
-[GitHub cover](assets/cover.svg) · [Interface tokens](../src/identity.css) · [Icon](../src/mark.svg) · [Page styles](../scripts/site/identity.css) · [Media renderer](../scripts/site/media.cjs)
+[GitHub cover](assets/model.png) · [Dark cover](assets/model-night.png) · [Social preview](assets/model-share.png) · [Interface tokens](../src/identity.css) · [Icon](../src/mark.svg) · [Page styles](../scripts/site/identity.css) · [Media renderer](../scripts/site/media.cjs)
 
 ![Cumulative cash recovery at four deadlines](assets/study.png)
 
@@ -17,7 +17,7 @@ Begin with a decision. Show the time horizon, currency and a comparable number. 
 | Hairline | `--color-rule` | Table rows and panel edges |
 | Signal | `--color-glyph-1` through `--color-glyph-4` | The 8 by 16 character field |
 
-The three columns of the mark refer to monthly profit, cumulative profit and cash recovery. The cover uses the model’s synthetic monthly baseline. It reports the first month each milestone holds through month 24.
+The three columns of the mark refer to monthly profit, cumulative profit and cash recovery. The GitHub artwork uses 49 offset monthly cash curves, varying conversion from 5% to 9.8% on synthetic inputs. The surface illustrates the range of results. Use the [annotated payout chart](PAYBACK.md) for numerical comparisons.
 
 ## Interfaces
 
@@ -42,6 +42,7 @@ npm run pages
 npm run verify:launch
 npm run pack:monthly
 node scripts/site/media.cjs dist/pages
+node scripts/site/model-art.cjs
 ```
 
 The media step also updates the screenshots and cards in `docs/assets`. For deployment, use the existing Pages checkout as the output directory for `node scripts/site/build.mjs` and the media command. Preserve its Excel template, license, verification files and `.nojekyll`. Review both languages before pushing.

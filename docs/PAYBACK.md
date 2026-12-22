@@ -18,12 +18,19 @@ This fictional example buys 500 installs every month at $2 per install. Six perc
 
 The extra $2,322 outstanding at month 24 differs from the $1,384 increase in peak cash needs. They measure different dates. This model excludes refunds, taxes, free trials, organic traffic, annual plans and intramonth swings.
 
+From a checkout, run the monthly API with Node.js 22 or later. The columns are payout lag, cash recovery month, peak funding, cumulative profit and cumulative cash at month 24.
+
 ```sh
 node --input-type=module <<'JS'
-import { project } from './scripts/payback/model.mjs'
-for (const delay of [1, 2]) {
-  const r = project([500, 2, 6, 9.99, 10, 15, 1, 200, 2000, delay])
-  console.log(r.milestones, r.funding.toFixed(2), r.rows.at(-1).cash.toFixed(2))
+import { payback } from './scripts/acquisition/index.mjs'
+const plan = {
+  installs: 500, cpi: 2, conversionPct: 6, price: 9.99, churnPct: 10,
+  feePct: 15, service: 1, overhead: 200, upfront: 2000
+}
+for (const lagMonths of [1, 2]) {
+  const { cashMonth, funding, rows } = payback({ ...plan, lagMonths }, 24)
+  console.log(lagMonths, cashMonth ?? '>24', Math.round(funding),
+              Math.round(rows[23].profit), Math.round(rows[23].cash))
 }
 JS
 ```

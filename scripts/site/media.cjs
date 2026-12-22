@@ -29,6 +29,12 @@ async function main() {
     await p.goto(local('') + '?lang=en');
     await p.waitForTimeout(1500);
     await p.screenshot({ path: 'docs/assets/dashboard.png' });
+    const localZh = await browser.newPage({ viewport: { width: 1440, height: 956 }, reducedMotion: 'reduce' });
+    await localZh.goto(local('') + '?lang=zh');
+    await localZh.getByRole('button', {name: '保存方案'}).waitFor();
+    await localZh.evaluate(() => document.fonts.ready);
+    await localZh.screenshot({ path: 'docs/assets/dashboard-zh.png' });
+    await localZh.close();
     const mark = 'data:image/svg+xml;base64,' + readFileSync('src/mark.svg').toString('base64');
     for (const zh of [false, true]) {
       const dir = zh ? 'cpi/zh' : 'cpi';

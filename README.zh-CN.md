@@ -68,7 +68,7 @@
 <details>
 <summary>预览经营分析面板</summary>
 
-![测算台的参数面板、回本进度与月度趋势，画面为虚构示例](docs/assets/dashboard.png)
+![测算台的参数面板、回本进度与月度趋势，画面为虚构示例](docs/assets/dashboard-zh.png)
 
 </details>
 
