@@ -71,7 +71,7 @@ Open the [browser workspace](https://dot1226.github.io/iap-break-even/?lang=en) 
 | Focused tools | Scope |
 |:--|:--|
 | [Cash payback](https://dot1226.github.io/iap-break-even/payback/) and [CPI ceiling](https://dot1226.github.io/iap-break-even/cpi/) | A simplified 24-month subscription model with payout delays |
-| [Pricing](https://dot1226.github.io/iap-break-even/iap-calculator/) | First-year proceeds from subscriptions, paid unlocks or ads after acquisition and before operating costs |
+| [Pricing](https://dot1226.github.io/iap-break-even/iap-calculator/) and [rewarded ads](https://dot1226.github.io/iap-break-even/rewarded-ads/) | First-year proceeds from subscriptions, paid unlocks or ads after acquisition and before operating costs |
 | [AI costs](https://dot1226.github.io/iap-break-even/tokens/en/) | Included usage, free users and the margin on additional token sales |
 
 <a id="en-code"></a>
@@ -141,7 +141,7 @@ Review the [engine](src/engine/index.ts), [worked calculations](docs/SCENARIOS.e
 | 专项工具 | 适用范围 |
 |:--|:--|
 | [现金回本](https://dot1226.github.io/iap-break-even/payback/zh/)与[获客成本上限](https://dot1226.github.io/iap-break-even/cpi/zh/) | 简化月订阅模型，观察 24 个月内的资金需求和到账延迟 |
-| [收费方式比较](https://dot1226.github.io/iap-break-even/iap-calculator/zh/) | 比较订阅、买断和广告的首年收入，已扣获客成本，未扣运营开支 |
+| [定价](https://dot1226.github.io/iap-break-even/iap-calculator/zh/)与[激励广告](https://dot1226.github.io/iap-break-even/rewarded-ads/zh/) | 比较订阅、买断和广告的首年收入，已扣获客成本，未扣运营开支 |
 | [AI 应用成本](https://dot1226.github.io/iap-break-even/tokens/?lang=zh) | 分开核算订阅内用量、免费用户成本与额外充值毛利 |
 
 <a id="zh-code"></a>

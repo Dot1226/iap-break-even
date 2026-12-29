@@ -1,3 +1,4 @@
+import { rewarded } from '../rewarded/build.mjs';
 import { investment } from '../invest/build.mjs';
 import { checkPages } from './check.mjs';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -42,11 +43,16 @@ for (const file of ['churn.mp4', 'churn.png', 'pricing.tsv', 'pricing.py']) {
   copyFileSync(join('docs/pricing', file), join(site, 'iap-calculator', file));
 }
 for (const zh of [false,true]) {
+  const ads = zh ? 'rewarded-ads/zh/' : 'rewarded-ads/';
+  mkdirSync(join(site, ads), {recursive:true});
+  writeFileSync(join(site, ads, 'index.html'),rewarded(zh));
+  paths.push(ads);
   const path = zh ? 'invest/zh/' : 'invest/';
   mkdirSync(join(site,path),{recursive:true});
   writeFileSync(join(site,path,'index.html'),investment(zh));
   paths.push(path);
 }
+copyFileSync('docs/assets/rewarded-ads.png',join(site,'rewarded-ads/card.png'));
 copyFileSync('docs/assets/social.png',join(site,'social.png'));
 copyFileSync('docs/llms.txt',join(site,'llms.txt'));
 checkPages(site, paths);

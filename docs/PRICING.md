@@ -12,6 +12,8 @@ Imagine 1,000 new installs and a $1,500 acquisition bill. You have three separat
 
 Both purchases include a 15% store fee. The first subscription payment happens immediately. Customers who leave do so before the next renewal. The ad rate already accounts for the network's share. These balances exclude taxes, refunds, support, hosting and development. They say nothing about when a store will pay you. For cash timing, [model the payout delay](https://dot1226.github.io/iap-break-even/payback/).
 
+[Rewarded ads vs. a paid pack](REWARDED-ADS.md) uses two weeks of activity to test how many days users need to return. [中文试算](https://dot1226.github.io/iap-break-even/rewarded-ads/zh/)
+
 ## 1. Losing two more subscribers per hundred each month
 
 ![Subscription balance slopes down as churn rises. It meets the flat one-time balance near 11.25% monthly churn.](pricing/churn.png)

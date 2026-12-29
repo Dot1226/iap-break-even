@@ -194,6 +194,7 @@ ${group(t('Ad-supported access', '广告变现'), 8, 10)}
 <p>${t('Try raising monthly churn from 10% to 12%. The subscription balance falls from $329.80 to $166.70 while the one-time balance stays at $225.50.', '将月流失率从 10% 调到 12%，订阅扣除获客费后的余额从 329.80 美元降到 166.70 美元，买断仍为 225.50 美元。')} <a href="https://github.com/Dot1226/iap-break-even/blob/main/docs/PRICING.md">${t('Reproduce the calculation', '查看复算过程')}</a></p>
 <h3>${t('IAP vs. ads', '内购与广告')}</h3>
 <p>${t('Multiply installs by first-year ad impressions per install and net eCPM, then divide by 1,000. Net eCPM is what you receive per thousand impressions. At $8, the example needs about 229 views per install to match subscriptions.', '安装量乘以每次安装首年带来的展示次数，再乘以每千次展示的净收入（eCPM），除以 1,000。按示例的 8 美元 eCPM，每次安装平均需约 229 次展示才能追平订阅。')}</p>
+<p><a href="${origin}rewarded-ads/${t('','zh/')}">${t('Use 14 days of activity to compare rewarded ads with a paid pack','用前 14 天的活跃数据比较激励广告和付费包')}</a></p>
 <h3>${t('When does this become profit?', '这些钱都算利润吗？')}</h3>
 <p>${t('The last column deducts acquisition spend once. Before estimating profit, account for refunds, tax, development, hosting and ongoing service costs. Providing lifetime access may incur costs long after year one.', '最后一列只在净收入上扣除一次获客费用。估算利润时还需考虑退款、税费、开发、服务器和履约成本。买断用户在首年之后仍可能产生服务成本。')}</p>
 <p><a href="${link('economics')}">${t('Estimate subscriber margins and cash needs', '测算订阅毛利与现金需求')}</a>　<a href="${link('payback')}">${t('Check cash payback', '计算现金回本周期')}</a></p>
