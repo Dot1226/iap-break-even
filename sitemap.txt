@@ -18,5 +18,7 @@ https://dot1226.github.io/iap-break-even/economics/
 https://dot1226.github.io/iap-break-even/economics/zh/
 https://dot1226.github.io/iap-break-even/iap-calculator/
 https://dot1226.github.io/iap-break-even/iap-calculator/zh/
+https://dot1226.github.io/iap-break-even/rewarded-ads/
 https://dot1226.github.io/iap-break-even/invest/
+https://dot1226.github.io/iap-break-even/rewarded-ads/zh/
 https://dot1226.github.io/iap-break-even/invest/zh/
