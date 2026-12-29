@@ -14,7 +14,7 @@
     "verify:launch": "node scripts/launch/build-agent.mjs --check && node scripts/payback/check.mjs && node scripts/launch/check.mjs && node scripts/study/check.mjs && node scripts/acquisition/check.mjs && node scripts/economics/check.mjs && node scripts/site/iap-check.mjs && node scripts/site/build.mjs dist/pages && npm run verify:guides",
     "pack:monthly": "node scripts/acquisition/pack.mjs",
     "pages": "npm run offline && node scripts/site/build.mjs dist/pages",
-    "verify:guides": "node scripts/launch/check-guides.mjs && node scripts/invest/check.mjs"
+    "verify:guides": "node scripts/launch/check-guides.mjs && node scripts/invest/check.mjs && node scripts/rewarded/check.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

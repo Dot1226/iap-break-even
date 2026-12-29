@@ -2,9 +2,10 @@
 export const updated = {
   report: '2026-12-19',
   economics: '2026-12-19',
-  home: '2026-12-22',
+  home: '2026-12-29',
+  'rewarded-ads': '2026-12-29',
   invest: '2026-12-22',
-  'iap-calculator': '2026-12-20',
+  'iap-calculator': '2026-12-29',
   'app-monetization': '2026-12-20',
   payback: '2026-12-22',
   cpi: '2026-12-22',
@@ -25,7 +26,7 @@ export function pageMetadata(page, html, zh) {
   if (!head.includes('property="og:description"'))
     parts.push(`<meta property="og:description" content="${description}">`);
   // The homepage, guide, report and payback calculator supply their own schema.
-  if (['invest', 'cpi', 'tokens', 'study', 'lab', 'economics'].includes(page)) {
+  if (['rewarded-ads', 'invest', 'cpi', 'tokens', 'study', 'lab', 'economics'].includes(page)) {
     const record = {
       '@context': 'https://schema.org',
       '@type': page === 'study' ? 'WebPage' : 'WebApplication',

@@ -8,6 +8,7 @@
 - [Invest or maintain](https://dot1226.github.io/iap-break-even/invest/): future cash differences between maintaining an app and funding an upgrade.
 - [Maximum CPI](https://dot1226.github.io/iap-break-even/cpi/): cost per paid install rounded down to cents for a cash deadline, with optional local RevenueCat CSV import.
 - [Purchase and ad comparison](https://dot1226.github.io/iap-break-even/iap-calculator/): single-cohort first-year balances before operating costs, not payout timing.
+- [Rewarded ads vs IAP](https://dot1226.github.io/iap-break-even/rewarded-ads/): first-year break-even activity and retention sensitivity from two weeks of cohort totals.
 - [AI costs](https://dot1226.github.io/iap-break-even/tokens/en/): usage economics and prepaid credits.
 - [Full model](https://dot1226.github.io/iap-break-even/?lang=en): cohorts, renewals, refunds, service obligations and cash.
 
